@@ -1,0 +1,22 @@
+Package: boodd
+Type: Package
+Title: Functions for the book "Bootstrap for Dependent Data"
+Version: 0.1
+Date: 2017-05-30
+Authors@R: c(person("Patrice", "Bertail", role = "ctb",
+        email = "patrice.bertail@gmail.com"), 
+        person("Bernard", "Desgraupes", role = c("aut", "cre"), 
+        email = "bernard.desgraupes@u-paris10.fr"),
+        person("Anna","Dudek", role = "ctb", email = "aedudek@agh.edu.pl"))
+Author: Patrice Bertail [aut], Bernard Desgraupes [aut, cre], Anna Dudek [ctb]
+Maintainer: Bernard Desgraupes <bernard.desgraupes@parisnanterre.fr>
+Description: Companion package, functions, data sets, examples for the book 
+        Patrice Bertail, Bernard Desgraupes and Anna Dudek (2020), Bootstrap for Dependent Data.
+License: GPL (>= 2)
+URL: http://www.r-project.org
+Collate: main.R periodic.R utils.R jackknife.R ppw.R
+Encoding: utf8
+Depends: stats, tseries
+NeedsCompilation: yes
+Packaged: 2023-10-20 14:20:18 UTC; karolina
+RoxygenNote: 7.2.3
