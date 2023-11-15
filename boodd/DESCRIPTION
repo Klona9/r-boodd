@@ -1,22 +1,24 @@
 Package: boodd
 Type: Package
-Title: Functions for the book "Bootstrap for Dependent Data"
+Title: Functions for the book "Bootstrap for Dependent Data, with an R package" 
 Version: 0.1
 Date: 2017-05-30
-Authors@R: c(person("Patrice", "Bertail", role = "ctb",
+Authors@R: c(person("Patrice", "Bertail", role = c("aut","ctb"),
         email = "patrice.bertail@gmail.com"), 
-        person("Bernard", "Desgraupes", role = c("aut", "cre"), 
-        email = "bernard.desgraupes@u-paris10.fr"),
-        person("Anna","Dudek", role = "ctb", email = "aedudek@agh.edu.pl"))
-Author: Patrice Bertail [aut], Bernard Desgraupes [aut, cre], Anna Dudek [ctb]
-Maintainer: Bernard Desgraupes <bernard.desgraupes@parisnanterre.fr>
+        person("Bernard", "Desgraupes", role = c("aut")),
+        person("Anna","Dudek", role = c("aut","ctb"), email = "aedudek@agh.edu.pl"),
+        person("Karolina", "Marek", email="karolina.marek10@gmail.com", role=c("aut","cre")))
+Author: Patrice Bertail, Bernard Desgraupes, Anna Dudek, Karolina Marek
+Maintainer: Karolina Marek <karolina.marek10@gmail.com>
 Description: Companion package, functions, data sets, examples for the book 
-        Patrice Bertail, Bernard Desgraupes and Anna Dudek (2020), Bootstrap for Dependent Data.
+        Patrice Bertail and Anna Dudek (2020), Bootstrap for Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek).
 License: GPL (>= 2)
 URL: http://www.r-project.org
 Collate: main.R periodic.R utils.R jackknife.R ppw.R
-Encoding: utf8
 Depends: stats, tseries
 NeedsCompilation: yes
 Packaged: 2023-10-20 14:20:18 UTC; karolina
 RoxygenNote: 7.2.3
+Repository: CRAN
+Encoding: utf8
+Date/Publication: 2016-02-25 22:49:40

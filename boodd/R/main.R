@@ -800,7 +800,7 @@ blockboot.stationary <- function(x,func,B,length.block,...) {
  #
  # ------------------------------------------------------------------------
  ##
-blockboot.seasonal <- function(x,func,B,length.block,period,...) {
+blockboot.seasonal <- function(x,func,B,length.block,period,...) { # change the name 
 	n <- length(x)
 	y <- func(x,...)
 	b <- length.block

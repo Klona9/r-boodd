@@ -38,7 +38,6 @@ export(
 S3method(plot,boodd)
 S3method(summary,boodd)
 S3method(confint,boodd)
-
 S3method(seasonalMean,default)
 S3method(seasonalMean,ts)
 S3method(seasonalMean,embb)

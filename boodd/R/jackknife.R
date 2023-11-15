@@ -163,7 +163,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
 		# Indices of the block to remove
 		bidx <- start:(start+len-1)
 		Tni <- func(x[-bidx],...)
-		J[i,] <- (nTn - (n-len)*Tni)/len
+		J[i,] <- (nTn - (n-len)*Tni)
 	}
 	muJ <- colMeans(J)
 	V <- matrix(0,nrow=p,ncol=p)
@@ -171,7 +171,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
 		L <- J[i,]-muJ
 		V <- V + L%*%t(L)
 	}
-	V <- V/(n*nb)
+	V <- V/(n^2)
 	if (!is.null(Tnames)) {
 		rownames(V) <- Tnames
 		colnames(V) <- Tnames
@@ -244,7 +244,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
 		# Indices of the block to remove
 		bidx <- start:(start+len-1)
 		Tni <- func(x[-bidx],...)
-		J[i,] <- (nTn - (n-len)*Tni)/len
+		J[i,] <- (nTn - (n-len)*Tni)
 	}
 	muJ <- colMeans(J)
 	V <- matrix(0,nrow=p,ncol=p)
@@ -252,7 +252,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
 		L <- J[i,]-muJ
 		V <- V + L%*%t(L)
 	}
-	V <- V/(n*nb)
+	V <- V/(n^2)
 	if (!is.null(Tnames)) {
 		rownames(V) <- Tnames
 		colnames(V) <- Tnames
