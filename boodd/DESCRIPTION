@@ -11,7 +11,7 @@ Authors@R: c(person("Patrice", "Bertail", role = c("aut","ctb"),
 Author: Patrice Bertail, Bernard Desgraupes, Anna Dudek, Karolina Marek
 Maintainer: Karolina Marek <karolina.marek10@gmail.com>
 Description: Companion package, functions, data sets, examples for the book 
-        Patrice Bertail and Anna Dudek (2020), Bootstrap for Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek).
+        Patrice Bertail and Anna Dudek (2023), Bootstrap for Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek).
 License: GPL (>= 2)
 URL: http://www.r-project.org
 Collate: main.R periodic.R utils.R jackknife.R ppw.R
@@ -20,5 +20,5 @@ NeedsCompilation: yes
 Packaged: 2023-10-20 14:20:18 UTC; karolina
 RoxygenNote: 7.2.3
 Repository: CRAN
-Encoding: utf8
+Encoding: UTF-8
 Date/Publication: 2016-02-25 22:49:40

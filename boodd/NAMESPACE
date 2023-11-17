@@ -24,7 +24,6 @@ export(
 	"acfCoeff",
 	"embb.sample",
 	"qVar",
-	"jackVar",
 	"jackVarBlock",
 	"jackVarRegen",
 	"jackVarField",
@@ -32,7 +31,13 @@ export(
 	"jackFuncBlock",
     "lam",
     "pkc",
-    "compute_power"
+    "compute_power",
+    "jackVar",
+    "jackVarBlock",
+    "jackVarRegen",
+    "jackVarField", 
+    "findBestEpsilon", 
+    "bopt_circy"
 )
 
 S3method(plot,boodd)

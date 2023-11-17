@@ -23,6 +23,8 @@
   \code{\link{blockboot}} - Block bootstrap for stationary time series.
 
   \code{\link{regenboot}} - Regenerative Bootstrap.
+  
+  \code{\link{findBestEpsilon}} - Calculating the optimal value of the epsilon.
 
   \code{\link{aidedboot}} - Aided Frequency Bootstrap.
 
@@ -49,7 +51,13 @@
   \code{\link{jackFunc}} - Create a function that calculates the statistic and the jackknife variance.
 
   \code{\link{jackVar}} - Jackknife Variance for statistics based on i.i.d data.
-
+  
+  \code{\link{jackVarBlock}} - Jackknife Variance for blocks.
+  
+  \code{\link{jackVarRegen}} - Jackknife Variance for regenerative processes.
+  
+  \code{\link{jackVarField}} - Jackknife Variance for random fields.
+  
   \code{\link{lam}} - Lag window.
 
   \code{\link{plot.boodd}} - Plot objects of class boodd.
@@ -69,6 +77,8 @@
   \code{\link{pkc}} - Plot Kernel density.
 
   \code{\link{compute_power}}- Compute the power of the test.
+  
+  \code{\link{bopt_cicry}}- Optimal choice of bootstrap block length for PC-process.
 
   }
 
@@ -79,15 +89,19 @@
   Chaire Big Data, TéléComParis-Tech \cr \cr
 
   Bernard Desgraupes \cr
-  \email{bernard.desgraupes@parisnanterre.fr}\cr
   University of Paris Ouest - Nanterre - Lab Modal'X \cr \cr
 
   Anna Dudek\cr
   Department of Applied Mathematics \cr
   AGH University of Science and Technology - Krakow, Poland \cr \cr
+  
+  Karolina Marek\cr
+  \email{karolina.marek10@gmail.com}\cr
+  Department of Applied Mathematics \cr
+  AGH University of Science and Technology - Krakow, Poland \cr \cr
 }
 
-\references{P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Data with "R package"}, Springer, N-Y.}
+\references{P. Bertail and A. Dudek (2023), \emph{Bootstrap for Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek)}, Springer, N-Y.}
 
 \keyword{package}
 

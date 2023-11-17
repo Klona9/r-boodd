@@ -225,3 +225,101 @@ b.star <- function(data,
 }
 
 ##
+
+# ------------------------------------------------------------------------
+# 
+# "bopt_circy(ts, d, PLT=FALSE)" --
+# 
+# Optimal choice of bootstrap block length for 
+# periodically correlated time series
+# 
+# ------------------------------------------------------------------------
+#' @aliases bopt_circy
+#' @title Optimal choice of bootstrap block length for PC-process.
+#' @description Calculate the optimal length of the block for GSBB and EMBB 
+#' algorithms.
+#' @param ts a process.
+#' @param d a period of the process.
+#' @param PLT bool, if PLT equals TRUE we obtain the plot the Mean square 
+#' error of the overall mean.
+#' @details some details
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block 
+#' length for periodically correlated time series}. 2022. hal-03472199v2
+#' @seealso \code{\link{blockboot.seasonal }}
+#' @keywords Bootstrap
+#' @export
+
+##
+
+# ts time series (not necessarily in ts-format
+# d  the period 
+# PLT=TRUE  plot the Mean square error of the overall mean
+
+bopt_circy <- function(ts,d,PLT=FALSE) {
+  
+  n <- length(ts) #length of the time series
+  b <- floor(n^(1/3)) # prior size of the blocks
+  bm <- floor(n^(3/4))   # maximum block size
+  
+  # Automatic choice of the block length for the overall mean.
+  
+  ll <- floor(n^(1/4))+2*d
+  lld <- floor(n^(2/3))+2*d
+  nld <- lld-ll+1 # number of estimation of the "truncated sums"
+  
+  #initialize G1
+  G1 <- 0
+  
+  # Computation of G_d in Bertail and Dudek's Bernoulli paper
+  # the value G is computed for different trucation levels nld
+  # then averaged for different levels between nld and lld
+  
+  sumstab <- matrix(0,nld,4)
+  
+  for (KK in ll:lld){
+    # computation of the seasonal ACF
+    SACF1 <- seasonalACF(ts,1:KK,d)
+    #positive part of the sum
+    scal1 <- sum(t(SACF1)%*%as.vector(floor(1:KK/d)))
+    
+    # negative part of the sum
+    
+    SACF2 <- seasonalACF(ts,KK-1:KK,d)
+    scal2 <- sum(t(SACF2)%*%as.vector(floor(1:KK/d)))
+    
+    G1 <- G1+scal1+scal2
+    sumstab[KK-ll+1,] <- c(KK,scal1,scal2,G1/(KK-ll+1))
+    
+  }
+  
+  aa <- length(sumstab[,4])
+  bb <- floor(aa/2)
+  G <- mean(sumstab[aa:bb,4]) #average over the last values to stabilize the sum.
+  
+  #  Computation of the term D in Bertail and Dudek's Bernoulli paper
+  res <- vector(length=d)*0
+  KK <- taille^(2/3)
+  KK1 <- KK-1
+  for (i in 0:KK1) {
+    res <- res+acfCoeff(ts,i,12)/pi }
+  
+  # computation of D
+  D <- sum(abs(res)^2)*4*((2*pi*d)^2)/3
+  
+  if (PLT) {
+    MSE <- function(k,t=taille,d1=d,D1=D,G1=G){ MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
+    
+    plot(1:10,MSE(1:10))
+  }
+  
+  
+  nopt <- floor((2*G^2/D)^(1/3)*taille^(1/3))+1
+  
+  if (nopt%%d<d/2) nopt = (nopt%/%d)*d+1 else nopt = (nopt%/%d+1)*d+1
+  
+  return(nopt)
+}
+

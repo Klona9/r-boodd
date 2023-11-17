@@ -14,7 +14,7 @@
  # "valueForPos(x,pos)" --
  # 
  # If pos is in [n,n+1[, calculate the linear interpolation between x[n] and
- # x[n+1]. The interpolated value is:
+ # x[n+1]. The interpolated value is:
  #     x[n]+(x[n+1]-x[n])*(pos-n)
  # 
  # ------------------------------------------------------------------------
@@ -47,7 +47,37 @@ valueForPos <- function(x,pos) {
  #     * estimated transition densities of Markov chain p_n(X_i,X_{i+1})
  # 
  # ------------------------------------------------------------------------
- ##
+#' @aliases findBestEpsilon
+#' @title Calculating the optimal value of the epsilon.
+#' @description Function to find the best radius epsilon for the 
+#' truncatures in small ensembles.
+#' @param x is a process.
+#' @param s value where we predict that there can be a small set.
+#' Usually the median of the process x.
+#' @param plotIt the bool, if equals TRUE we obtain the plot of 
+#' number of blocks as a function of epsilon.
+#' @details some details
+#' @return The function returns a list with the following computed values:
+#'     * optimal epsilon
+#'     * corresponding lower bound delta
+#'     * estimated transition densities of Markov chain p_n(X_i,X_{i+1})
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @seealso \code{\link{regenboot}}
+#' @keywords bootstrap
+#' @export
+#' @examples
+#' > n=2000 # the length of the process
+#' # Generating the AR(1) process
+#' sigma=1
+#' mu=0
+#' coeff=0.75
+#'  X=rep(0,n)
+#'   for (i in 2:n-1){
+#'      X[i+1]=coeff*X[i]+rnorm(1,mu,sigma)}
+#'       # Find the small ensemble with the largest number of regeneration
+#'        sm <- findBestEpsilon(X,s=0,plotIt=FALSE)
+##
 findBestEpsilon <- function(x,s=median(x),plotIt=FALSE) {
 	n <- length(x)-1
 	y <- x-s
