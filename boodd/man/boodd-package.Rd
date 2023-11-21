@@ -78,7 +78,7 @@
 
   \code{\link{compute_power}}- Compute the power of the test.
   
-  \code{\link{bopt_cicry}}- Optimal choice of bootstrap block length for PC-process.
+  \code{\link{bopt_circy}}- Optimal choice of bootstrap block length for PC-process.
 
   }
 

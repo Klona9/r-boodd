@@ -167,9 +167,9 @@ seasonalVar.embb <- function(x,d,...) {
 # ------------------------------------------------------------------------
 ##
 seasonalACF.default <- function(x,tau,d,...) {
-  if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
-    stop("argument 'tau' must be a vector of positive integers")
-  }
+  #if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
+  #  stop("argument 'tau' must be a vector of positive integers")
+  #}
   muhat <- seasonalMean(x,d)
   x <- as.vector(x)
   n <- length(x)

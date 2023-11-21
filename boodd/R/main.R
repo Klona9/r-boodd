@@ -794,13 +794,79 @@ blockboot.stationary <- function(x,func,B,length.block,...) {
 ##
  # ------------------------------------------------------------------------
  #
- # "blockboot.seasonal <- function(x,func,B,length.block,period,...)" --
+ # "blockboot.seasonal <- function(x,func,B,length.block,period,...,
+#    method=c("movingblock","circular"),period )" --
  #
  # Generalized seasonal block bootstrap (GSBB) for time series.
  #
  # ------------------------------------------------------------------------
  ##
-blockboot.seasonal <- function(x,func,B,length.block,period,...) { # change the name 
+
+blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("movingblock","circular"),period) {
+  method <- match.arg(method)
+  if (is.null(length.block)) {
+    defaultlen <- period+1
+  }
+
+  if (length.block >= length(x)) {
+    stop("the block length must be less than the size of the time series")
+  }
+  # Test the value returned by func
+  y <- func(x,...)
+  if (!is.vector(y)) {
+    stop("Function 'func' must return a vector")
+  }
+  len <- length(y)
+  cnames <- names(y)
+
+  if (method[1] == "movingblock") {
+    res <- blockboot.seasonal.mb(x,func,B,length.block,period,...)
+  } else {
+    res <- blockboot.seasonal.ci(x,func,B,length.block,period,...)
+  }
+  obj <- list(s=res,Tn=y)
+  class(obj) <- "boodd"
+  attr(obj,"kind") <- c("block",method[1])
+  attr(obj,"func") <- func
+  return(obj)
+}
+
+
+blockboot.seasonal.mb <- function(x,func,B,length.block,period,...) { 
+  n <- length(x)
+  y <- func(x,...)
+  b <- length.block
+  limit <- n-b+1
+  # Trim the series to an entire number of periods
+  w <- n%/%period
+  # Allocate the result object
+  len <- length(y)
+  res <- matrix(nrow=B,ncol=len)
+  # Number of sections
+  s <- ((n-1) %/% b)+1
+  # Bootstrapped series
+  nx <- numeric(s*b)
+  
+  for (i in 1:B) {
+    c <- 1
+    pos <- 1
+    # The number of periodic indices c, c+d, c+2*d, ... up to n is w
+    base <- (0:(w-1))*period
+    base <- subset(base, base <= limit) # comment 
+    while (pos <= n) {
+      # Draw an index
+      idx <- sample(c+base,1)
+      nx[pos:(pos+b-1)] <- x[idx:(idx+b-1)]
+      pos <- pos+b
+      c <- (c+b-1)%%period+1
+    }
+    res[i,] <- func(nx[1:n],...)
+  }
+  return(res)
+}
+
+
+blockboot.seasonal.ci <- function(x,func,B,length.block,period,...) { 
 	n <- length(x)
 	y <- func(x,...)
 	b <- length.block

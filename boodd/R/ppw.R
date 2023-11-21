@@ -251,12 +251,8 @@ b.star <- function(data,
 #' @seealso \code{\link{blockboot.seasonal }}
 #' @keywords Bootstrap
 #' @export
-
 ##
 
-# ts time series (not necessarily in ts-format
-# d  the period 
-# PLT=TRUE  plot the Mean square error of the overall mean
 
 bopt_circy <- function(ts,d,PLT=FALSE) {
   
