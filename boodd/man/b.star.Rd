@@ -20,7 +20,8 @@ b.star(data, Kn = NULL, mmax = NULL, Bmax = NULL, c = NULL, round = FALSE)
 \item{round}{bool}
 }
 \value{
-b.star, a 2 x k vector of optimal bootstrap block lengths for the stationary bootstrap and circular bootstrap (BstarSB, BstarCB).
+b.star, a 2 x k vector of optimal bootstrap block lengths for the 
+stationary bootstrap and circular bootstrap (BstarSB, BstarCB).
 }
 \description{
 Optimal length of bootstrap blocks.
@@ -37,14 +38,20 @@ more details
  optimal_choice
 }
 \references{
-A. Patton, D.N. Politis, and H. White (2008, forthcoming), "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White".
+A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
+"CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap'
+ by D.N. Politis and H. White".
 
-Politis, D.N., and H. White (2004), "Automatic block-length selection for the dependent bootstrap." Econometric Reviews, vol. 23.
+Politis, D.N., and H. White (2004), "Automatic block-length 
+selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 }
 \seealso{
 \code{\link{blockboot}}, \code{\link{lam}}
 }
 \author{
-Original code in Matlab by A. Patton, R translation and modifications by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris Politis for their assistance and feedback. Kindly report features, deficiencies, and improvements to racinej \email{@mcmaster.ca}.
+Original code in Matlab by A. Patton, R translation and modifications
+ by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris 
+ Politis for their assistance and feedback. Kindly report features, 
+ deficiencies, and improvements to \email{racinej@mcmaster.ca}.
 }
 \keyword{blocks}

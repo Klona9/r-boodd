@@ -63,6 +63,4 @@ P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Dat
 \code{\link{jackVarBlock}},
 \code{\link{jackVarField}}}
 
-\examples{}
-
 \keyword{random fields}

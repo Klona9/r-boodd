@@ -63,8 +63,7 @@ P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Dat
 
 
 \seealso{\code{\link{plot.boodd}},
-\code{\link{summary.boodd}},
-\code{\link{boodd-class}}.}
+\code{\link{summary.boodd}}.}
 
 
 \examples{

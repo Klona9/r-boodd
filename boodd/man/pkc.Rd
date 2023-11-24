@@ -25,12 +25,10 @@ Function to plot kernel density estimates of null and alternative distributions,
 some details
 }
 \references{
-some references
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{
 \code{\link{compute_power}}
-}
-\author{
-Patrice Bertail
 }
 \keyword{bootstrap}

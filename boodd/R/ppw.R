@@ -22,14 +22,23 @@
 
 #' @aliases lam
 #' @title Lag window
-#' @description  The function lam() is used to construct a "flat-top" lag window for spectral estimation based on Politis, D.N. and J.P. Romano (1995),"Bias-Corrected Nonparametric Spectral Estimation", Journal of Time Series Analysis, vol. 16, No. 1.
+#' @description  The function lam() is used to construct a "flat-top" lag window 
+#' for spectral estimation based on Politis, D.N. and J.P. Romano (1995),
+#' "Bias-Corrected Nonparametric Spectral Estimation", Journal of Time Series 
+#' Analysis, vol. 16, No. 1.
 #' @param s a time series
 #' @keywords Optimal bootstrap block lengths
 #' @details more details
 #' @return something
-#' @author Original code in Matlab by A. Patton, R translation and modifications by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris Politis for their assistance and feedback. Kindly report features, deficiencies, and improvements to racinej \email{@mcmaster.ca}.
-#' @references A. Patton, D.N. Politis, and H. White (2008, forthcoming), "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White".
-#' @references Politis, D.N., and H. White (2004), "Automatic block-length selection for the dependent bootstrap." Econometric Reviews, vol. 23.
+#' @author Original code in Matlab by A. Patton, R translation and modifications
+#'  by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris
+#'   Politis for their assistance and feedback. Kindly report features, 
+#'   deficiencies, and improvements to \email{racinej@mcmaster.ca}.
+#' @references A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
+#' "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap' 
+#' by D.N. Politis and H. White".
+#' @references Politis, D.N., and H. White (2004), "Automatic block-length 
+#' selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 #' @seealso \code{\link{blockboot}}, \code{\link{b.star}}
 #' @keywords blocks
 #' @export
@@ -54,10 +63,17 @@ lam <- function(s){
 #' @param c a const
 #' @param round bool
 #' @details more details
-#' @return b.star, a 2 x k vector of optimal bootstrap block lengths for the stationary bootstrap and circular bootstrap (BstarSB, BstarCB).
-#' @author Original code in Matlab by A. Patton, R translation and modifications by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris Politis for their assistance and feedback. Kindly report features, deficiencies, and improvements to racinej \email{@mcmaster.ca}.
-#' @references A. Patton, D.N. Politis, and H. White (2008, forthcoming), "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White".
-#' @references Politis, D.N., and H. White (2004), "Automatic block-length selection for the dependent bootstrap." Econometric Reviews, vol. 23.
+#' @return b.star, a 2 x k vector of optimal bootstrap block lengths for the 
+#' stationary bootstrap and circular bootstrap (BstarSB, BstarCB).
+#' @author Original code in Matlab by A. Patton, R translation and modifications
+#'  by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris 
+#'  Politis for their assistance and feedback. Kindly report features, 
+#'  deficiencies, and improvements to \email{racinej@mcmaster.ca}.
+#' @references A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
+#' "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap'
+#'  by D.N. Politis and H. White".
+#' @references Politis, D.N., and H. White (2004), "Automatic block-length 
+#' selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 #' @seealso \code{\link{blockboot}}, \code{\link{lam}}
 #' @keywords blocks
 #' @export
@@ -248,7 +264,7 @@ b.star <- function(data,
 #' 
 #' Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block 
 #' length for periodically correlated time series}. 2022. hal-03472199v2
-#' @seealso \code{\link{blockboot.seasonal }}
+#' @seealso \code{\link{blockboot.seasonal}}
 #' @keywords Bootstrap
 #' @export
 ##
@@ -259,6 +275,7 @@ bopt_circy <- function(ts,d,PLT=FALSE) {
   n <- length(ts) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
   bm <- floor(n^(3/4))   # maximum block size
+  taille <- ceiling(n^(2/3))
   
   # Automatic choice of the block length for the overall mean.
   
@@ -297,16 +314,17 @@ bopt_circy <- function(ts,d,PLT=FALSE) {
   
   #  Computation of the term D in Bertail and Dudek's Bernoulli paper
   res <- vector(length=d)*0
-  KK <- taille^(2/3)
+  KK <- ceiling(n^(2/3))
   KK1 <- KK-1
   for (i in 0:KK1) {
-    res <- res+acfCoeff(ts,i,12)/pi }
+    res <- res + acfCoeff(ts,i,12)/pi }
   
   # computation of D
   D <- sum(abs(res)^2)*4*((2*pi*d)^2)/3
   
   if (PLT) {
-    MSE <- function(k,t=taille,d1=d,D1=D,G1=G){ MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
+    MSE <- function(k,t=ceiling(n^(2/3)),d1=d,D1=D,G1=G)
+      { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
     
     plot(1:10,MSE(1:10))
   }

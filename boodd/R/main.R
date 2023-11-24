@@ -180,102 +180,97 @@ summary.boodd <- function(object,...) {
  # ------------------------------------------------------------------------
  ##
 confint.boodd <- function(object,alpha=0.05,method=c("perc","bperc","aboot","tboot","tsymboot","all"),recenter,...) {
-	if (missing(method)) {
-		method <- c("perc")
-	}
-	method <- match.arg(method)
-	kind <- attr(object,"kind")
-	if (missing(recenter)) {
-		if (kind[1] == "block") {
-			recenter <- (kind[2] == "movingblock" || kind[2] == "nonoverlapping")
-		} else {
-			recenter <- FALSE
-		}
-	} else if ((method != "tboot") && (method != "tsymboot") && (method != "all")) {
-		warning("the 'recenter' argument is used only by the 'tboot' and 'tsymboot' methods")
-	}
-	s <- object$s
-	if (!is.matrix(s)) {
-		s <- matrix(s,ncol=1)
-	}
-	nc <- ncol(s)
-	B <- nrow(s)
-	T <- object$Tn
-	wantAll <- (method == "all")
-	if (wantAll) {
-		methods <- c("perc","bperc","aboot","tboot","tsymboot")
-		L <- list()
-	} else {
-		methods <- method
-	}
-
-	for (meth in methods) {
-		if ((meth == "tboot") || (meth == "tsymboot")) {
-			if ((nc %% 2) != 0) {
-				msg <- paste("The",meth,"method expects an even number of columns.")
-				if (wantAll) {
-					warning(msg)
-					res <- matrix(nrow=1,ncol=2)
-				} else {
-					stop(msg)
-				}
-			} else {
-				k <- nc/2
-				res <- matrix(nrow=k,ncol=2)
-				for (i in 1:k) {
-					b <- s[,i]
-					V <- s[,i+k]
-					if (meth == "tboot") {
-						t <- sort((b-T[i])/sqrt(V))
-						q1 <- valueForPos(t,(B+1)*alpha/2)
-						q2 <- valueForPos(t,(B+1)*(1-alpha/2))
-						res[i,] <- T[i]-c(q2,q1)*sqrt(T[i+k])
-					} else {
-						# Symmetric interval using the absolute values
-						t <- sort(abs(b-T[i])/sqrt(V))
-						q <- valueForPos(t,(B+1)*(1-alpha/2))
-						r <- q*sqrt(T[i+k])
-						res[i,] <- T[i]+c(-r,r)
-					}
-				}
-				if (recenter) {
-					C <- colMeans(s[,1:k,drop=FALSE])
-					R <- rowMeans(res)
-					res <- res + cbind(C-R,C-R)
-				}
-				rownames(res) <- colnames(s[,1:k])
-			}
-		} else {
-			res <- matrix(nrow=nc,ncol=2)
-			for (i in 1:nc) {
-				if (meth == "bperc") {
-					S <- sort(s[,i])
-					lo <- valueForPos(S,(B+1)*alpha/2)
-					up <- valueForPos(S,(B+1)*(1-alpha/2))
-					res[i,] <- c(lo,up)
-				} else if (meth == "perc") {
-					S <- sort(s[,i])
-					lo <- valueForPos(S,(B+1)*alpha/2)
-					up <- valueForPos(S,(B+1)*(1-alpha/2))
-					res[i,] <- c(2*T[i]-up,2*T[i]-lo)
-				} else if (meth == "aboot") {
-					sdboot <- sd(s[,i])
-					u <- qnorm(1-alpha/2)
-					res[i,] <- T[i]+u*sdboot*c(-1,1)
-				}
-			}
-		}
-		colnames(res) <- c("lwr","upr")
-		if (wantAll) {
-			L[[meth]] <- res
-		}
-	}
-
-	if (wantAll) {
-		return(L)
-	} else {
-		return(res)
-	}
+  if (missing(method)) {
+    method <- c("perc")
+  }
+  method <- match.arg(method)
+  kind <- attr(object,"kind")
+  if (missing(recenter)) {
+    if (kind[1] == "block") {
+      recenter <- TRUE
+    } else {
+      recenter <- FALSE
+    }
+  } 
+  
+  s <- object$s
+  if (!is.matrix(s)) {
+    s <- matrix(s,ncol=1)
+  }
+  nc <- ncol(s)
+  B <- nrow(s)
+  if (recenter) {TT<-colMeans(s)}
+  else {TT <- object$Tn}
+  wantAll <- (method == "all")
+  if (wantAll) {
+    methods <- c("perc","bperc","aboot","tboot","tsymboot")
+    L <- list()
+  } else {
+    methods <- method
+  }
+  
+  for (meth in methods) {
+    if ((meth == "tboot") || (meth == "tsymboot")) {
+      if ((nc %% 2) != 0) {
+        msg <- paste("The",meth,"method expects an even number of columns.")
+        if (wantAll) {
+          warning(msg)
+          res <- matrix(nrow=1,ncol=2)
+        } else {
+          stop(msg)
+        }
+      } else {
+        k <- nc/2
+        res <- matrix(nrow=k,ncol=2)
+        for (i in 1:k) {
+          b <- s[,i]
+          V <- s[,i+k]
+          if (meth == "tboot") {
+            t <- sort((b-TT[i])/sqrt(V))
+            q1 <- valueForPos(t,(B+1)*alpha/2)
+            q2 <- valueForPos(t,(B+1)*(1-alpha/2))
+            res[i,] <- TT[i]-c(q2,q1)*sqrt(TT[i+k])
+          } else {
+            # Symmetric interval using the absolute values
+            t <- sort(abs(b-TT[i])/sqrt(V))
+            q <- valueForPos(t,(B+1)*(1-alpha/2))
+            r <- q*sqrt(TT[i+k])
+            res[i,] <- TT[i]+c(-r,r)
+          }
+        }
+        rownames(res) <- colnames(s[,1:k])
+      }
+    } else {
+      res <- matrix(nrow=nc,ncol=2)
+      for (i in 1:nc) {
+        if (meth == "bperc") {
+          S <- sort(s[,i])
+          lo <- valueForPos(S,(B+1)*alpha/2)
+          up <- valueForPos(S,(B+1)*(1-alpha/2))
+          res[i,] <- c(lo,up)
+        } else if (meth == "perc") {
+          S <- sort(s[,i])
+          lo <- valueForPos(S,(B+1)*alpha/2)
+          up <- valueForPos(S,(B+1)*(1-alpha/2))
+          res[i,] <- c(2*TT[i]-up,2*TT[i]-lo)
+        } else if (meth == "aboot") {
+          sdboot <- sd(s[,i])
+          u <- qnorm(1-alpha/2)
+          res[i,] <- TT[i]+u*sdboot*c(-1,1)
+        }
+      }
+    }
+    colnames(res) <- c("lwr","upr")
+    if (wantAll) {
+      L[[meth]] <- res
+    }
+  }
+  
+  if (wantAll) {
+    return(L)
+  } else {
+    return(res)
+  }
 }
 
 
@@ -801,7 +796,32 @@ blockboot.stationary <- function(x,func,B,length.block,...) {
  #
  # ------------------------------------------------------------------------
  ##
+#' @aliases blockboot.seasonal
+#' @title Seasonal block bootstrap.
+#' @description The function applies generalized block bootstrap methods to a 
+#' PC processes. 
+#' This function allows the following block bootstrap methods to be used: 
+#' the GSBB algorithm in version of moving blocks and the CGSBB algorithm in 
+#' version of the circular.
+#' @param x a time series.
+#' @param func the function to apply to each sample.
+#' @param B the number of bootstrap samples.
+#' @param length.block length of blocks.
+#' @param method the generalized block bootstrap method.
+#' @param period an integer specifying the length of the period.
+#' @param ... optional additional arguments for the \code{func} function.
+#' @details some details
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block 
+#' length for periodically correlated time series}. 2022. hal-03472199v2
+#' @seealso \code{\link{blockboot}}
+#' @keywords Bootstrap
+#' @export
 
+#GSBB
+#CGSBB
 blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("movingblock","circular"),period) {
   method <- match.arg(method)
   if (is.null(length.block)) {
@@ -852,7 +872,7 @@ blockboot.seasonal.mb <- function(x,func,B,length.block,period,...) {
     pos <- 1
     # The number of periodic indices c, c+d, c+2*d, ... up to n is w
     base <- (0:(w-1))*period
-    base <- subset(base, base <= limit) # comment 
+    base <- subset(base, base <= limit) 
     while (pos <= n) {
       # Draw an index
       idx <- sample(c+base,1)
@@ -1449,25 +1469,114 @@ fieldboot <- function(arr,func,B,blocklens,...,method=c("movingblock","nonoverla
 	attr(obj,"func") <- func
     return(obj)
 }
+
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "fieldbootP(arr,blocklens,method,...)" --
+# 
+# return a bootstrap sample of the random field 
+# ------------------------------------------------------------------------
+##
+
+fieldbootP <- function(arr,blocklens,method=c("movingblock","nonoverlapping","circular")) {
+  
+  # Data lengths n_1, n_2, ..., n_d
+  dlens <- dim(arr)
+  ndims <- length(dlens)
+  if (ndims < 2) {
+    stop("expected at least 2-dimensional array")
+  }
+  if (length(blocklens) == 1) {
+    blocklens = rep(blocklens,ndims)
+  }
+  if (length(blocklens) != ndims) {
+    stop("wrong number of block lengths")
+  }
+  if (any(blocklens > dlens)) {
+    stop("block lengths must be less than data lengths in all dimensions")
+  }
+  if (any(blocklens <= 0)) {
+    stop("block lengths must be positive")
+  }
+  method <- match.arg(method)
+  # Block lengths b_1, b_2, ..., b_d
+  blens <- blocklens
+  last <- dlens-blens+1
+  fulldims <- ((dlens-1)%/%blens +1)*blens
+  
+  # Array indices as string "1:n_1,1:n_2,...,1:n_d"
+  indstr <- blockString(rep(1,ndims),dlens)
+  
+  # Build the tile indices (as strings) defining the covering
+  # of the reconstructed array
+  tiles <- blockTiles(blens,dlens)
+  tnum <- length(tiles)
+  
+  # Initialize the new array (a slightly bigger array containing an 
+  # entire number of tiles that will be trimmed later)
+  narr <- array(0,dim=fulldims)
+  origs <- integer(ndims)
+  if (method[1] == "circular") {
+    # Ensure circularity
+    arr <- completeArray(arr,blens)	
+  }
+  
+  for (j in 1:tnum) {
+    tile <- tiles[j]
+    
+    # Draw a random block in the original array
+    for (k in 1:ndims) {
+      if (method[1] == "movingblock") {
+        last <- dlens[k]-blens[k]+1
+        origs[k] <- sample(1:last,1)
+      } else if (method[1] == "nonoverlapping") {
+        origs[k] <- sample(1+blens[k]*(0:(dlens[k]%/%blens[k]-1)),1)
+      } else if (method[1] == "circular") {
+        last <- dlens[k]
+        origs[k] <- sample(1:last,1)
+      }  
+    }
+    rndblock <- blockString(origs,blens)
+    
+    # Build the command string
+    cmd <- paste0("narr[",tile,"] <- ","arr[",rndblock,"]")
+    # Eval the command
+    eval(parse(text=cmd))
+  }		
+  return(narr)
+}
+
+
+
+
+
 ##
 # ------------------------------------------------------------------------
 #
-# "tboot_dist(boot_obj,comp,PLT,nn,...)" --
+# "tboot_dist(boot_obj,comp,PLT,nn,recenter)" --
 #
 #
 # ------------------------------------------------------------------------
 ##
 #' @aliases tboot_dist
 #' @title t-bootstrap distribution
-#' @description  A function to compute and plot the t-bootstrap distribution of a statistics, when an estimator of the variance is available
+#' @description  A function to compute and plot the t-bootstrap distribution 
+#' of a statistics, when an estimator of the variance is available
 #' @param boot_obj bootstrap sample
 #' @param comp number of the component of the vector to be plotted
-#' @param PLT bool, if =TRUE, then the bootstrap histogram and the corresponding kernel estimator of the density are printed on the same graphics else it just return the t-bootstrap distribution
-#' @param nn bool, if =TRUE, then the normal approximation is superposed to the histogram
+#' @param PLT bool, if =TRUE, then the bootstrap histogram and the corresponding
+#'  kernel estimator of the density are printed on the same graphics else it 
+#'  just return the t-bootstrap distribution
+#' @param nn bool, if =TRUE, then the normal approximation is superposed 
+#' to the histogram
+#' @param recenter bool, it =TRUE, then the data is center.
 #' @details more details
-#' @returns The histogram with curves which compare the rescale centered bootstrap distribution with the normal one.
-#' @author Patrice Bertai
-#' @references some references
+#' @returns The histogram with curves which compare the rescale centered 
+#' bootstrap distribution with the normal one.
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{boots}}
 #' @keywords bootstrap
 #' @export
@@ -1495,16 +1604,17 @@ fieldboot <- function(arr,func,B,blocklens,...,method=c("movingblock","nonoverla
 #' # compare distributions
 #' plot(ecdf(tboot_dist(resb,1)),do.points=FALSE)
 
-tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE){
+tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
   boot_obj$s=as.matrix(boot_obj$s)
   d=dim(boot_obj$s)
   dhalf=d[2]/2
-
+  
   if (comp > dhalf) { print("Impossible to compute the t-bootstrap distribution for these components")
   }
-  bb=(boot_obj$s[,comp]-boot_obj$Tn[comp])/sqrt(boot_obj$s[,comp+dhalf])
+  if (recenter){ bb=(boot_obj$s[,comp]-mean(boot_obj$s[,comp]))/sqrt(boot_obj$s[,comp+dhalf])}
+  else {bb=(boot_obj$s[,comp]-boot_obj$Tn[comp])/sqrt(boot_obj$s[,comp+dhalf])}
   if (PLT==TRUE){
-    hist(bb,nclass=25,freq=FALSE,main="t-bootstrap distribution")
+    hist(bb,nclass=35,freq=FALSE,main="t-bootstrap distribution")
     lines(density(bb),col="red",type="l")}
   if (nn==TRUE) curve(dnorm,from=-3,to=3,add=TRUE,col="green",type="l")
   return(bb)
@@ -1514,22 +1624,29 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE){
 ##
 # ------------------------------------------------------------------------
 #
-# "boot_dist(boot_obj,comp,PLT,nn,...)" --
+# "boot_dist(boot_obj,comp,PLT,nn,recenter)" --
 #
 #
 # ------------------------------------------------------------------------
 ##
 #' @aliases boot_dist
 #' @title Bootstrap distribution
-#' @description A function to compute the rescaled and recentered bootstrap distribution and print it. Should be compared with the normal approximation (green line)
+#' @description A function to compute the rescaled and reentered bootstrap 
+#' distribution and print it. Should be compared with the normal approximation 
+#' (green line)
 #' @param boot_obj bootstrap sample
 #' @param comp umber of the component of the vector to be plotted
-#' @param PLT bool, if =TRUE, then the plot is effective else it just return the centered (rescaled) bootstrap distribution (to be compared to the gaussian one)
-#' @param nn bool, if =TRUE, then the normal approximation is superposed to the histogram
+#' @param PLT bool, if =TRUE, then the plot is effective else it just return 
+#' the centered (rescaled) bootstrap distribution (to be compared to 
+#' the gaussian one)
+#' @param nn bool, if =TRUE, then the normal approximation is superposed 
+#' to the histogram
+#' @param recenter bool, it =TRUE, then the data is center.
 #' @details more details
-#' @returns The histograms with curves which compare the rescale centered bootstrap distribution with the normal one.
-#' @author Patrice Bertai
-#' @references some references
+#' @returns The histograms with curves which compare the rescale centered 
+#' bootstrap distribution with the normal one.
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{bootglm}}
 #' @keywords bootstrap
 #' @export
@@ -1558,14 +1675,15 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE){
 #' plot(ecdf(tboot_dist(ressm,1)),do.points=FALSE)
 
 
-boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE){
+boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
   boot_obj$s=as.matrix(boot_obj$s)
   d=dim(boot_obj$s)
   var_star=var(boot_obj$s[,comp])
-
-  bb=(boot_obj$s[,comp]-boot_obj$Tn[comp])/sqrt(var_star)
+  
+  if (recenter) {bb=(boot_obj$s[,comp]-mean(boot_obj$s[,comp]))/sqrt(var_star)}
+  else  {bb=(boot_obj$s[,comp]-boot_obj$Tn[comp])/sqrt(var_star)}
   if (PLT==TRUE){
-    hist(bb,nclass=25,freq=FALSE,main="Standardized bootstrap distribution")
+    hist(bb,nclass=35,freq=FALSE,main="Standardized bootstrap distribution")
     lines(density(bb),col="red",type="l")}
   if (nn==TRUE) curve(dnorm,from=-3,to=3,add=TRUE,col="green",type="l")
   return(bb)
@@ -1588,12 +1706,11 @@ boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE){
 #' @param ad something
 #' @details some details
 #' @return the plot of the kernel density estimates of null and alternative distributions
-#' @author Patrice Bertail
-#' @references some references
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{compute_power}}
 #' @keywords bootstrap
 #' @export
-#' @examples
 ##
 
 pkc<- function(nul_dist,alt_dist, alpha,ad=FALSE) {
@@ -1648,12 +1765,11 @@ pkc<- function(nul_dist,alt_dist, alpha,ad=FALSE) {
 #' @param alpha is the level error of the test
 #' @details some details
 #' @return the power of the test
-#' @author Patrice Bertail
-#' @references some references
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{pkc}}
 #' @keywords bootstrap
 #' @export
-#' @examples
 ##
 compute_power <- function(null_dist, alt_dist, alpha) {
   power1 <- sum(alt_dist < quantile(null_dist, alpha/2)) /length(null_dist)

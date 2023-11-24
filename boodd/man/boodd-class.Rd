@@ -32,7 +32,7 @@ P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Dat
 \code{\link{b.star}},
 \code{\link{boot_dist}},
 \code{\link{tboot_dist}},
-\code{\link{plot_boodd}},
+\code{\link{plot.boodd}},
 \code{\link{confint.boodd}},
 \code{\link{summary.boodd}}
 \code{\link{bootsemi}},
@@ -61,21 +61,7 @@ P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Dat
 \code{\link{jackFuncBlock}},
 \code{\link{lam}},
 \code{\link{pkc}},
-\code{\link{compute_power}.}
+\code{\link{compute_power}.}}
 
 
-\examples{
-B <- 299
-n <- 200
-x <- rnorm(n)
-boo1 <- boots(x,mean,B)
-print(boo1)
-names(boo1)
-
-# bootstrap of several statistics
-mv <- function(data) {c(mean(data),var(data))}
-boo2 <- boots(x,mv,B)
-print(boo2)
-
-}
 

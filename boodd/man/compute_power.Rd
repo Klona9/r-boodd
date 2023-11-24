@@ -23,12 +23,10 @@ Function to compute the power function against an alternative distribution
 some details
 }
 \references{
-some references
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{
 \code{\link{pkc}}
-}
-\author{
-Patrice Bertail
 }
 \keyword{bootstrap}

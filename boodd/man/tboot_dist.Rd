@@ -4,22 +4,29 @@
 \alias{tboot_dist}
 \title{t-bootstrap distribution}
 \usage{
-tboot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE)
+tboot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
 }
 \arguments{
 \item{boot_obj}{bootstrap sample}
 
 \item{comp}{number of the component of the vector to be plotted}
 
-\item{PLT}{bool, if =TRUE, then the bootstrap histogram and the corresponding kernel estimator of the density are printed on the same graphics else it just return the t-bootstrap distribution}
+\item{PLT}{bool, if =TRUE, then the bootstrap histogram and the corresponding
+kernel estimator of the density are printed on the same graphics else it 
+just return the t-bootstrap distribution}
 
-\item{nn}{bool, if =TRUE, then the normal approximation is superposed to the histogram}
+\item{nn}{bool, if =TRUE, then the normal approximation is superposed 
+to the histogram}
+
+\item{recenter}{bool, it =TRUE, then the data is center.}
 }
 \value{
-The histogram with curves which compare the rescale centered bootstrap distribution with the normal one.
+The histogram with curves which compare the rescale centered 
+bootstrap distribution with the normal one.
 }
 \description{
-A function to compute and plot the t-bootstrap distribution of a statistics, when an estimator of the variance is available
+A function to compute and plot the t-bootstrap distribution 
+of a statistics, when an estimator of the variance is available
 }
 \details{
 more details
@@ -48,12 +55,10 @@ resb=boots(X,mv,B=999)
 plot(ecdf(tboot_dist(resb,1)),do.points=FALSE)
 }
 \references{
-some references
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{
 \code{\link{boots}}
-}
-\author{
-Patrice Bertai
 }
 \keyword{bootstrap}

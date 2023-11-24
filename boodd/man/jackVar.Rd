@@ -9,9 +9,9 @@ jackVar(x, func, ...)
 \arguments{
 \item{x}{a vector or a matrix.}
 
-\item{...}{optional additional arguments for the ‘func’ function.}
+\item{func}{the function to apply to each sample.}
 
-\item{funk}{the function to apply to each sample.}
+\item{...}{optional additional arguments for the ‘func’ function.}
 }
 \value{
 return a scalar or a variance-covariance matrix depending on whether 

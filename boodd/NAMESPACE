@@ -35,9 +35,16 @@ export(
     "jackVar",
     "jackVarBlock",
     "jackVarRegen",
+    "jackVarRegen.atom",
+    "jackVarRegen.smallEnsemble",
+    "jackFunc",
+    "jackFuncBlock",
+    "jackFuncRegen",
     "jackVarField", 
     "findBestEpsilon", 
-    "bopt_circy"
+    "bopt_circy", 
+    "genMM1",
+    "genETARCH"
 )
 
 S3method(plot,boodd)

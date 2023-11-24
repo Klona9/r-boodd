@@ -4,22 +4,30 @@
 \alias{boot_dist}
 \title{Bootstrap distribution}
 \usage{
-boot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE)
+boot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
 }
 \arguments{
 \item{boot_obj}{bootstrap sample}
 
 \item{comp}{umber of the component of the vector to be plotted}
 
-\item{PLT}{bool, if =TRUE, then the plot is effective else it just return the centered (rescaled) bootstrap distribution (to be compared to the gaussian one)}
+\item{PLT}{bool, if =TRUE, then the plot is effective else it just return 
+the centered (rescaled) bootstrap distribution (to be compared to 
+the gaussian one)}
 
-\item{nn}{bool, if =TRUE, then the normal approximation is superposed to the histogram}
+\item{nn}{bool, if =TRUE, then the normal approximation is superposed 
+to the histogram}
+
+\item{recenter}{bool, it =TRUE, then the data is center.}
 }
 \value{
-The histograms with curves which compare the rescale centered bootstrap distribution with the normal one.
+The histograms with curves which compare the rescale centered 
+bootstrap distribution with the normal one.
 }
 \description{
-A function to compute the rescaled and recentered bootstrap distribution and print it. Should be compared with the normal approximation (green line)
+A function to compute the rescaled and reentered bootstrap 
+distribution and print it. Should be compared with the normal approximation 
+(green line)
 }
 \details{
 more details
@@ -49,12 +57,10 @@ ressm=boots(X,mv,B=999,smooth=TRUE)
 plot(ecdf(tboot_dist(ressm,1)),do.points=FALSE)
 }
 \references{
-some references
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{
 \code{\link{bootglm}}
-}
-\author{
-Patrice Bertai
 }
 \keyword{bootstrap}

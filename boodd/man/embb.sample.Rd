@@ -50,5 +50,4 @@ P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Dat
 \seealso{\code{\link{embb}},
 \code{\link{blockboot}}.}
 
-\examples{}
 

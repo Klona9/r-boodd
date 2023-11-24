@@ -56,6 +56,16 @@
   
   \code{\link{jackVarRegen}} - Jackknife Variance for regenerative processes.
   
+  \code{\link{jackVarRegen.atom}} - Jackknife Variance for finite states Markov chains.
+  
+  \code{\link{jackVarRegen.smallEnsemble}} - Jackknife Variance for homogeneous Markov chains.
+  
+  \code{\link{jackFunc}} - Jackknife Function.
+  
+  \code{\link{jackFuncBlock}} - Jackknife Function for blocks.
+  
+  \code{\link{jackFuncRegen}} - Jackknife Function in regenerative case.
+  
   \code{\link{jackVarField}} - Jackknife Variance for random fields.
   
   \code{\link{lam}} - Lag window.
@@ -79,7 +89,11 @@
   \code{\link{compute_power}}- Compute the power of the test.
   
   \code{\link{bopt_circy}}- Optimal choice of bootstrap block length for PC-process.
-
+  
+  \code{\link{genMM1}}- Generate the queuing system process.
+  
+  \code{\link{genETARCH}}- Generate the ETAR-ARCH process.
+  
   }
 
 \section{Author}{

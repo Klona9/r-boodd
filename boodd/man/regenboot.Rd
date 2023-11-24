@@ -1,6 +1,5 @@
 \name{regenboot}
 \alias{regenboot}
-\alias{findBestEpsilon}
 \alias{smallEnsemble}
 \alias{fastNadaraya}
 
