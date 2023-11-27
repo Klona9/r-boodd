@@ -9,17 +9,21 @@ pkc(nul_dist, alt_dist, alpha, ad = FALSE)
 \arguments{
 \item{nul_dist}{is the (bootstrap or simulated) distribution under the null}
 
-\item{alt_dist}{is the (bootstrap or simulated) distribution under an alternative}
+\item{alt_dist}{is the (bootstrap or simulated) distribution under an 
+alternative}
 
 \item{alpha}{is the level error of the test}
 
 \item{ad}{something}
 }
 \value{
-the plot of the kernel density estimates of null and alternative distributions
+the plot of the kernel density estimates of null and alternative 
+distributions
 }
 \description{
-Function to plot kernel density estimates of null and alternative distributions, with acceptance region of the test an type II error againts an alternative
+Function to plot kernel density estimates of null and 
+alternative distributions, with acceptance region of the test an type II 
+error againts an alternative
 }
 \details{
 some details

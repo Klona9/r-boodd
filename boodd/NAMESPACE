@@ -44,7 +44,8 @@ export(
     "findBestEpsilon", 
     "bopt_circy", 
     "genMM1",
-    "genETARCH"
+    "genETARCH",
+    "field.sub"
 )
 
 S3method(plot,boodd)

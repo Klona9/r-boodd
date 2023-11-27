@@ -334,6 +334,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
   # Drop the last block, either because it is incomplete or because it is
   # past the last position
   nb <- li - 1
+  if(nb>0){
   
   J <- matrix(nrow=nb,ncol=p)
   for (i in 1:nb) {
@@ -350,13 +351,16 @@ jackVarRegen.atom <- function(x,func,atom,...) {
     L <- J[i,]-muJ
     V <- V + L%*%t(L)
   }
-  V <- V/(n*nb)
+  V <- V/nb^2
   if (!is.null(Tnames)) {
     rownames(V) <- Tnames
     colnames(V) <- Tnames
   }
   if (p == 1) {V <- as.vector(V)}		
-  return(V)
+  return(V)}
+  else{
+    print("There is no regenerative blocks, the variance is 0")
+    return(0)}
 }
 
 
@@ -445,6 +449,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   } else {
     nb <- max(blocknums)-1
   }
+  if (nb>0){
   data <- cbind(1:n,blocknums)
   # S: start index of block - L: block length
   S <- numeric(nb)
@@ -470,13 +475,16 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
     L <- J[i,]-muJ
     V <- V + L%*%t(L)
   }
-  V <- V/(n*nb)
+  V <- V/nb^2
   if (!is.null(Tnames)) {
     rownames(V) <- Tnames
     colnames(V) <- Tnames
   }
   if (p == 1) {V <- as.vector(V)}
-  return(V)
+  return(V)}
+  else{
+    print("There is no regenerative blocks, the variance is 0")
+    return(0)}
 }
 
 

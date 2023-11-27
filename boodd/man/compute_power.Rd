@@ -17,7 +17,8 @@ compute_power(null_dist, alt_dist, alpha)
 the power of the test
 }
 \description{
-Function to compute the power function against an alternative distribution
+Function to compute the power function against an alternative 
+distribution
 }
 \details{
 some details

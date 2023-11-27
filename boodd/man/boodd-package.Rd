@@ -45,6 +45,8 @@
   \code{\link{embb.sample}} - EMBB method.
 
   \code{\link{fieldboot}} - Random Field Bootstrap.
+  
+  \code{\link{field.sub}} - Field subsampling
 
   \code{\link{freqboot}} - Frequency Domain Bootstrap.
 

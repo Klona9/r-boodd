@@ -236,7 +236,7 @@ b.star <- function(data,
 
   }
 
-  return(cbind(BstarSB,BstarCB))
+  return(cbind(round(BstarSB), round(BstarCB)))
 
 }
 

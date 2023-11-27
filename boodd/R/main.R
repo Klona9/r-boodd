@@ -1591,9 +1591,10 @@ fieldbootP <- function(arr,blocklens,method=c("movingblock","nonoverlapping","ci
 #'     ind=which(dist==mm);
 #'     v=density(X)$y[ind];
 #'     return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
-#' # the function mv computes the estimates of the mean and variance of the quantile
-
-#' # generate a Monte Carlo approximation of the true distribution of the studentized quantile
+#' # the function mv computes the estimates of the mean and variance of the 
+#' quantile
+#' # generate a Monte Carlo approximation of the true distribution of the 
+#' studentized quantile
 #' dt=c()
 #' trueqt=qnorm(alpha)+m
 #' for (i in 1:9999){
@@ -1609,12 +1610,12 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
   d=dim(boot_obj$s)
   dhalf=d[2]/2
   
-  if (comp > dhalf) { print("Impossible to compute the t-bootstrap distribution for these components")
+  if (comp > dhalf) { print("Impossible to compute the bootstrap-t distribution for these components")
   }
   if (recenter){ bb=(boot_obj$s[,comp]-mean(boot_obj$s[,comp]))/sqrt(boot_obj$s[,comp+dhalf])}
   else {bb=(boot_obj$s[,comp]-boot_obj$Tn[comp])/sqrt(boot_obj$s[,comp+dhalf])}
   if (PLT==TRUE){
-    hist(bb,nclass=35,freq=FALSE,main="t-bootstrap distribution")
+    hist(bb,nclass=35,freq=FALSE,main="Bootstrap-t distribution")
     lines(density(bb),col="red",type="l")}
   if (nn==TRUE) curve(dnorm,from=-3,to=3,add=TRUE,col="green",type="l")
   return(bb)
@@ -1661,8 +1662,10 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
 #'   ind=which(dist==mm);
 #'   v=density(X)$y[ind];
 #'   return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
-#' # the function mv computes the estimates of the mean and variance of the quantile
-#' # generate a Monte Carlo approximation of the true distribution of the studentized quantile
+#' # the function mv computes the estimates of the mean and variance of the 
+#' quantile
+#' # generate a Monte Carlo approximation of the true distribution of the 
+#' studentized quantile
 #' dt=c()
 #' trueqt=qnorm(alpha)+m
 #' for (i in 1:9999){
@@ -1670,7 +1673,8 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
 #'   est=mv(X0)
 #'   dt[i]=(est[1]-trueqt)/sqrt(est[2])}
 #' ressm=boots(X,mv,B=999,smooth=TRUE)
-#'  # compute the smooth bootstrap distribution of the quantile and the variance of the quantile
+#'  # compute the smooth bootstrap distribution of the quantile and the 
+#'  variance of the quantile
 #' # compare distributions
 #' plot(ecdf(tboot_dist(ressm,1)),do.points=FALSE)
 
@@ -1699,13 +1703,17 @@ boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
 ##
 #' @aliases pkc
 #' @title Plot Kernel density
-#' @description Function to plot kernel density estimates of null and alternative distributions, with acceptance region of the test an type II error againts an alternative
+#' @description Function to plot kernel density estimates of null and 
+#' alternative distributions, with acceptance region of the test an type II 
+#' error againts an alternative
 #' @param nul_dist is the (bootstrap or simulated) distribution under the null
-#' @param alt_dist is the (bootstrap or simulated) distribution under an alternative
+#' @param alt_dist is the (bootstrap or simulated) distribution under an 
+#' alternative
 #' @param alpha is the level error of the test
 #' @param ad something
 #' @details some details
-#' @return the plot of the kernel density estimates of null and alternative distributions
+#' @return the plot of the kernel density estimates of null and alternative 
+#' distributions
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{compute_power}}
@@ -1759,7 +1767,8 @@ pkc<- function(nul_dist,alt_dist, alpha,ad=FALSE) {
 ##
 #' @aliases compute_power
 #' @title Computing the power of the test
-#' @description Function to compute the power function against an alternative distribution
+#' @description Function to compute the power function against an alternative 
+#' distribution
 #' @param null_dist s the (bootstrap or simulated) distribution under the null
 #' @param alt_dist is the (bootstrap or simulated) distribution under an alternative
 #' @param alpha is the level error of the test
@@ -1779,3 +1788,114 @@ compute_power <- function(null_dist, alt_dist, alpha) {
   power=power1+power2
   return(power)
 }
+
+
+##
+# ------------------------------------------------------------------------
+#
+# "field.sub(arr,func,blocklens,...)" --
+#
+# subsampling of discrete multidimensional random fields.
+#
+# ------------------------------------------------------------------------
+##
+#' @aliases field.sub
+#' @title Field subsampling 
+#' @description Subsampling of discrete multidimensional random fields.
+#' @param arr the data array.
+#' @param func the function to apply to each sample.
+#' @param blocklens a scalar or a vector of block lengths.
+#' @param ... optional additional arguments for the \code{func} function.
+#' @details The \code{arr} argument is a multidimensional array (with at least
+#'  two dimensions). The \code{blocklens} argument specifies the block lengths
+#'  in all dimensions. If it is a scalar integer value, the same size is used
+#'  for all dimensions, otherwise it must be an integer vector with as many
+#'  elements as there are dimensions in the array.
+#' @return The \code{fieldboot} function returns an object of class 
+#' \code{boodd} (see \link{class.boodd}).
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @seealso \code{\link{fieldboot}}
+#' @keywords bootstrap
+#' @export
+#' @examples 
+#' set.seed(1)
+#' # 2-dims array
+#' dlens <- c(100,50)
+#' blens <- c(6,3)
+#' arr <- array(round(rnorm(prod(dlens)),2),dim=dlens)
+#' resu<-field.sub(arr,mean,blens)
+#' hist(resu,nclass=25)
+#' N=length(resu)
+#' lB=length(blens)
+#' conf=mean(arr)-(quantile(resu,c(0.025,0.975))-mean(arr))*sqrt(lB)/sqrt(N)
+#' conf[2:1]
+#' resb=fieldboot(arr,mean,B=1000,blens)
+##
+field.sub <- function(arr,func,blocklens,...) {
+  # Test the value returned by func
+  y <- func(arr,...)
+  if (!is.vector(y)) {
+    stop("Function 'func' must return a vector")
+  }
+  len <- length(y)
+  cnames <- names(y)
+  
+  # Data lengths n_1, n_2, ..., n_d
+  dlens <- dim(arr)
+  ndims <- length(dlens)
+  if (ndims < 2) {
+    stop("expected at least 2-dimensional array")
+  }
+  if (length(blocklens) == 1) {
+    blocklens = rep(blocklens,ndims)
+  }
+  if (length(blocklens) != ndims) {
+    stop("wrong number of block lengths")
+  }
+  if (any(blocklens > dlens)) {
+    stop("block lengths must be less than data lengths in all dimensions")
+  }
+  if (any(blocklens <= 0)) {
+    stop("block lengths must be positive")
+  }
+  
+  # Block lengths b_1, b_2, ..., b_d
+  blens <- blocklens
+  last <- dlens-blens+1
+  fulldims <- ((dlens-1)%/%blens +1)*blens
+  
+  # Array indices as string "1:n_1,1:n_2,...,1:n_d"
+  indstr <- blockString(rep(1,ndims),dlens)
+  
+  # Build the tile indices (as strings) defining the covering
+  # of the reconstructed array
+  tiles <- blockTiles(blens,last)
+  tnum <- length(tiles)
+  
+  # Initialize results 
+  res <- matrix(nrow=tnum,ncol=len)
+  
+  # Initialize the new array (a slightly bigger array containing an
+  # entire number of tiles that will be trimmed later)
+  narr <- array(0,dim=fulldims)
+  origs <- integer(ndims)
+  
+  
+  for (j in 1:tnum) {
+    tile <- tiles[j]
+    
+    # Apply the statistics to the rebuilt array (trimmed to the
+    # original dimensions)
+    resCmd <- paste0("res[",j,",] <- func(arr[",tile,"],...)")
+    eval(parse(text=resCmd))
+  }
+  
+  if (len == 1) {
+    res <- as.vector(res)
+  } else if (!is.null(cnames)) {
+    colnames(res) <- cnames
+  }
+  return(res)
+}
+
