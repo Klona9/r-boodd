@@ -48,7 +48,7 @@ genMM1<-function(n,lambda,mu)
 ##
 # ------------------------------------------------------------------------
 #
-#  "genETARCH(n,alpha1,alpha2,beta)" -- ETAR-ARCH model
+#  "genETARCH(n,alpha1,alpha2,beta)" -- ETAR-ARCH -model
 #
 #
 # ------------------------------------------------------------------------
@@ -74,7 +74,7 @@ genMM1<-function(n,lambda,mu)
 #' @keywords Simulations
 #' @export
 #' @examples 
-#' etarch = genETARCH(50,1,2) 
+#' etarch = genETARCH(100,0.3,0.8,0.5) 
 #' regenboot(etarch, mean, 100)
 ##
 genETARCH<-function(n,alpha1,alpha2,beta)

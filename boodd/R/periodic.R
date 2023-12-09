@@ -11,7 +11,7 @@
 seasonalMean <- function(x,d,...) UseMethod("seasonalMean")
 seasonalVar <- function(x,d,...) UseMethod("seasonalVar")
 seasonalACF <- function(x,tau,d,...) UseMethod("seasonalACF")
-meanCoeff <- function(x,freq,...) UseMethod("meanCoeff")
+meanCoeff <- function(x,d,freq,...) UseMethod("meanCoeff")
 acfCoeff <- function(x,tau,freq,...) UseMethod("acfCoeff")
 
 
@@ -104,7 +104,7 @@ seasonalVar.default <- function(x,d,...) {
     # This is E((n-s)/d)
     nd <- floor((n-s)/d)
     res[s] <- mean( (x[s+(0:nd)*d]-muhat[s])^2 )
-  }
+  } 
   return(res)
 }
 
@@ -327,7 +327,7 @@ meanCoeff.ts <- function(x,d=frequency(x),freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
-meanCoeff.embb <- function(x,freq,...) {
+meanCoeff.embb <- function(x,d=NULL, freq,...) {
   X <- as.vector(x[,1])
   t_star <- as.vector(x[,2])
   t <- as.vector(x[,2])

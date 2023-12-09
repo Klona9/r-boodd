@@ -45,7 +45,8 @@ export(
     "bopt_circy", 
     "genMM1",
     "genETARCH",
-    "field.sub"
+    "field.sub",
+    "block.sub"
 )
 
 S3method(plot,boodd)

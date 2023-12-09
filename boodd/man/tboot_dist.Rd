@@ -43,9 +43,9 @@ mv=function(X){
     v=density(X)$y[ind];
     return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
 # the function mv computes the estimates of the mean and variance of the 
-quantile
+# quantile
 # generate a Monte Carlo approximation of the true distribution of the 
-studentized quantile
+# studentized quantile
 dt=c()
 trueqt=qnorm(alpha)+m
 for (i in 1:9999){

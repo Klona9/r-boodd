@@ -44,9 +44,9 @@ mv=function(X){
   v=density(X)$y[ind];
   return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
 # the function mv computes the estimates of the mean and variance of the 
-quantile
+# quantile
 # generate a Monte Carlo approximation of the true distribution of the 
-studentized quantile
+# studentized quantile
 dt=c()
 trueqt=qnorm(alpha)+m
 for (i in 1:9999){
@@ -55,7 +55,7 @@ for (i in 1:9999){
   dt[i]=(est[1]-trueqt)/sqrt(est[2])}
 ressm=boots(X,mv,B=999,smooth=TRUE)
  # compute the smooth bootstrap distribution of the quantile and the 
- variance of the quantile
+ # variance of the quantile
 # compare distributions
 plot(ecdf(tboot_dist(ressm,1)),do.points=FALSE)
 }

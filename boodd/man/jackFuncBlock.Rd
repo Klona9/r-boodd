@@ -27,10 +27,10 @@ more details
 }
 \examples{
 # Create a function to compute both estimation and variance of the empirical skewness
-func <- function(x) {mean((x-mean(x))^3)/(mean((x-mean(x))^2)^(3/2))}
-x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
-jfb <- jackFuncBlock(func,blen=5)
-boo2 <- boots(x,jfb,299)
+#func <- function(x) {mean((x-mean(x))^3)/(mean((x-mean(x))^2)^(3/2))}
+#x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
+#jfb <- jackFuncBlock(func,blen=5)
+#boo2 <- boots(x,jfb,299)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

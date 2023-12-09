@@ -29,19 +29,19 @@ Regenerative jackknife estimator of the variance of function
 more details
 }
 \examples{
-B=10000
-bb=0*(1:B)
-cc=0*(1:B)
-dd=0*(1:B)
-for (i in 1:B) {
-  ts=genMM1(100,2,4)
-  vv=function(ts){as.numeric(var(ts))}
-  bb[i]=mean(ts)
-  cc[i]=jackVarRegen.smallEnsemble(ts,mean)}
-var(bb)  
-mean(cc) 
-Mont-Carlo simulations
-mean(dd) 
+#B=10000
+#bb=0*(1:B)
+#cc=0*(1:B)
+#dd=0*(1:B)
+#for (i in 1:B) {
+#   ts=genMM1(100,2,4)
+#   vv=function(ts){as.numeric(var(ts))}
+#   bb[i]=mean(ts)
+#   cc[i]=jackVarRegen.smallEnsemble(ts,mean, small= findBestEpsilon(ts))}
+#var(bb)  
+#mean(cc) 
+# Mont-Carlo simulations
+#mean(dd) 
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

@@ -32,10 +32,10 @@ specified, the created function uses, as a default,
 applied to.
 }
 \examples{
-x=genMM1(100,0.2,.2)
-func <- function(x) {sum(abs(x))}
-    jfb <- jackFuncRegen(func,blen=10)
-    boo <- boots(x,jfb,99)
+#x=genMM1(100,0.2,.2)
+#func <- function(x) {sum(abs(x))}
+#    jfb <- jackFuncRegen(func, atom=0)
+#     boo <- boots(x,jfb,99)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

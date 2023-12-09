@@ -29,7 +29,7 @@ truncatures in small ensembles.
 some details
 }
 \examples{
-> n=2000 # the length of the process
+n=2000 # the length of the process
 # Generating the AR(1) process
 sigma=1
 mu=0

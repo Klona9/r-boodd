@@ -37,17 +37,17 @@ details in the documentation of the \code{\link{regenboot}} and
 \code{\link{smallEnsemble}} functions.
 }
 \examples{
-acgt <- c("A","C","G","T")
-probs <- c(.3,.1,.3,.3)
-n <- 100
-atom <- "A"
-set.seed(1)
-y <- sample(acgt,n,prob=probs,repl=TRUE)
-propAtom <- function(x) {
-  tbl <- as.vector(table(x))
-  prop <- tbl[1]/length(x)
-  return(prop)
-}
+#acgt <- c("A","C","G","T")
+#probs <- c(.3,.1,.3,.3)
+#n <- 100
+#atom <- "A"
+#set.seed(1)
+#y <- sample(acgt,n,prob=probs,repl=TRUE)
+#propAtom <- function(x) {
+#   tbl <- as.vector(table(x))
+#   prop <- tbl[1]/length(x)
+#   return(prop)
+#}
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

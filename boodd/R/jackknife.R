@@ -51,17 +51,17 @@
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' set.seed(1)
-#' x <- rnorm(101)
-#' # Function returning a single value
-#' func <- function(x) {sum(abs(x))}
-#' jackVar(x,func)
-#' # Function returning a vector with two elements
-#' mfunc <- function(x) {c(mean(abs(x)),sd(x))}
-#' jackVar(x,mfunc)
-#' # Function with additional argument
-#' funca <- function(x,p) {sum(abs(x)^p)}
-#' jackVar(x,funca,3)
+#' #set.seed(1)
+#' #x <- rnorm(101)
+#' ## Function returning a single value
+#' #func <- function(x) {sum(abs(x))}
+#' #jackVar(x,func)
+#' ## Function returning a vector with two elements
+#' #mfunc <- function(x) {c(mean(abs(x)),sd(x))}
+#' #jackVar(x,mfunc)
+#' ## Function with additional argument
+#' #funca <- function(x,p) {sum(abs(x)^p)}
+#' #jackVar(x,funca,3)
 
 
  ##
@@ -146,16 +146,12 @@ jackVar <- function(x,func,...) {
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' set.seed(1)
-#' x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
-#' # Jackknife variance estimator of 'func' with blocks of length blen
-#' blen <- 10
-#' V1 <- jackVarBlock(x,func,blen)
-#' V2 <- jackVarBlock(x,mfunc,blen)
-#' V3 <- jackVarBlock(x,funca,blen,2)
-
-
- ##
+#' #set.seed(1)
+#' #x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
+#' ## Jackknife variance estimator of 'func' with blocks of length blen
+#' #blen <- 10
+#' #V1 <- jackVarBlock(x,mean,blen)
+##
 jackVarBlock <- function(x,func,blen,...) {
   # Test the value returned by func
   Tn <- func(x,...)
@@ -231,18 +227,18 @@ jackVarBlock <- function(x,func,blen,...) {
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' acgt <- c("A","C","G","T")
-#' probs <- c(.3,.1,.3,.3)
-#' n <- 100
-#' atom <- "A"
-#' set.seed(1)
-#' y <- sample(acgt,n,prob=probs,repl=TRUE)
-#' propAtom <- function(x) {
-#'   tbl <- as.vector(table(x))
-#'   prop <- tbl[1]/length(x)
-#'   return(prop)
-#' }
-#" jackVarRegen(y,propAtom,atom=atom)
+#' #acgt <- c("A","C","G","T")
+#' #probs <- c(.3,.1,.3,.3)
+#' #n <- 100
+#' #atom <- "A"
+#' #set.seed(1)
+#' #y <- sample(acgt,n,prob=probs,repl=TRUE)
+#' #propAtom <- function(x) {
+#' #   tbl <- as.vector(table(x))
+#' #   prop <- tbl[1]/length(x)
+#' #   return(prop)
+#' #}
+#" #jackVarRegen(y,propAtom,atom=atom)
 
  ##
 jackVarRegen <- function(x,func,...,atom,small=NULL,s=median(x)) {
@@ -296,19 +292,19 @@ jackVarRegen <- function(x,func,...,atom,small=NULL,s=median(x)) {
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' B=10000
-#' bb=0*(1:B)
-#' cc=0*(1:B)
-#' dd=0*(1:B)
-#' for (i in 1:B) {
-#'   ts=genMM1(100,2,4)
-#'   vv=function(ts){as.numeric(var(ts))}
-#'   bb[i]=mean(ts)
-#'   cc[i]=jackVarRegen.atom(ts,mean,atom=0)}
-#' var(bb)  #true variance of the mean (evaluated by Monte-Carlo)
-#' mean(cc) #mean of the estimators of the variance over the 
-#' Mont-Carlo simulations
-#' mean(dd) 
+#' #B=10000
+#' #bb=0*(1:B)
+#' #cc=0*(1:B)
+#' #dd=0*(1:B)
+#' #for (i in 1:B) {
+#' #   ts=genMM1(100,2,4)
+#' #   vv=function(ts){as.numeric(var(ts))}
+#' #   bb[i]=mean(ts)
+#' #   cc[i]=jackVarRegen.atom(ts,mean,atom=0)}
+#' #var(bb)  #true variance of the mean (evaluated by Monte-Carlo)
+#' #mean(cc) #mean of the estimators of the variance over the 
+#' # Mont-Carlo simulations
+#' #mean(dd) 
 ##
 
 jackVarRegen.atom <- function(x,func,atom,...) {
@@ -401,19 +397,19 @@ jackVarRegen.atom <- function(x,func,atom,...) {
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' B=10000
-#' bb=0*(1:B)
-#' cc=0*(1:B)
-#' dd=0*(1:B)
-#' for (i in 1:B) {
-#'   ts=genMM1(100,2,4)
-#'   vv=function(ts){as.numeric(var(ts))}
-#'   bb[i]=mean(ts)
-#'   cc[i]=jackVarRegen.smallEnsemble(ts,mean)}
-#' var(bb)  
-#' mean(cc) 
-#' Mont-Carlo simulations
-#' mean(dd) 
+#' #B=10000
+#' #bb=0*(1:B)
+#' #cc=0*(1:B)
+#' #dd=0*(1:B)
+#' #for (i in 1:B) {
+#' #   ts=genMM1(100,2,4)
+#' #   vv=function(ts){as.numeric(var(ts))}
+#' #   bb[i]=mean(ts)
+#' #   cc[i]=jackVarRegen.smallEnsemble(ts,mean, small= findBestEpsilon(ts))}
+#' #var(bb)  
+#' #mean(cc) 
+#' # Mont-Carlo simulations
+#' #mean(dd) 
 jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   if (class(small)[1] != "smallEnsemble") {
     stop("expecting an object of class 'smallEnsemble'.")
@@ -527,11 +523,11 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' # Create a function to compute both estimation and variance of the empirical skewness
-#' func <- function(x) {mean((x-mean(x))^3)/(mean((x-mean(x))^2)^(3/2))}
-#' x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
-#' jf <- jackFunc(func)
-#' boo1 <- boots(x,jf,299)
+#' ## Create a function to compute both estimation and variance of the empirical skewness
+#' #func <- function(x) {mean((x-mean(x))^3)/(mean((x-mean(x))^2)^(3/2))}
+#' #x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
+#' #jf <- jackFunc(func)
+#' #boo1 <- boots(x,jf,299)
 ##
 
 
@@ -581,10 +577,10 @@ jackFunc <- function(func,...) {
 #' @export
 #' @examples
 #' # Create a function to compute both estimation and variance of the empirical skewness
-#' func <- function(x) {mean((x-mean(x))^3)/(mean((x-mean(x))^2)^(3/2))}
-#' x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
-#' jfb <- jackFuncBlock(func,blen=5)
-#' boo2 <- boots(x,jfb,299)
+#' #func <- function(x) {mean((x-mean(x))^3)/(mean((x-mean(x))^2)^(3/2))}
+#' #x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
+#' #jfb <- jackFuncBlock(func,blen=5)
+#' #boo2 <- boots(x,jfb,299)
 
 
 jackFuncBlock <- function(func,blen=NULL,...) {
@@ -638,10 +634,10 @@ jackFuncBlock <- function(func,blen=NULL,...) {
 #' @keywords Jackknife
 #' @export
 #' @examples
-#' x=genMM1(100,0.2,.2)
-#' func <- function(x) {sum(abs(x))}
-#'     jfb <- jackFuncRegen(func,blen=10)
-#'     boo <- boots(x,jfb,99)
+#' #x=genMM1(100,0.2,.2)
+#' #func <- function(x) {sum(abs(x))}
+#' #    jfb <- jackFuncRegen(func, atom=0)
+#' #     boo <- boots(x,jfb,99)
 ##
 
 jackFuncRegen <- function(func,atom=atom,small=NULL,...) {

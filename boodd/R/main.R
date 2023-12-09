@@ -7,486 +7,8 @@
 # This file is part of the boodd project.
 # ===========================================================================
 
-##
- # ------------------------------------------------------------------------
- #
- # "boots(x,func,B,...)" --
- #
- # Bootstrap for the iid case.
- #
- # ------------------------------------------------------------------------
- ##
-boots <- function(x,func,B,smooth=FALSE,moonsize=NULL,mreplace=TRUE,...) {
-	# Test the value returned by func
-	y <- func(x,...)
-	if (!is.vector(y)) {
-		stop("Function 'func' must return a vector")
-	}
-	len <- length(y)
-	cnames <- names(y)
-	res <- matrix(nrow=B,ncol=len)
-	if (is.matrix(x)) {
-		n <- nrow(x)
-	} else {
-		n <- length(x)
-	}
-	# Moon ('m out of n') bootstrap parameters
-	if (is.null(moonsize)) {
-		m <- n
-		repl <- TRUE
-	} else {
-		m <- moonsize
-		repl <- mreplace
-	}
-	hn <- 0
-	if (smooth) {
-		# Estimate unbiased cross-validation bandwith for smoothing
-		s <- sd(as.vector(x))
-		hn = bw.ucv(as.vector(x),lower=s*0.000001,upper=s*2)
-	}
-	if (is.matrix(x)) {
-		# N is different for each column
-		num <- m*ncol(x)
-	} else {
-		num <- m
-	}
-	N <- rep(0,num)
-   	for (i in 1:B) {
-		ind <- sample(1:n,size=m,replace=repl)
-		if (smooth) {
-			N <- rnorm(num,0,hn)
-		}
-		if (is.matrix(x)) {
-			res[i,] <- func(x[ind,]+matrix(N,nrow=m),...)
-		} else {
-			res[i,] <- func(x[ind]+N,...)
-		}
-	}
-	if (len == 1) {
-		res <- as.vector(res)
-	} else if (!is.null(cnames)) {
-		colnames(res) <- cnames
-	}
-	obj <- list(s=res,Tn=y)
-	class(obj) <- "boodd"
-	attr(obj,"kind") <- "iid"
-	attr(obj,"func") <- func
-    return(obj)
-}
 
 
-##
- # ------------------------------------------------------------------------
- #
- # "plot.boodd <- function(x,...)" --
- #
- # Plot an object of class 'boodd' returned by the
- # boots/bootsemi/blockboot/regenboot/etc functions.
- # See R-3.2.2/src/library/stats/R/plot.lm.R
- #
- # ------------------------------------------------------------------------
- ##
-plot.boodd <- function(x,with.density=TRUE,which,byrow=FALSE,...) {
-	iargs <- list(...)
-	s <- x$s
-	if (!is.matrix(x$s)) {
-		s <- matrix(x$s,ncol=1)
-		colnames(s) <- deparse(substitute(x))
-	}
-	nc <- ncol(s)
-	if (missing(which)) {
-		which <- 1:nc
-	}
-	if (length(which) > 6) {
-		which <- which[1:6]
-		warning("can't display more than 6 columns.")
-	}
-	len <- length(which)
-	if (len > 1) {
-		vals <- 1:len
-		if ((len %% 2) == 1) {vals <- append(vals,len+1)}
-		layout(matrix(vals,nrow=2,byrow=byrow))
-	}
-	res <- list()
-	names <- colnames(s)
-	for (i in 1:len) {
-		oargs <- iargs
-		ci <- which[i]
-		if (ci > nc) {
-			stop("column index out of bounds")
-		}
-		X <- s[,ci]
-		oargs$x <- X
-		oargs$prob <- TRUE
-		cname <- names[ci]
-		if (is.null(cname) || cname == "") {
-			cname <- paste("column",ci)
-		}
-		if (length(iargs) == 0 || is.null(iargs$main) || is.na(iargs$main[i])) {
-			oargs$main <- paste("Histogram of",cname)
-		} else {
-			oargs$main <- iargs$main[i]
-		}
-		if (length(iargs) != 0 && !is.null(iargs$xlab) && !is.na(iargs$xlab[i])) {
-			oargs$xlab <- iargs$xlab[i]
-		} else if (!is.null(cname)) {
-			oargs$xlab <- cname
-		} else {
-			oargs$xlab <- paste("x",i,sep="")
-		}
-
-		if (with.density) {
-			H <- hist(X,plot=FALSE)
-			D <- density(X)
-			yl <- c(0,max(max(H$density),max(D$y)))
-			oargs$ylim <- yl
-			H <- do.call(hist,oargs)
-			lines(density(X))
-		} else {
-			H <- do.call(hist,oargs)
-		}
-		res[[i]] <- H
-	}
-	if (len == 1) {res <- res[[1]]}
-	layout(1)
-	invisible(res)
-}
-
-
-##
- # ------------------------------------------------------------------------
- #
- # "summary.boodd <- function(object,...)" --
- #
- # Print a summary of an object of class 'boodd' returned by
- # the boots/bootsemi/blockboot/regenboot/etc functions.
- #
- # ------------------------------------------------------------------------
- ##
-summary.boodd <- function(object,...) {
-	message("kind = ",paste(attr(object,"kind"),collapse=" "))
-	summary.default(object$s)
-}
-
-
-##
- # ------------------------------------------------------------------------
- #
- # "confint.boodd <- function(object,alpha,method,recenter,...)" --
- #
- # Calculate a confidence interval for an object of class 'boodd' returned by
- # the boots/bootsemi/blockboot/regenboot/etc functions.
- #
- # ------------------------------------------------------------------------
- ##
-confint.boodd <- function(object,alpha=0.05,method=c("perc","bperc","aboot","tboot","tsymboot","all"),recenter,...) {
-  if (missing(method)) {
-    method <- c("perc")
-  }
-  method <- match.arg(method)
-  kind <- attr(object,"kind")
-  if (missing(recenter)) {
-    if (kind[1] == "block") {
-      recenter <- TRUE
-    } else {
-      recenter <- FALSE
-    }
-  } 
-  
-  s <- object$s
-  if (!is.matrix(s)) {
-    s <- matrix(s,ncol=1)
-  }
-  nc <- ncol(s)
-  B <- nrow(s)
-  if (recenter) {TT<-colMeans(s)}
-  else {TT <- object$Tn}
-  wantAll <- (method == "all")
-  if (wantAll) {
-    methods <- c("perc","bperc","aboot","tboot","tsymboot")
-    L <- list()
-  } else {
-    methods <- method
-  }
-  
-  for (meth in methods) {
-    if ((meth == "tboot") || (meth == "tsymboot")) {
-      if ((nc %% 2) != 0) {
-        msg <- paste("The",meth,"method expects an even number of columns.")
-        if (wantAll) {
-          warning(msg)
-          res <- matrix(nrow=1,ncol=2)
-        } else {
-          stop(msg)
-        }
-      } else {
-        k <- nc/2
-        res <- matrix(nrow=k,ncol=2)
-        for (i in 1:k) {
-          b <- s[,i]
-          V <- s[,i+k]
-          if (meth == "tboot") {
-            t <- sort((b-TT[i])/sqrt(V))
-            q1 <- valueForPos(t,(B+1)*alpha/2)
-            q2 <- valueForPos(t,(B+1)*(1-alpha/2))
-            res[i,] <- TT[i]-c(q2,q1)*sqrt(TT[i+k])
-          } else {
-            # Symmetric interval using the absolute values
-            t <- sort(abs(b-TT[i])/sqrt(V))
-            q <- valueForPos(t,(B+1)*(1-alpha/2))
-            r <- q*sqrt(TT[i+k])
-            res[i,] <- TT[i]+c(-r,r)
-          }
-        }
-        rownames(res) <- colnames(s[,1:k])
-      }
-    } else {
-      res <- matrix(nrow=nc,ncol=2)
-      for (i in 1:nc) {
-        if (meth == "bperc") {
-          S <- sort(s[,i])
-          lo <- valueForPos(S,(B+1)*alpha/2)
-          up <- valueForPos(S,(B+1)*(1-alpha/2))
-          res[i,] <- c(lo,up)
-        } else if (meth == "perc") {
-          S <- sort(s[,i])
-          lo <- valueForPos(S,(B+1)*alpha/2)
-          up <- valueForPos(S,(B+1)*(1-alpha/2))
-          res[i,] <- c(2*TT[i]-up,2*TT[i]-lo)
-        } else if (meth == "aboot") {
-          sdboot <- sd(s[,i])
-          u <- qnorm(1-alpha/2)
-          res[i,] <- TT[i]+u*sdboot*c(-1,1)
-        }
-      }
-    }
-    colnames(res) <- c("lwr","upr")
-    if (wantAll) {
-      L[[meth]] <- res
-    }
-  }
-  
-  if (wantAll) {
-    return(L)
-  } else {
-    return(res)
-  }
-}
-
-
-##
- # ------------------------------------------------------------------------
- #
- # "bootsemi(x,func,B,...,model,params,model.fit,model.sim)" --
- #
- # Bootstrap for time series.
- #
- # ------------------------------------------------------------------------
- ##
-bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL) {
-	# Test the value returned by func
-	y <- func(x,...)
-	if (!is.vector(y)) {
-		stop("Function 'func' must return a vector")
-	}
-	len <- length(y)
-	cnames <- names(y)
-
-	if (!is.null(model.fit) || !is.null(model.sim)) {
-		if (!is.null(model.fit) && !is.null(model.sim)) {
-			res <- bootsemi.generic(x,func,B,model.fit,model.sim,params,...)
-		} else {
-			stop("both arguments 'model.fit' and 'model.sim' are required.")
-		}
-	} else {
-		model <- match.arg(model)
-		if (model[1] == "ARIMA") {
-			res <- bootsemi.arima(x,func,B,params,...)
-		} else if (model[1] == "GARCH") {
-			res <- bootsemi.garch(x,func,B,params,...)
-		} else {
-			stop("unknown model ",model[1])
-		}
-	}
-
-	if (len == 1) {
-		res <- as.vector(res)
-	} else if (!is.null(cnames)) {
-		colnames(res) <- cnames
-	}
-	obj <- list(s=res,Tn=y)
-	class(obj) <- "boodd"
-	attr(obj,"kind") <- "semi"
-	attr(obj,"func") <- func
-    return(obj)
-}
-
-
-##
- # ------------------------------------------------------------------------
- #
- # "bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...)" --
- #
- # Bootstrap for generically modelled time series.
- #
- # ------------------------------------------------------------------------
- ##
-bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...) {
-    n <- length(x)
-	y <- func(x,...)
-	len <- length(y)
-	res <- matrix(nrow=B,ncol=len)
-
-	# Fit the model
-	fit <- model.fit(x,params)
-	# Centered residuals epsilon-tilde
-	eps_hat <- fit$residuals
-	eps_tilde <- eps_hat - mean(eps_hat)
-
-	for (i in 1:B) {
-		# Bootstrap the centered residuals
-		eps_star <- sample(eps_tilde,size=n,replace=TRUE)
-		xstar <- model.sim(fit,eps_star,params)
-		res[i,] <- func(xstar,...)
-	}
-	return(res)
-}
-
-
-##
- # ------------------------------------------------------------------------
- #
- # "bootsemi.arima <- function(x,func,B,params,...)" --
- #
- # Bootstrap for arima modelled time series. The arima() function from the
- # stats package uses the following definition of the ARMA model:
- #     X[t] = a[1]X[t-1] + … + a[p]X[t-p] + e[t] + b[1]e[t-1] + … + b[q]e[t-q]
- #
- # ------------------------------------------------------------------------
- ##
-bootsemi.arima <- function(x,func,B,params,...) {
-    n <- length(x)
-	y <- func(x,...)
-	len <- length(y)
-	res <- matrix(nrow=B,ncol=len)
-	lor <- length(params)
-	if ((lor != 2) && (lor != 3)) {
-		stop("wrong 'params' argument. Should be vector (p,q) or (p,d,q).")
-	}
-	if (length(params) == 2) {
-		# Assume (p,q) specified and d=0
-		params[3] <- params[2]
-		params[2] <- 0
-	}
-	p <- params[1]
-	d <- params[2]
-	q <- params[3]
-	phi <- 0
-	theta <- 0
-	# Fit the ARIMA model
-	fit <- arima(x,params)
-	# Estimated coefficients
-	coeffs <- coef(fit)
-	if (p > 0) {
-		phi <- coeffs[1:p]
-	}
-	if (q > 0) {
-		theta <- coeffs[(p+1):(p+q)]
-	}
-
-	# Centered residuals epsilon-tilde
-	eps_hat <- residuals(fit)
-	eps_tilde <- eps_hat - mean(eps_hat)
-	xstar <- numeric(n)
-	if (p > 0) {
-		xstar[1:p] <- x[1:p]
-	}
-
-	for (i in 1:B) {
-		# Bootstrap the centered residuals
-		neweps <- sample(eps_tilde,size=n,replace=TRUE)
-		for (t in (p+1):n) {
-			xstar[t] <- neweps[t]
-			if (p>0) {
-				xstar[t] <- xstar[t]+sum(phi*xstar[(t-1):(t-p)])
-			}
-			if (q>0 && t>q) {
-				xstar[t] <- xstar[t]+sum(theta*neweps[(t-1):(t-q)])
-			}
-		}
-		res[i,] <- func(xstar,...)
-	}
-	return(res)
-}
-
-# tools::assertError
-
-##
- # ------------------------------------------------------------------------
- #
- # "bootsemi.garch <- function(x,func,B,params,...)" --
- #
- # Residual bootstrap for GARCH modelled variance. See Shimizu p.69sq.
- #
- # epsilon_t = sqrt(h_t) * eta_t = sigma_t * eta_t
- # h_t = sigma_t^2 = omega + \sum _{i=1}^{q} alpha_{i} epsilon_{t-i}^{2} + \sum_{i=1}^{p} beta_{i} sigma_{t-i}^{2}
- #
- # ------------------------------------------------------------------------
- ##
-bootsemi.garch <- function(x,func,B,params,...) {
-	n <- length(x)
-	y <- func(x,...)
-	len <- length(y)
-	res <- matrix(nrow=B,ncol=len)
-	lor <- length(params)
-	if ((lor != 1) && (lor != 2)) {
-		stop("wrong 'params' argument. Should be vector (q) or (p,q).")
-	}
-	if (length(params) == 1) {
-		# Assume it is an ARCH(q)
-		params[2] <- params[1]
-		params[1] <- 0
-	}
-	p <- params[1]
-	q <- params[2]
-	if (q < 1) {stop("One must have q>0.")}
-
-	# Step 1: fit the GARCH model
-	fit <- garch(x,params)
-	coeffs <- coef(fit)
-	omega <- coeffs[1]
-	alpha <- coeffs[2:(q+1)]
-	beta <- coeffs[(q+2):(p+q+1)]
-	if (alpha+beta >= 1) {
-		warning("the fitted series does not verify the stationarity condition (the sum of the coefficients is greater than 1)")
-	}
-
-	# Step 2: compute the estimated heteroscedasticity. It is returned in
-	# the first column of fit$fitted.values. NB: the garch function puts
-	# NAs in the first maxpq values. We restore them to the unconditional
-	# variance (which is the value they receive in the tseries_pred_garch
-	# function. See source code of the tseries package).
-
-	# Unconditional variance
-	uv <- omega/(1-alpha-beta)
-	sigt <- fit$fitted.values[,1]
-	sigt[is.na(sigt)] <- sqrt(uv)
-
-	# Step 3: the residuals are not yet standardised
-	etahat <- as.vector(x)/sigt
-	etatil <- scale(etahat)
-
-	for (i in 1:B) {
-		# Step 4: draw from eta_tilde
-		etastar <- sample(etatil,n,replace=TRUE)
-
-		# Step 5: generate the bootstrapped process
-		epsstar <- sigt*etastar
-		res[i,] <- func(epsstar,...)
-	}
-
-	return(res)
-}
 
 
 ##
@@ -1592,9 +1114,9 @@ fieldbootP <- function(arr,blocklens,method=c("movingblock","nonoverlapping","ci
 #'     v=density(X)$y[ind];
 #'     return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
 #' # the function mv computes the estimates of the mean and variance of the 
-#' quantile
+#' # quantile
 #' # generate a Monte Carlo approximation of the true distribution of the 
-#' studentized quantile
+#' # studentized quantile
 #' dt=c()
 #' trueqt=qnorm(alpha)+m
 #' for (i in 1:9999){
@@ -1663,9 +1185,9 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
 #'   v=density(X)$y[ind];
 #'   return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
 #' # the function mv computes the estimates of the mean and variance of the 
-#' quantile
+#' # quantile
 #' # generate a Monte Carlo approximation of the true distribution of the 
-#' studentized quantile
+#' # studentized quantile
 #' dt=c()
 #' trueqt=qnorm(alpha)+m
 #' for (i in 1:9999){
@@ -1674,7 +1196,7 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
 #'   dt[i]=(est[1]-trueqt)/sqrt(est[2])}
 #' ressm=boots(X,mv,B=999,smooth=TRUE)
 #'  # compute the smooth bootstrap distribution of the quantile and the 
-#'  variance of the quantile
+#'  # variance of the quantile
 #' # compare distributions
 #' plot(ecdf(tboot_dist(ressm,1)),do.points=FALSE)
 
@@ -1899,3 +1421,47 @@ field.sub <- function(arr,func,blocklens,...) {
   return(res)
 }
 
+
+# ------------------------------------------------------------------------
+#
+# "block.sub<- function(x,func,length.block,...)" --
+#
+# Block subsampling for time series using moving blocks.
+#
+# ------------------------------------------------------------------------
+##
+#' @aliases block.sub
+#' @title Block subsampling 
+#' @description Block subsampling for time series using moving blocks.
+#' @param x the data.
+#' @param func the function to apply to each sample.
+#' @param lenght.block a scalar or a vector of block lengths.
+#' @param ... optional additional arguments for the \code{func} function.
+#' @details sth
+#' @return sth
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @seealso \code{\link{fieldboot}}
+#' @keywords bootstrap
+#' @export
+
+block.sub<- function(x,func,length.block,...) {
+  n <- length(x)
+  y <- func(x,...)
+  b <- length.block
+  len <- length(y)
+  
+  # Number of blocks
+  q <- n-b+1
+  res <- matrix(nrow=q,ncol=len)
+  
+  # Number of sections
+  s <- ((n-1) %/% b)+1
+  # Bootstrapped series
+  nx <- numeric(s*b)
+  
+  for (idx in 1:q) {
+    res[idx,] <- func(x[idx:(idx+b-1)],...)
+  }
+  return(res)
+} 

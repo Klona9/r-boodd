@@ -36,13 +36,11 @@ Then
 \deqn{V=\frac{1}{n\ bnum}\sum_{i=1}^bnum (J^{i}-\bar{J})^t(J^{i}-\bar{J}).}
 }
 \examples{
-set.seed(1)
-x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
-# Jackknife variance estimator of 'func' with blocks of length blen
-blen <- 10
-V1 <- jackVarBlock(x,func,blen)
-V2 <- jackVarBlock(x,mfunc,blen)
-V3 <- jackVarBlock(x,funca,blen,2)
+#set.seed(1)
+#x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
+## Jackknife variance estimator of 'func' with blocks of length blen
+#blen <- 10
+#V1 <- jackVarBlock(x,mean,blen)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

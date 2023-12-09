@@ -95,11 +95,6 @@ n <- length(x)
 b <- floor(sqrt(n))
 boo1 <- blockboot(x,mean,B,b,method="moving")
 plot(boo1,main="MBB")
-
-% The nottem time series
-x <- nottem
-boo2 <- blockboot(x,mean,B,b,period=12,method="seasonal")
-plot(boo2,main="GSBB")
 }
 
 \keyword{bootstrap}

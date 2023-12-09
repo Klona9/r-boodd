@@ -14,7 +14,7 @@ Description: Companion package, functions, data sets, examples for the book
         Patrice Bertail and Anna Dudek (2023), Bootstrap for Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek).
 License: GPL (>= 2)
 URL: http://www.r-project.org
-Collate: main.R periodic.R utils.R jackknife.R ppw.R generate_process.R
+Collate: main.R periodic.R utils.R jackknife.R ppw.R boots.R plot.boodd.R summary.boodd.R confint.boodd.R generate_process.R bootsemi.R
 Depends: stats, tseries
 NeedsCompilation: yes
 Packaged: 2023-10-20 14:20:18 UTC; karolina

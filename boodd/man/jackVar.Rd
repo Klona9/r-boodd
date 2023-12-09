@@ -36,17 +36,17 @@ Then, for \eqn{T_n=func(x)}:
 where \emph{p} is the size of the vector returned by the function \code{func}.
 }
 \examples{
-set.seed(1)
-x <- rnorm(101)
-# Function returning a single value
-func <- function(x) {sum(abs(x))}
-jackVar(x,func)
-# Function returning a vector with two elements
-mfunc <- function(x) {c(mean(abs(x)),sd(x))}
-jackVar(x,mfunc)
-# Function with additional argument
-funca <- function(x,p) {sum(abs(x)^p)}
-jackVar(x,funca,3)
+#set.seed(1)
+#x <- rnorm(101)
+## Function returning a single value
+#func <- function(x) {sum(abs(x))}
+#jackVar(x,func)
+## Function returning a vector with two elements
+#mfunc <- function(x) {c(mean(abs(x)),sd(x))}
+#jackVar(x,mfunc)
+## Function with additional argument
+#funca <- function(x,p) {sum(abs(x)^p)}
+#jackVar(x,funca,3)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
