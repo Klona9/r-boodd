@@ -52,19 +52,28 @@ valueForPos <- function(x,pos) {
 #' @description Function to find the best radius epsilon for the 
 #' truncatures in small ensembles.
 #' @param x is a process.
-#' @param s value where we predict that there can be a small set.
-#' Usually the median of the process x.
-#' @param plotIt the bool, if equals TRUE we obtain the plot of 
-#' number of blocks as a function of epsilon.
-#' @details some details
-#' @return The function returns a list with the following computed values:
-#'     * optimal epsilon
-#'     * corresponding lower bound delta
-#'     * estimated transition densities of Markov chain p_n(X_i,X_{i+1})
+#' @param s a real number which represents the center of the small ensemble.
+#' @param plotIt (logical)iIf TRUE, draw plot of the number of regenerations as
+#'  a function of the small ensemble radius.
+#' @details The function \code{fastNadaraya} computes the estimated transition
+#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
+#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
+#' estimator of the transition density, with a bandwith \emph{h} provided by the
+#' user. The optimal \emph{h} is automatically computed inside the function
+#' \code{findBestEpsilon}.
+#' 
+#' @return \code{findBestEpsilon} and \code{smallEnsemble} return an object of class \code{smallEnsemble}
+#' which is a list with the following components:
+#'   \itemize{
+#'     \item \emph{s}: the middle of the small ensemble
+#'     \item \emph{epsilon}: the estimated best radius of the ensemble
+#'     \item \emph{delta}: the estimated lower bound of the transition probability
+#'     \item \emph{trans}: the estimated transition densities \eqn{p_n(X_i,X_{i+1})}
+#'   }
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{regenboot}}
-#' @keywords bootstrap
+#' @keywords regenerative,bootstrap,Markov chains
 #' @export
 #' @examples
 #' n=2000 # the length of the process
@@ -157,6 +166,36 @@ smallEnsemble <- function(s,eps,delta,trans) {
  # 
  # ------------------------------------------------------------------------
  ##
+#' @aliases fastNadaraya
+#' @title Nadaraya Watson estimator.
+#' @description Function to calculate the Nadaraya Watson estimator in order to 
+#' calculate the estimator of the transition kernels.
+#' @param x is a process.
+#' @param h value of the bandwith.
+#' @details The function \code{fastNadaraya} computes the estimated transition
+#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
+#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
+#' estimator of the transition density, with a bandwith \emph{h} provided by the
+#' user. The optimal \emph{h} is automatically computed inside the function
+#' \code{findBestEpsilon}.
+#' @return returns a vector of size \code{length(x)-1}.
+#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
+#' Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
+#' 
+#' P. Bertail and S. Clémençon.
+#' \emph{Regeneration-based statistics for Harris recurrent
+#'   Markov chains}, pages 1--54.
+#' Number 187 in Lecture notes in Statistics. Springer.
+#' 
+#' Radulovi\'{c}, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
+#' @seealso \code{\link{boots}},
+#' \code{\link{blockboot}},
+#' \code{\link{plot.boodd}},
+#' \code{\link{confint.boodd}}.
+#' @keywords regenerative,bootstrap,Markov chains
+#' @export
 fastNadaraya <- function(x,h) {
 	n <- length(x)-1
 	Xi <- x[1:n]

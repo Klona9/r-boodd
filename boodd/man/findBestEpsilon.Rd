@@ -9,24 +9,32 @@ findBestEpsilon(x, s = median(x), plotIt = FALSE)
 \arguments{
 \item{x}{is a process.}
 
-\item{s}{value where we predict that there can be a small set.
-Usually the median of the process x.}
+\item{s}{a real number which represents the center of the small ensemble.}
 
-\item{plotIt}{the bool, if equals TRUE we obtain the plot of 
-number of blocks as a function of epsilon.}
+\item{plotIt}{(logical)iIf TRUE, draw plot of the number of regenerations as
+a function of the small ensemble radius.}
 }
 \value{
-The function returns a list with the following computed values:
-    * optimal epsilon
-    * corresponding lower bound delta
-    * estimated transition densities of Markov chain p_n(X_i,X_{i+1})
+\code{findBestEpsilon} and \code{smallEnsemble} return an object of class \code{smallEnsemble}
+which is a list with the following components:
+  \itemize{
+    \item \emph{s}: the middle of the small ensemble
+    \item \emph{epsilon}: the estimated best radius of the ensemble
+    \item \emph{delta}: the estimated lower bound of the transition probability
+    \item \emph{trans}: the estimated transition densities \eqn{p_n(X_i,X_{i+1})}
+  }
 }
 \description{
 Function to find the best radius epsilon for the 
 truncatures in small ensembles.
 }
 \details{
-some details
+The function \code{fastNadaraya} computes the estimated transition
+densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
+particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
+estimator of the transition density, with a bandwith \emph{h} provided by the
+user. The optimal \emph{h} is automatically computed inside the function
+\code{findBestEpsilon}.
 }
 \examples{
 n=2000 # the length of the process
@@ -47,4 +55,5 @@ Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 \seealso{
 \code{\link{regenboot}}
 }
-\keyword{bootstrap}
+\keyword{chains}
+\keyword{regenerative,bootstrap,Markov}

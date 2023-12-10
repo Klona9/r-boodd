@@ -46,7 +46,8 @@ export(
     "genMM1",
     "genETARCH",
     "field.sub",
-    "block.sub"
+    "block.sub", 
+    "fastNadaraya"
 )
 
 S3method(plot,boodd)
