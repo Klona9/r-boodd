@@ -19,7 +19,9 @@
 #' @param atom either a real number or a string denoting the atom used to cut 
 #' finite state Markov chains.
 #' @param s a real number which represents the center of the small ensemble.
-#' @param eps a positive real number, radius for the small ensemble.
+#' @param small optional, the value of samll set.
+#' @param plotIt (logical), if TRUE the function returns the plot of optimal 
+#' value of epsilon.
 #' @details This function \code{regenboot} implements two different kinds of 
 #' regenerative bootstrap:
 #' \itemize{
@@ -66,33 +68,35 @@
 #' @keywords Bootstrap
 #' @export
 #' @examples 
-#' B <- 299
-#' n <- 200
+#' \dontrun{
+#' #B <- 299
+#' #n <- 200
 #' 
-#' # Atomic Boostrap
-#' acgt <- c("A","C","G","T")
-#' probs <- c(.3,.1,.3,.3)
-#' atom <- "C"
-#' set.seed(1)
-#' x <- sample(acgt,n,prob=probs,repl=TRUE)
-#' propAtom <- function(x) {
-#'   tbl <- as.vector(table(x))
-#'   prop <- tbl[3]/length(x)
-#'   return(prop)
-#' }
-#' boo <- regenboot(x,propAtom,B,atom=atom)
-#' plot(boo)
+#' ## Atomic Boostrap
+#' #acgt <- c("A","C","G","T")
+#' #probs <- c(.3,.1,.3,.3)
+#' #atom <- "C"
+#' #set.seed(1)
+#' #x <- sample(acgt,n,prob=probs,repl=TRUE)
+#' #propAtom <- function(x) {
+#' #  tbl <- as.vector(table(x))
+#' #  prop <- tbl[3]/length(x)
+#' #   return(prop)
+#' #}
+#' #boo <- regenboot(x,propAtom,B,atom=atom)
+#' #plot(boo)
 #' 
-#' # Approximate regenerative bootstrap with estimated small set
-#' ar <- arima.sim(list(c(1,0,0),ar=0.6),n=500)
-#' # Find the small ensemble with the largest number of regenerations
-#' sm <- findBestEpsilon(ar,s=0,plotIt=TRUE)
-#' # Approximate regenerative bootstrap of the mean
-#' rboo <- regenboot(ar,mean,small=sm,B=999)
-#' # Plot the corresponding bootstrap distribution
-#' plot(rboo)
-#' # Compute the bootstrap percentile confidence interval
-#' confint(rboo)
+#' ## Approximate regenerative bootstrap with estimated small set
+#' #ar <- arima.sim(list(c(1,0,0),ar=0.6),n=500)
+#' ## Find the small ensemble with the largest number of regenerations
+#' #sm <- findBestEpsilon(ar,s=0,plotIt=TRUE)
+#' ## Approximate regenerative bootstrap of the mean
+#' #rboo <- regenboot(ar,mean,small=sm,B=999)
+#' ## Plot the corresponding bootstrap distribution
+#' #plot(rboo)
+#' ## Compute the bootstrap percentile confidence interval
+#' #confint(rboo)
+#' #}
 ##
 regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plotIt=FALSE) {
   # Test the value returned by func

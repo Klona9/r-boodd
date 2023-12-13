@@ -71,30 +71,30 @@
 #' 
 #' \dontrun{
 #'   # A GARCH(1,1) process (needs the TSA package)
-#'   library(TSA)
-#'   x <- garch.sim(alpha=c(1.5,0.4),beta=0.2,n=n)
-#'   # bootstrap of several statistics 
-#'   mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
-#'   boo2 <- bootsemi(x,mv,B,model="GARCH",params=c(1,1))
-#'   
-#'   # A TAR(1,1,1) process using the generic implementation.
-#'   # This example needs the TSA package for the tar and tar.sim functions.
-#'   library(TSA)
-#'   x <- tar.sim(n=n,Phi1=c(0,0.5),Phi2=c(0,-1.8),thd=-1,d=1,p=1,sigma1=1,sigma2=2)$y
-#'   # Define the fitting function. The 'params' argument is of the form c(p1, p2, d).
-#'   myfit <- function(x,params) {
-#'     res <- tar(x, p1=params[1], p2=params[2], d=params[3], order.select=FALSE)
-#'     return(res)
+#'   #library(TSA)
+#'   #x <- garch.sim(alpha=c(1.5,0.4),beta=0.2,n=n)
+#'   ## bootstrap of several statistics 
+#'   #mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
+#'   #boo2 <- bootsemi(x,mv,B,model="GARCH",params=c(1,1))
+#'   #
+#'   ## A TAR(1,1,1) process using the generic implementation.
+#'   ## This example needs the TSA package for the tar and tar.sim functions.
+#'   #library(TSA)
+#'   #x <- tar.sim(n=n,Phi1=c(0,0.5),Phi2=c(0,-1.8),thd=-1,d=1,p=1,sigma1=1,sigma2=2)$y
+#'   ## Define the fitting function. The 'params' argument is of the form c(p1, p2, d).
+#'   #myfit <- function(x,params) {
+#'    # res <- tar(x, p1=params[1], p2=params[2], d=params[3], order.select=FALSE)
+#'    # return(res)
 #'   }
-#'   # Define the simulation function. The 'fit' argument is a TAR model fitted 
-#'   # by the tar function.
-#'   mysim <- function(fit,innov,params) {
-#'     n <- length(fit$y)
-#'     nx <- tar.sim(fit,ntransient=0,n=n)$y
-#'     return(nx)
-#'   }
-#'   boo3 <- bootsemi(x,mean,B,params=c(1,1,1),model.fit=myfit,model.sim=mysim)
-#'   print(boo3)
+#'   ## Define the simulation function. The 'fit' argument is a TAR model fitted 
+#'   ## by the tar function.
+#'   #mysim <- function(fit,innov,params) {
+#'    # n <- length(fit$y)
+#'    # nx <- tar.sim(fit,ntransient=0,n=n)$y
+#'    # return(nx)
+#'   #}
+#'   #boo3 <- bootsemi(x,mean,B,params=c(1,1,1),model.fit=myfit,model.sim=mysim)
+#'   #print(boo3)
 #' }
 
 bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL) {

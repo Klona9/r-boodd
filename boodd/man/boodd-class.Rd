@@ -44,7 +44,7 @@ P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Dat
 \code{\link{bootglm}},
 \code{\link{fieldboot}},
 \code{\link{findBestEpsilon}},
-\code{\link{smallEnsemble}},
+\code{\link{jackVarRegen.smallEnsemble}},
 \code{\link{fastNadaraya}},
 \code{\link{seasonalMean}},
 \code{\link{seasonalVar}},

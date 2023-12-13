@@ -12,7 +12,7 @@ seasonalMean <- function(x,d,...) UseMethod("seasonalMean")
 seasonalVar <- function(x,d,...) UseMethod("seasonalVar")
 seasonalACF <- function(x,tau,d,...) UseMethod("seasonalACF")
 meanCoeff <- function(x,d,freq,...) UseMethod("meanCoeff")
-acfCoeff <- function(x,tau,freq,...) UseMethod("acfCoeff")
+acfCoeff <- function(x,tau,d,freq,...) UseMethod("acfCoeff")
 
 
 ##
@@ -33,8 +33,8 @@ seasonalMean.default <- function(x,d,...) {
   if (n < d) {
     d <- n
   }
-  F <- factor(rep(1:d,length.out=n))
-  res <- tapply(x,F,mean)
+  FF <- factor(rep(1:d,length.out=n))
+  res <- tapply(x,FF,mean)
   return(as.vector(res))
 }
 
@@ -427,7 +427,7 @@ acfCoeff.ts <- function(x,tau,d=frequency(x),freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
-acfCoeff.embb <- function(x,tau,freq,...) {
+acfCoeff.embb <- function(x,tau,d=NULL,freq,...) {
   if (!is.vector(tau) || !(round(tau)==tau)) {
     stop("argument 'tau' must be a vector of integers")
   }

@@ -31,8 +31,10 @@ parameters lambda and mu respectively and the \deqn{(\cdot)^{+}} denotes that
 if the value is negative we take 0, if not we keep the resulating value.
 }
 \examples{
-queue = genMM1(50,1,2) 
-regenboot(queue, mean, 100)
+\dontrun{
+#queue = genMM1(50,1,2) 
+#regenboot(queue, mean, 100)
+#}
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

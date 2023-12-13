@@ -35,109 +35,6 @@ valueForPos <- function(x,pos) {
 }
 
 
-## 
- # ------------------------------------------------------------------------
- # 
- # "findBestEpsilon(x,s)" --
- # 
- # Find the best radius epsilon for the truncatures in small ensembles. The
- # function returns a list with the following computed values:
- #     * optimal epsilon
- #     * corresponding lower bound delta
- #     * estimated transition densities of Markov chain p_n(X_i,X_{i+1})
- # 
- # ------------------------------------------------------------------------
-#' @aliases findBestEpsilon
-#' @title Calculating the optimal value of the epsilon.
-#' @description Function to find the best radius epsilon for the 
-#' truncatures in small ensembles.
-#' @param x is a process.
-#' @param s a real number which represents the center of the small ensemble.
-#' @param plotIt (logical)iIf TRUE, draw plot of the number of regenerations as
-#'  a function of the small ensemble radius.
-#' @details The function \code{fastNadaraya} computes the estimated transition
-#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-#' estimator of the transition density, with a bandwith \emph{h} provided by the
-#' user. The optimal \emph{h} is automatically computed inside the function
-#' \code{findBestEpsilon}.
-#' 
-#' @return \code{findBestEpsilon} and \code{smallEnsemble} return an object of class \code{smallEnsemble}
-#' which is a list with the following components:
-#'   \itemize{
-#'     \item \emph{s}: the middle of the small ensemble
-#'     \item \emph{epsilon}: the estimated best radius of the ensemble
-#'     \item \emph{delta}: the estimated lower bound of the transition probability
-#'     \item \emph{trans}: the estimated transition densities \eqn{p_n(X_i,X_{i+1})}
-#'   }
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' @seealso \code{\link{regenboot}}
-#' @keywords regenerative,bootstrap,Markov chains
-#' @export
-#' @examples
-#' n=2000 # the length of the process
-#' # Generating the AR(1) process
-#' sigma=1
-#' mu=0
-#' coeff=0.75
-#'  X=rep(0,n)
-#'   for (i in 2:n-1){
-#'      X[i+1]=coeff*X[i]+rnorm(1,mu,sigma)}
-#'       # Find the small ensemble with the largest number of regeneration
-#'        sm <- findBestEpsilon(X,s=0,plotIt=FALSE)
-##
-findBestEpsilon <- function(x,s=median(x),plotIt=FALSE) {
-	n <- length(x)-1
-	y <- x-s
-	q <- quantile(abs(y),0.9)
-	eps <- seq(from=0,q,len=200)[-1]
-	leps <- length(eps)
-	
-	delta <- numeric(leps)
-	N_eps <- numeric(leps)
-	h <- bandw1(x)
-
-	# Estimator of the transition densities p_n(X_i,X_{i+1})
-	p_XiXip1 <- fastNadaraya(x,h)
-	if (min(p_XiXip1) == 0) {
-		loc0 <- (p_XiXip1 == 0)
-		# To avoid NaN when dividing by p_XiXip1
-		p_XiXip1[loc0] <- 1
-		p_XiXip1[loc0] <- min(p_XiXip1)/10
-	} 
-	
-	# Kernel estimator of the transition. S is a subdivision of the
-	# interval [s-q,s+q] (q is max(eps)).
-	S <- seq(from=s-q,to=s+q,len=500)
-	f <- naradamar(S,S,x,h)
-	
-	# Compute the estimation of the number of blocks for all the values of
-	# epsilon
-	for (j in 1:leps) {
-		e <- eps[j]
-		l_eps <- sum(S <= s-e)
-		u_eps <- sum(S <= s+e)
-		delta[j] <- min(f[l_eps:u_eps,l_eps:u_eps])
-		# Indicator if pairs (X_i,X_{i+1}) located inside the interval [s-epsilon,s+epsilon]
-		voisin <- (x[1:n]>=s-e)*(x[2:(n+1)]>=s-e)*(x[1:n]<=s+e)*(x[2:(n+1)]<=s+e)
-		# Estimator of the number of regenerative blocks
-		N_eps[j]=delta[j]*sum(voisin/p_XiXip1)
-	}
-	
-	optidx <- which.max(N_eps)
-	
-	if (plotIt) {
-		plot(eps,N_eps,type="l",xlab="epsilon",ylab=expression(N[eps]))
-		abline(h=0,col="gray")
-		abline(v=eps[optidx],col="red")
-		text(eps[optidx],1,round(eps[optidx],4))
-	}
-	res <- list(s=s,epsilon=eps[optidx],delta=delta[optidx],trans=p_XiXip1)
-	class(res) <- "smallEnsemble"
-	return(res)
-}
-	
 
 ## 
  # ------------------------------------------------------------------------
@@ -156,56 +53,6 @@ smallEnsemble <- function(s,eps,delta,trans) {
 }
 
 
-## 
- # ------------------------------------------------------------------------
- # 
- # "fastNadaraya(x,h)" --
- # 
- # Compute the Nadaraya-Watson estimator p_n(X_i,X_{i+1}) of the transition
- # density p(x,y).
- # 
- # ------------------------------------------------------------------------
- ##
-#' @aliases fastNadaraya
-#' @title Nadaraya Watson estimator.
-#' @description Function to calculate the Nadaraya Watson estimator in order to 
-#' calculate the estimator of the transition kernels.
-#' @param x is a process.
-#' @param h value of the bandwith.
-#' @details The function \code{fastNadaraya} computes the estimated transition
-#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-#' estimator of the transition density, with a bandwith \emph{h} provided by the
-#' user. The optimal \emph{h} is automatically computed inside the function
-#' \code{findBestEpsilon}.
-#' @return returns a vector of size \code{length(x)-1}.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
-#' Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
-#' 
-#' P. Bertail and S. Clémençon.
-#' \emph{Regeneration-based statistics for Harris recurrent
-#'   Markov chains}, pages 1--54.
-#' Number 187 in Lecture notes in Statistics. Springer.
-#' 
-#' Radulovi\'{c}, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
-#' @seealso \code{\link{boots}},
-#' \code{\link{blockboot}},
-#' \code{\link{plot.boodd}},
-#' \code{\link{confint.boodd}}.
-#' @keywords regenerative,bootstrap,Markov chains
-#' @export
-fastNadaraya <- function(x,h) {
-	n <- length(x)-1
-	Xi <- x[1:n]
-	Xip1 <- x[2:(n+1)]
-	f <- numeric(n)
-	for (i in 1:n) {
-		f[i] <- mean(dnorm((x[i]-Xi)/h)*dnorm((x[i+1]-Xip1)/h))/mean(dnorm((x[i]-x)/h))/h
-	}
-	return(f)
-}
 
 # # See also in package stats
 # # The Nadaraya–Watson kernel regression estimate.
@@ -313,6 +160,7 @@ smoothingCoefficients <- function(n,h,kernel="normal") {
  # 
  # ------------------------------------------------------------------------
  ##
+utils::globalVariables("absx")
 qVar <- function(x,alpha,hn=NULL,kernel=c("gaussian","epanechnikov","rectangular")) {
 	if (!is.vector(x)) {
 		stop("x must be a vector")

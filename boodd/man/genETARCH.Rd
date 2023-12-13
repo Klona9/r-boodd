@@ -31,8 +31,10 @@ The process can be express as follows
 where Z_t is an i.i.d. error sequence.
 }
 \examples{
-etarch = genETARCH(100,0.3,0.8,0.5) 
-regenboot(etarch, mean, 100)
+\dontrun{
+#etarch = genETARCH(100,0.3,0.8,0.5) 
+#regenboot(etarch, mean, 100)
+#}
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

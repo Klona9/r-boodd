@@ -207,8 +207,7 @@ jackVarBlock <- function(x,func,blen,...) {
 #' @details 	The \code{jackVarRegen} function is similar to \code{jackVarBlock}
 #'  in the case of regenerative statistics. It handles variable length blocks
 #' and supports both the finite states and homogeneous Markov chains. See
-#' details in the documentation of the \code{\link{regenboot}} and 
-#' \code{\link{smallEnsemble}} functions.
+#' details in the documentation of the \code{\link{regenboot}}.
 #' @return return a scalar or a variance-covariance matrix depending on whether 
 #' the function ‘func’ is univariate or multivariate. If the function ‘func’
 #' returns a vector of length ‘p’, the variance-covariance matrix has

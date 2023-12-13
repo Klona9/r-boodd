@@ -17,14 +17,14 @@ samples obtained with the EMBB, CEMBB, GSBB, CGSBB.
 }
 
 \usage{
-	meanCoeff(x,d,freq=NULL,\dots)
-	acfCoeff(x,tau,d,freq=NULL,\dots)
+	meanCoeff(x,d,freq,\dots)
+	acfCoeff(x,tau,d,freq,\dots)
 
-\method{meanCoeff}{default}(x,d,freq=NULL,\dots)
-\method{acfCoeff}{default}(x,tau,d,freq=NULL,\dots)
+\method{meanCoeff}{default}(x,d,freq,\dots)
+\method{acfCoeff}{default}(x,tau,d,freq,\dots)
 
-\method{meanCoeff}{ts}(x,d=frequency(x),freq=NULL,\dots)
-\method{acfCoeff}{ts}(x,tau,d=frequency(x),freq=NULL,\dots)
+\method{meanCoeff}{ts}(x,d=frequency(x),freq,\dots)
+\method{acfCoeff}{ts}(x,tau,d=frequency(x),freq,\dots)
 }
 
 \arguments{

@@ -22,8 +22,8 @@ the mean and autocovariance functions.
 \method{seasonalMean}{embb}(x,d,\dots)
 \method{seasonalVar}{embb}(x,d,\dots)
 \method{seasonalACF}{embb}(x,tau,d,\dots)
-\method{meanCoeff}{embb}(x,freq,\dots)
-\method{acfCoeff}{embb}(x,tau,freq,\dots)
+\method{meanCoeff}{embb}(x,d,freq,\dots)
+\method{acfCoeff}{embb}(x,tau,d,freq,\dots)
 
 }
 
@@ -54,11 +54,6 @@ lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{
 columns if \code{tau} is a vector.
 }
 
-\author{
-	Bernard Desgraupes \cr
-	\email{bernard.desgraupes@parisnanterre.fr}\cr
-	University of Paris Ouest - Nanterre - Lab Modal'X \cr \cr
-}
 
 \references{
 A.E. Dudek (2015). Circular block bootstrap for coefficients of autocovariance function of almost periodically correlated time series, \emph{Metrika}, 78(3),  313-335.

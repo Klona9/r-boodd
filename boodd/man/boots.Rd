@@ -58,12 +58,13 @@ confint(boo1)
 confint(boo1,method="bperc")
 
 # bootstrap of several statistics 
-mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
+mv <- function(data) {c(mean(data),var(data))} # compute mean and variance
 boo2 <- boots(x,mv,B)
-# Compute both percentile and t-percentile confidence intervals when variance is bootstrapped
+# Compute percentile and t-percentile confidence intervals 
+# when variance is bootstrapped
 confint(boo2,method="all")
 
-# Naive Bootstrap of all the output parameters of lm (linear regression) function
+# Naive Bootstrap of the output parameters of lm (linear regression) function
 sigma <- 0.2
 y <- x+rnorm(n)
 data <- as.matrix(data.frame(x,y))
@@ -74,16 +75,21 @@ boo3 <- boots(data,nlm,B)
 # Smoothed bootstrap for quantiles 
 boo4 <- boots(x,median,B) # without smoothing
 plot(boo4)
-boo5 <- boots(x,median,B,smooth=TRUE) # with smoothing using a cross-validation estimator of the window
+boo5 <- boots(x,median,B,smooth=TRUE) 
+# with smoothing using a cross-validation estimator of the window
 plot(boo5)
 
 # Moon bootstrap 
 n <- 10000
 x <- rnorm(n)
-boo6 <- boots(x,max,B) # i.i.d bootstrap is not consistant for the max
-boo7 <- boots(x,max,B,moonsize=sqrt(n)) # a reasonable approximation with moon bootstrap
-boo8 <- boots(x,max,B,moonsize=sqrt(n),mreplace=TRUE) # quite similar with or without 
-# due to the fact that the probability to observe ties in a bootstrap sample  when moonsize=sqrt(n) is very small. 
+# i.i.d bootstrap is not consistant for the max
+boo6 <- boots(x,max,B) 
+# a reasonable approximation with moon bootstrap
+boo7 <- boots(x,max,B,moonsize=sqrt(n)) 
+# quite similar with or without 
+# due to the fact that the probability to observe ties in a bootstrap sample
+# when moonsize=sqrt(n) is very small.
+boo8 <- boots(x,max,B,moonsize=sqrt(n),mreplace=TRUE) 
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
