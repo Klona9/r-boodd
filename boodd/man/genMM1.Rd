@@ -2,33 +2,31 @@
 % Please edit documentation in R/generate_process.R
 \name{genMM1}
 \alias{genMM1}
-\title{Generate the queuing system process.}
+\title{Generate an M/M/1 Queue Process}
 \usage{
 genMM1(n, lambda, mu)
 }
 \arguments{
-\item{n}{The length of the process}
+\item{n}{Length of the process to simulate.}
 
-\item{lambda}{The first parameter of the exponential distribution 
-(look for a details below)}
+\item{lambda}{Rate parameter for the Poisson arrival process (arrival rate).}
 
-\item{mu}{The second parameter of the exponential distribution
-(look for a details below)}
+\item{mu}{Rate parameter for the exponential service times (service rate).}
 }
 \value{
-1xn dimensional matrix with the simulated values of queuing system
+A numeric vector of length `n+1`, representing the number of customers 
+in the queue at each time step.
 }
 \description{
-Function to generate the queuing system process
+Simulates an M/M/1 queue process for a given number of time steps.
+ The M/M/1 queue is a single-server queue with Poisson arrivals and 
+ exponential service times.
 }
 \details{
-The queuing system is an example of the regenerative process. 
-MM1 indicate that there is one person to who handles the queue. The queing 
-process in this function has a following equation
-\deqn{X_{t+1}=(X_t+U_t-V_t)^{+}},
-where \deqn{U_t} and \deqn{V_t} has an exponential distribution with 
-parameters lambda and mu respectively and the \deqn{(\cdot)^{+}} denotes that
-if the value is negative we take 0, if not we keep the resulating value.
+The M/M/1 queue is represented by the equation 
+\deqn{\(X_{t+1} = \max(0, (X_t + U_t - V_t))\)},
+where \(U_t\) and \(V_t\) are exponentially distributed random variables with 
+parameters `lambda` and `mu`, respectively.
 }
 \examples{
 \dontrun{

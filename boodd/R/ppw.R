@@ -52,37 +52,46 @@ lam <- function(s){
 ## tsboot() in the boot library (Angelo Canty and Brian Ripley
 ## (2008). boot: Bootstrap R (S-Plus) Functions. R package version
 ## 1.2-34.) you ought to use the option round=TRUE.
-
-#' @aliases b.star
-#' @title Optimal length of bootstrap blocks.
-#' @details The function b.star() returns the optimal bootstrap block lengths.
-#' @param data a time series
-#' @param Kn a const
-#' @param mmax a const
-#' @param Bmax a const
-#' @param c a const
-#' @param round bool
-#' @details more details
-#' @return b.star, a 2 x k vector of optimal bootstrap block lengths for the 
-#' stationary bootstrap and circular bootstrap (BstarSB, BstarCB).
-#' @author Original code in Matlab by A. Patton, R translation and modifications
-#'  by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris 
-#'  Politis for their assistance and feedback. Kindly report features, 
-#'  deficiencies, and improvements to \email{racinej@mcmaster.ca}.
-#' @references A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
-#' "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap'
-#'  by D.N. Politis and H. White".
-#' @references Politis, D.N., and H. White (2004), "Automatic block-length 
-#' selection for the dependent bootstrap." Econometric Reviews, vol. 23.
+#' @title Determine Optimal Bootstrap Block Lengths
+#' @description  
+# This function calculates the optimal bootstrap block lengths for both the 
+# stationary bootstrap and circular bootstrap methods, based on the data provided.
+#' @param data A time series or a matrix of time series data.
+#' @param Kn An integer constant used in the calculation (default determined
+#  by the data).
+#' @param mmax An integer constant representing the maximum lag (default 
+# determined by the data).
+#' @param Bmax  An integer constant representing the maximum block length
+#  (default determined by the data).
+#' @param c A numeric constant used in critical value calculations (default
+#  is the 97.5% quantile of the normal distribution).
+#' @param round A boolean indicating whether the resulting block lengths should be rounded.
+#' @return A 2 x k matrix, where each column represents a time series and each row 
+#         provides the optimal block length for the stationary bootstrap (first row)
+#         and circular bootstrap (second row).
+#' @details 
+# A `b.star` computes optimal block lengths for bootstrapping time series data, 
+# utilizing autocorrelation and autocovariance measures. The function incorporates 
+# several parameters, including `Kn`, `mmax`, `Bmax`, and `c`, to refine the 
+# block length calculations. The method involves a detailed analysis of the data's 
+# autocorrelation structure to identify the most suitable block lengths for 
+# bootstrapping procedures.
+#' @examples
+# Simulate an ARIMA process
+# X <- arima.sim(n = 200, model = list(ar = c(0.5, 0.4), na = 0.5))
+# Calculate the optimal bootstrap block lengths
+# optimal_choice <- b.star(X)
+# print(optimal_choice)
+#' @references 
+# Patton, A., Politis, D.N., and White, H. (2008). "Correction to `Automatic 
+# Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White."
+# Politis, D.N., and White, H. (2004). "Automatic Block-Length Selection for the 
+# Dependent Bootstrap." Econometric Reviews, vol. 23.
+# selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 #' @seealso \code{\link{blockboot}}, \code{\link{lam}}
 #' @keywords blocks
 #' @export
-#'
-#' @examples
-#'
-#'  X=arima.sim(n=200, model=list(ar=c(0.5,0.4), na=0.5))
-#'  optimal_choice=b.star(X)
-#'  optimal_choice
+
 
 
 
@@ -251,14 +260,25 @@ b.star <- function(data,
 # 
 # ------------------------------------------------------------------------
 #' @aliases bopt_circy
-#' @title Optimal choice of bootstrap block length for PC-process.
-#' @description Calculate the optimal length of the block for GSBB and EMBB 
-#' algorithms.
-#' @param ts a process.
-#' @param d a period of the process.
-#' @param PLT bool, if PLT equals TRUE we obtain the plot the Mean square 
-#' error of the overall mean.
-#' @details some details
+#' @title Optimal Bootstrap Block Length for Periodically Correlated Time Series.
+#' @description Calculates the optimal block length for Generalized Seasonal 
+#' Block Bootstrap (GSBB) 
+#' and Empirical Moving Block Bootstrap (EMBB) algorithms for periodically 
+#' correlated time series.
+#' @param ts A time series data vector.
+#' @param d A period of the time series.
+#' @param PLT A boolean; if TRUE, the function plots the Mean Square Error (MSE) 
+#'        of the overall mean for various block lengths.
+#' @details The function `bopt_circy` computes the optimal block length for bootstrap 
+#' algorithms suitable for handling periodically correlated (PC) time series. 
+#' The calculation is based on minimizing the mean square error of the overall 
+#' mean estimation. The function utilizes the seasonal autocorrelation function (ACF) 
+#' and other statistical measures to determine the most effective block length 
+#' for the bootstrap process. If `PLT` is set to TRUE, the function also provides 
+#' a visual plot of MSE against different block lengths.
+#' @return 
+#' Returns the optimal block length as a numeric value, calculated for the 
+#' given periodically correlated time series.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
@@ -266,6 +286,13 @@ b.star <- function(data,
 #' length for periodically correlated time series}. 2022. hal-03472199v2
 #' @seealso \code{\link{blockboot.seasonal}}
 #' @keywords Bootstrap
+#' # Generate a periodically correlated time series
+#' ts <- arima.sim(n = 200, model = list(ar = c(0.5, 0.4), na = 0.5))
+#' d <- 12 # Assuming a monthly period for the time series
+#' # Calculate the optimal block length
+#' optimal_choice <- bopt_circy(ts, d)
+#' print(optimal_choice)
+#'
 #' @export
 ##
 

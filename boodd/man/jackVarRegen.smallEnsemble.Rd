@@ -9,13 +9,16 @@ jackVarRegen.smallEnsemble(x, func, small, ...)
 jackVarRegen.smallEnsemble(x, func, small, ...)
 }
 \arguments{
-\item{x}{a vector or a matrix.}
+\item{x}{A vector or matrix representing the data from a homogeneous Markov 
+chain.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{A function to be applied to the data. The function should take a 
+vector or matrix as input and return a scalar or vector.}
 
-\item{small}{an object of class ‘smallEnsemble’ (see ‘regenboot’).}
+\item{small}{An object of class ‘smallEnsemble’, used for the regenerative 
+approach in jackknife variance estimation.}
 
-\item{...}{optional additional arguments for the ‘func’ function.}
+\item{...}{Optional additional arguments for the ‘func’ function.}
 }
 \value{
 return a scalar or a variance-covariance matrix depending on whether 
@@ -23,22 +26,28 @@ the function ‘func’ is univariate or multivariate. If the function ‘func�
 returns a vector of length ‘p’, the variance-covariance matrix has
 size ‘p x p’.
 
-return a scalar or a variance-covariance matrix depending on whether 
-the function ‘func’ is univariate or multivariate. If the function ‘func’
-returns a vector of length ‘p’, the variance-covariance matrix has
-size ‘p x p’.
+Returns a scalar or a variance-covariance matrix, depending on whether 
+        the function ‘func’ is univariate or multivariate. If ‘func’ returns 
+        a vector of length ‘p’, the resulting variance-covariance matrix 
+        will have dimensions ‘p x p’.
 }
 \description{
 Regenerative jackknife estimator of the variance of function
 'func' for homogeneous Markov chains.
 
-Regenerative jackknife estimator of the variance of function
-'func' for homogeneous Markov chains.
+Estimates the jackknife variance of a function applied to
+ homogeneous Markov chains using a regenerative approach and a 
+ 'smallEnsemble' object.
 }
 \details{
 more details
 
-more details
+The function uses a regenerative approach to estimate the 
+jackknife variance for functions applied to homogeneous Markov chains. 
+It relies on a 'smallEnsemble'  object to define the regenerative structure 
+of the data. The function is particularly useful in situations where the data
+exhibits regenerative properties, such as certain types of Markov chains or 
+queueing models.
 }
 \examples{
 #B=10000

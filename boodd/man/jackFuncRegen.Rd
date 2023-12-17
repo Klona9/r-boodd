@@ -9,26 +9,31 @@ jackFuncRegen(func, atom = atom, small = NULL, ...)
 jackFuncRegen(func, atom = atom, small = NULL, ...)
 }
 \arguments{
-\item{func}{The function for which we calculate statistic and the jackknife 
-variance}
+\item{func}{A function for which the statistic and the jackknife variance 
+are to be calculated.}
 
-\item{atom}{Atom used to cut finite states Markov chains.}
+\item{atom}{Atom used to segment finite state Markov chains in the 
+regeneration method.}
 
-\item{small}{An object of class ‘smallEnsemble’ (see ‘regenboot’).}
+\item{small}{An optional object of class ‘smallEnsemble’, typically used with 
+‘regenboot’ for efficient regeneration-based resampling.}
 
-\item{...}{Optional additional arguments for the \code{func} function}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
 Return a function object that takes a single vector argument.
 
-Return a function object that takes a single vector argument.
+A function object that, when applied to a single vector argument, 
+        computes the specified statistic and its jackknife variance based 
+        on regeneration.
 }
 \description{
 A function which return a function computing func and the 
 regeneration based jackknife estimator of the variance of func.
 
-A function which return a function computing func and the 
-regeneration based jackknife estimator of the variance of func.
+Creates a function that calculates both a specified statistic 
+and its jackknife variance estimator based on regeneration for regenerative 
+data.
 }
 \details{
 The \code{jackFuncBlock} function is similar but uses the estimated 
@@ -38,12 +43,11 @@ specified, the created function uses, as a default,
 \code{floor(n^(1/3))} where \code{n} is the length of the vector it is
 applied to.
 
-The \code{jackFuncBlock} function is similar but uses the estimated 
-jackknife variance based on non-overlapping blocks (calculated with the
-\code{jackVarBlock} function). If the \code{blen} argument is not
-specified, the created function uses, as a default,
-\code{floor(n^(1/3))} where \code{n} is the length of the vector it is
-applied to.
+The function `jackFuncRegen` is designed for use with regenerative data, 
+such as finite state Markov chains. It employs regeneration-based methods 
+to estimate the jackknife variance of a given statistic. This function is 
+particularly useful in conjunction with functions like `regenboot` and 
+provides an alternative to block-based methods like `jackFuncBlock`.
 }
 \examples{
 #x=genMM1(100,0.2,.2)

@@ -11,17 +11,38 @@
 #' @aliases block.sub
 #' @title Block subsampling 
 #' @description Block subsampling for time series using moving blocks.
-#' @param x the data.
-#' @param func the function to apply to each sample.
-#' @param length.block a scalar or a vector of block lengths.
+#' @param x A numeric vector or time series data.
+#' @param func The function to apply to each sample.
+#' @param length.block A scalar or a vector indicating the lengths of the blocks. 
 #' @param ... optional additional arguments for the \code{func} function.
-#' @details sth
-#' @return sth
+#' @details  This function performs block subsampling on time series data using
+#'  the moving block method. 
+#' It applies a specified function to each subsample defined by block lengths.
+#' `block.sub` divides the input time series `x` into overlapping
+#'  blocks of size `length.block` and applies the function `func` to each 
+#'  block. The function `func` should be capable of handling a vector input and
+#'  should return a single value or a vector of fixed length. The results from
+#'  applying `func` to each block are compiled and returned as a matrix.
+#' @return A matrix with rows corresponding to the results of applying `func` to 
+#' each block. The number of columns in the matrix is equal to the length 
+#' of the output of the `func` function.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{fieldboot}}
 #' @keywords bootstrap
 #' @export
+#' @examples
+#' # Generate a random time series of 100 elements
+#' set.seed(123) # Set seed for reproducibility
+#' data <- rnorm(100) # Generate random data
+
+#' # Define a simple function to apply - here, calculating the mean
+#' simpleFunc <- function(x) {
+#'   mean(x)
+#' }
+
+#' # Apply block.sub with block length of 5
+#' result <- block.sub(data, simpleFunc, length.block = 5)
 
 block.sub<- function(x,func,length.block,...) {
   n <- length(x)

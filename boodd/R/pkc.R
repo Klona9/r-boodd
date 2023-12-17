@@ -7,26 +7,44 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases pkc
-#' @title Plot Kernel density
-#' @description Function to plot kernel density estimates of null and 
-#' alternative distributions, with acceptance region of the test an type II 
-#' error againts an alternative
-#' @param nul_dist is the (bootstrap or simulated) distribution under the null
-#' @param alt_dist is the (bootstrap or simulated) distribution under an 
-#' alternative
-#' @param alpha is the level error of the test
-#' @param ad something
-#' @details some details
-#' @return the plot of the kernel density estimates of null and alternative 
-#' distributions
+#' @title Plot Kernel Density Estimates for Null and Alternative Distributions.
+#' @description  Plots kernel density estimates for null and alternative distributions, 
+#' showing the acceptance region for a hypothesis test and highlighting 
+#' the type II error against an alternative hypothesis.
+#' @param nul_dist Numeric vector representing the distribution under the null 
+#' hypothesis.
+#' @param alt_dist Numeric vector representing the distribution under an 
+#' alternative hypothesis.
+#' @param alpha Significance level of the test (type I error rate).
+#' @details This function visualizes the kernel density estimates for two 
+#' distributions:
+#' one under the null hypothesis and the other under an alternative hypothesis.
+#' It highlights the acceptance region of the test (defined by the significance
+#'  level `alpha`) 
+#' and the region corresponding to type II error. This visual representation can
+#'  be useful for understanding the behavior of hypothesis tests and the 
+#'  trade-offs between type I and type II errors.
+#' @return Creates a plot showing the kernel density estimates of the null and 
+#' alternative distributions with the relevant regions highlighted. The function
+#'  does not return any values.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{compute_power}}
 #' @keywords bootstrap
+#' @examples
+#' # Example: Comparing null and alternative distributions
+#' # Generate two normally distributed samples
+#' set.seed(123)
+#' null_dist <- rnorm(1000, mean = 0, sd = 1) # Null distribution
+#' alt_dist <- rnorm(1000, mean = 0.5, sd = 1) # Alternative distribution
+#' alpha <- 0.05 # Significance level
+#'
+#' # Plot kernel density estimates
+#' pkc(null_dist, alt_dist, alpha)
 #' @export
 ##
 
-pkc<- function(nul_dist,alt_dist, alpha,ad=FALSE) {
+pkc<- function(nul_dist,alt_dist, alpha) {
   
   # compute Kernel estimators of distribution under the null and the alternative
   density_est <- density(nul_dist)

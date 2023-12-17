@@ -2,24 +2,36 @@
 % Please edit documentation in R/ppw.R
 \name{bopt_circy}
 \alias{bopt_circy}
-\title{Optimal choice of bootstrap block length for PC-process.}
+\title{Optimal Bootstrap Block Length for Periodically Correlated Time Series.}
 \usage{
 bopt_circy(ts, d, PLT = FALSE)
 }
 \arguments{
-\item{ts}{a process.}
+\item{ts}{A time series data vector.}
 
-\item{d}{a period of the process.}
+\item{d}{A period of the time series.}
 
-\item{PLT}{bool, if PLT equals TRUE we obtain the plot the Mean square 
-error of the overall mean.}
+\item{PLT}{A boolean; if TRUE, the function plots the Mean Square Error (MSE) 
+of the overall mean for various block lengths.}
+}
+\value{
+Returns the optimal block length as a numeric value, calculated for the 
+given periodically correlated time series.
 }
 \description{
-Calculate the optimal length of the block for GSBB and EMBB 
-algorithms.
+Calculates the optimal block length for Generalized Seasonal 
+Block Bootstrap (GSBB) 
+and Empirical Moving Block Bootstrap (EMBB) algorithms for periodically 
+correlated time series.
 }
 \details{
-some details
+The function `bopt_circy` computes the optimal block length for bootstrap 
+algorithms suitable for handling periodically correlated (PC) time series. 
+The calculation is based on minimizing the mean square error of the overall 
+mean estimation. The function utilizes the seasonal autocorrelation function (ACF) 
+and other statistical measures to determine the most effective block length 
+for the bootstrap process. If `PLT` is set to TRUE, the function also provides 
+a visual plot of MSE against different block lengths.
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
@@ -31,4 +43,37 @@ length for periodically correlated time series}. 2022. hal-03472199v2
 \seealso{
 \code{\link{blockboot.seasonal}}
 }
+\keyword{#}
+\keyword{0.4),}
+\keyword{0.5))}
+\keyword{12}
+\keyword{200,}
+\keyword{<-}
+\keyword{=}
+\keyword{Assuming}
 \keyword{Bootstrap}
+\keyword{Calculate}
+\keyword{Generate}
+\keyword{a}
+\keyword{arima.sim(n}
+\keyword{block}
+\keyword{bopt_circy(ts,}
+\keyword{c(0.5,}
+\keyword{correlated}
+\keyword{d}
+\keyword{d)}
+\keyword{for}
+\keyword{length}
+\keyword{list(ar}
+\keyword{model}
+\keyword{monthly}
+\keyword{na}
+\keyword{optimal}
+\keyword{optimal_choice}
+\keyword{period}
+\keyword{periodically}
+\keyword{print(optimal_choice)}
+\keyword{series}
+\keyword{the}
+\keyword{time}
+\keyword{ts}

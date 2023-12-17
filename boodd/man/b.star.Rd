@@ -2,56 +2,30 @@
 % Please edit documentation in R/ppw.R
 \name{b.star}
 \alias{b.star}
-\title{Optimal length of bootstrap blocks.}
+\title{Determine Optimal Bootstrap Block Lengths}
 \usage{
 b.star(data, Kn = NULL, mmax = NULL, Bmax = NULL, c = NULL, round = FALSE)
 }
 \arguments{
-\item{data}{a time series}
+\item{data}{A time series or a matrix of time series data.}
 
-\item{Kn}{a const}
+\item{Kn}{An integer constant used in the calculation (default determined}
 
-\item{mmax}{a const}
+\item{mmax}{An integer constant representing the maximum lag (default}
 
-\item{Bmax}{a const}
+\item{Bmax}{An integer constant representing the maximum block length}
 
-\item{c}{a const}
+\item{c}{A numeric constant used in critical value calculations (default}
 
-\item{round}{bool}
+\item{round}{A boolean indicating whether the resulting block lengths should be rounded.}
 }
 \value{
-b.star, a 2 x k vector of optimal bootstrap block lengths for the 
-stationary bootstrap and circular bootstrap (BstarSB, BstarCB).
+A 2 x k matrix, where each column represents a time series and each row
 }
 \description{
-Optimal length of bootstrap blocks.
-}
-\details{
-The function b.star() returns the optimal bootstrap block lengths.
-
-more details
-}
-\examples{
-
- X=arima.sim(n=200, model=list(ar=c(0.5,0.4), na=0.5))
- optimal_choice=b.star(X)
- optimal_choice
-}
-\references{
-A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
-"CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap'
- by D.N. Politis and H. White".
-
-Politis, D.N., and H. White (2004), "Automatic block-length 
-selection for the dependent bootstrap." Econometric Reviews, vol. 23.
+Determine Optimal Bootstrap Block Lengths
 }
 \seealso{
 \code{\link{blockboot}}, \code{\link{lam}}
-}
-\author{
-Original code in Matlab by A. Patton, R translation and modifications
- by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris 
- Politis for their assistance and feedback. Kindly report features, 
- deficiencies, and improvements to \email{racinej@mcmaster.ca}.
 }
 \keyword{blocks}

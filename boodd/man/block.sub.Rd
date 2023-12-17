@@ -7,22 +7,42 @@
 block.sub(x, func, length.block, ...)
 }
 \arguments{
-\item{x}{the data.}
+\item{x}{A numeric vector or time series data.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each sample.}
 
-\item{length.block}{a scalar or a vector of block lengths.}
+\item{length.block}{A scalar or a vector indicating the lengths of the blocks.}
 
 \item{...}{optional additional arguments for the \code{func} function.}
 }
 \value{
-sth
+A matrix with rows corresponding to the results of applying `func` to 
+each block. The number of columns in the matrix is equal to the length 
+of the output of the `func` function.
 }
 \description{
 Block subsampling for time series using moving blocks.
 }
 \details{
-sth
+This function performs block subsampling on time series data using
+ the moving block method. 
+It applies a specified function to each subsample defined by block lengths.
+`block.sub` divides the input time series `x` into overlapping
+ blocks of size `length.block` and applies the function `func` to each 
+ block. The function `func` should be capable of handling a vector input and
+ should return a single value or a vector of fixed length. The results from
+ applying `func` to each block are compiled and returned as a matrix.
+}
+\examples{
+# Generate a random time series of 100 elements
+set.seed(123) # Set seed for reproducibility
+data <- rnorm(100) # Generate random data
+# Define a simple function to apply - here, calculating the mean
+simpleFunc <- function(x) {
+  mean(x)
+}
+# Apply block.sub with block length of 5
+result <- block.sub(data, simpleFunc, length.block = 5)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

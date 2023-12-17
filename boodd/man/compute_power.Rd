@@ -2,26 +2,45 @@
 % Please edit documentation in R/compute_power.R
 \name{compute_power}
 \alias{compute_power}
-\title{Computing the power of the test}
+\title{Compute the Power of a Statistical Test}
 \usage{
 compute_power(null_dist, alt_dist, alpha)
 }
 \arguments{
-\item{null_dist}{s the (bootstrap or simulated) distribution under the null}
+\item{null_dist}{A numeric vector representing the distribution under the 
+null hypothesis.}
 
-\item{alt_dist}{is the (bootstrap or simulated) distribution under an alternative}
+\item{alt_dist}{A numeric vector representing the distribution under an 
+alternative hypothesis.}
 
-\item{alpha}{is the level error of the test}
+\item{alpha}{The significance level of the test (type I error rate).}
 }
 \value{
-the power of the test
+A numeric value representing the power of the test.
 }
 \description{
-Function to compute the power function against an alternative 
-distribution
+This function computes the power of a statistical test given 
+the distributions under the null and alternative hypotheses and a specified 
+significance level.
 }
 \details{
-some details
+The function calculates the proportion of the alternative 
+distribution that falls beyond the critical values of the null distribution,
+ defined by the significance level `alpha`. This proportion represents the 
+ power of the test, or the probability of correctly rejecting the null 
+ hypothesis when the alternative hypothesis is true.
+}
+\examples{
+# Example: Computing the power of a test
+# Generate two normally distributed samples as null and alternative distributions
+set.seed(123)
+null_dist <- rnorm(1000, mean = 0, sd = 1) # Null distribution
+alt_dist <- rnorm(1000, mean = 0.5, sd = 1) # Alternative distribution
+alpha <- 0.05 # Significance level
+
+# Compute the power of the test
+test_power <- compute_power(null_dist, alt_dist, alpha)
+print(test_power)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

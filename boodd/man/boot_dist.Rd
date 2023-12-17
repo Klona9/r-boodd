@@ -7,30 +7,33 @@
 boot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
 }
 \arguments{
-\item{boot_obj}{bootstrap sample}
+\item{boot_obj}{A bootstrap object containing the bootstrap samples.}
 
-\item{comp}{umber of the component of the vector to be plotted}
+\item{comp}{The index of the component of the vector to be plotted or analyzed.}
 
-\item{PLT}{bool, if =TRUE, then the plot is effective else it just return 
-the centered (rescaled) bootstrap distribution (to be compared to 
-the gaussian one)}
+\item{PLT}{A boolean value; if `TRUE`, the function plots the distribution, 
+otherwise it returns only the computed distribution.}
 
-\item{nn}{bool, if =TRUE, then the normal approximation is superposed 
-to the histogram}
+\item{nn}{A boolean value; if `TRUE`, a normal approximation is superimposed 
+on the histogram.}
 
-\item{recenter}{bool, it =TRUE, then the data is center.}
+\item{recenter}{A boolean value; if `TRUE`, the data is recentered.}
 }
 \value{
-The histograms with curves which compare the rescale centered 
-bootstrap distribution with the normal one.
+A numeric vector representing the rescaled and optionally recentered 
+        bootstrap distribution of the selected component.
 }
 \description{
-A function to compute the rescaled and reentered bootstrap 
-distribution and print it. Should be compared with the normal approximation 
-(green line)
+This function computes the rescaled and recentered bootstrap
+ distribution from a given bootstrap object. It optionally plots this 
+ distribution and superimposes a normal approximation for comparison.
 }
 \details{
-more details
+The function adjusts the bootstrap samples based on the `recenter` 
+parameter and computes a standardized version of the selected component of 
+the bootstrap samples. If `PLT` is `TRUE`, it generates a histogram of the 
+standardized distribution with optional normal approximation overlay if `nn` 
+is `TRUE`.
 }
 \examples{
 \dontrun{

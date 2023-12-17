@@ -9,20 +9,23 @@
 ##
 #' @aliases boot_dist
 #' @title Bootstrap distribution
-#' @description A function to compute the rescaled and reentered bootstrap 
-#' distribution and print it. Should be compared with the normal approximation 
-#' (green line)
-#' @param boot_obj bootstrap sample
-#' @param comp umber of the component of the vector to be plotted
-#' @param PLT bool, if =TRUE, then the plot is effective else it just return 
-#' the centered (rescaled) bootstrap distribution (to be compared to 
-#' the gaussian one)
-#' @param nn bool, if =TRUE, then the normal approximation is superposed 
-#' to the histogram
-#' @param recenter bool, it =TRUE, then the data is center.
-#' @details more details
-#' @returns The histograms with curves which compare the rescale centered 
-#' bootstrap distribution with the normal one.
+#' @description This function computes the rescaled and recentered bootstrap
+#'  distribution from a given bootstrap object. It optionally plots this 
+#'  distribution and superimposes a normal approximation for comparison.
+#' @param boot_obj A bootstrap object containing the bootstrap samples.
+#' @param comp The index of the component of the vector to be plotted or analyzed.
+#' @param PLT A boolean value; if `TRUE`, the function plots the distribution, 
+#'        otherwise it returns only the computed distribution.
+#' @param nn A boolean value; if `TRUE`, a normal approximation is superimposed 
+#'        on the histogram.
+#' @param recenter A boolean value; if `TRUE`, the data is recentered.
+#' @details The function adjusts the bootstrap samples based on the `recenter` 
+#' parameter and computes a standardized version of the selected component of 
+#' the bootstrap samples. If `PLT` is `TRUE`, it generates a histogram of the 
+#' standardized distribution with optional normal approximation overlay if `nn` 
+#' is `TRUE`.
+#' @returns  A numeric vector representing the rescaled and optionally recentered 
+#'         bootstrap distribution of the selected component.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{bootglm}}

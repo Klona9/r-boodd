@@ -7,21 +7,20 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases genMM1
-#' @title Generate the queuing system process.
-#' @description Function to generate the queuing system process
-#' @param n The length of the process
-#' @param lambda The first parameter of the exponential distribution 
-#' (look for a details below)
-#' @param mu The second parameter of the exponential distribution
-#' (look for a details below)
-#' @details The queuing system is an example of the regenerative process. 
-#' MM1 indicate that there is one person to who handles the queue. The queing 
-#' process in this function has a following equation
-#' \deqn{X_{t+1}=(X_t+U_t-V_t)^{+}},
-#' where \deqn{U_t} and \deqn{V_t} has an exponential distribution with 
-#' parameters lambda and mu respectively and the \deqn{(\cdot)^{+}} denotes that
-#' if the value is negative we take 0, if not we keep the resulating value.
-#' @return 1xn dimensional matrix with the simulated values of queuing system
+#' @title Generate an M/M/1 Queue Process
+#' @description Simulates an M/M/1 queue process for a given number of time steps.
+#'  The M/M/1 queue is a single-server queue with Poisson arrivals and 
+#'  exponential service times.
+#' @param n Length of the process to simulate.
+#' @param lambda Rate parameter for the Poisson arrival process (arrival rate).
+#' @param mu Rate parameter for the exponential service times (service rate).
+#' @details The M/M/1 queue is represented by the equation 
+#' \deqn{\(X_{t+1} = \max(0, (X_t + U_t - V_t))\)},
+#' where \(U_t\) and \(V_t\) are exponentially distributed random variables with 
+#' parameters `lambda` and `mu`, respectively. 
+#' 
+#' @return A numeric vector of length `n+1`, representing the number of customers 
+#' in the queue at each time step.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{regenboot}}
@@ -56,20 +55,20 @@ genMM1<-function(n,lambda,mu)
 # ------------------------------------------------------------------------
 ##
 #' @aliases genETARCH
-#' @title Generate the ETAR-ARCH process.
-#' @description Function to generate the ETAR-ARCH process.
-#' @param n The length of the process.
-#' @param alpha1 The parameter of the process (look for a details below), 
-#' should be small.
-#' @param alpha2 The parameter of the process (look for a details below), 
-#' should be small.
-#' @param beta a positive number and parameter of the process 
-#' (look for a details below). 
-#' @details The queuing system is an example of the regenerative process. 
-#' The process can be express as follows
-#' \deqn{X_{t+1}=\alpha_1+\alpha_2 \exp{-X_t^2}X_t+(1-\beta X_t^2)^{1/2}*Z_t}, 
-#' where Z_t is an i.i.d. error sequence.
-#' @return 1xn dimensional matrix with the simulated values of ETAR-ARCH system
+#' @title Generate an Exponential TAR-ARCH Process
+#' @description Simulates an Exponential TAR (ETAR)-ARCH process for a given
+#'  number of time steps.
+#' @param n Length of the process to simulate.
+#' @param alpha1 A parameter of the process, should be small.
+#' @param alpha2 A parameter of the process, should be small.
+#' @param beta A positive parameter of the process.
+#' @details TThe ETAR-ARCH process is defined by the equation 
+#' \deqn{\(X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t\)}, 
+#' where \(Z_t\) is an i.i.d. error sequence. The parameters 
+#' `alpha1`, `alpha2`, and `beta` influence the dynamics of the process.
+#'
+#' @return  A numeric vector of length `n+1`, representing the simulated values 
+#' of the ETAR-ARCH process.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{regenboot}}

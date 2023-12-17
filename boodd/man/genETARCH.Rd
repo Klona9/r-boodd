@@ -2,33 +2,32 @@
 % Please edit documentation in R/generate_process.R
 \name{genETARCH}
 \alias{genETARCH}
-\title{Generate the ETAR-ARCH process.}
+\title{Generate an Exponential TAR-ARCH Process}
 \usage{
 genETARCH(n, alpha1, alpha2, beta)
 }
 \arguments{
-\item{n}{The length of the process.}
+\item{n}{Length of the process to simulate.}
 
-\item{alpha1}{The parameter of the process (look for a details below), 
-should be small.}
+\item{alpha1}{A parameter of the process, should be small.}
 
-\item{alpha2}{The parameter of the process (look for a details below), 
-should be small.}
+\item{alpha2}{A parameter of the process, should be small.}
 
-\item{beta}{a positive number and parameter of the process 
-(look for a details below).}
+\item{beta}{A positive parameter of the process.}
 }
 \value{
-1xn dimensional matrix with the simulated values of ETAR-ARCH system
+A numeric vector of length `n+1`, representing the simulated values 
+of the ETAR-ARCH process.
 }
 \description{
-Function to generate the ETAR-ARCH process.
+Simulates an Exponential TAR (ETAR)-ARCH process for a given
+ number of time steps.
 }
 \details{
-The queuing system is an example of the regenerative process. 
-The process can be express as follows
-\deqn{X_{t+1}=\alpha_1+\alpha_2 \exp{-X_t^2}X_t+(1-\beta X_t^2)^{1/2}*Z_t}, 
-where Z_t is an i.i.d. error sequence.
+TThe ETAR-ARCH process is defined by the equation 
+\deqn{\(X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t\)}, 
+where \(Z_t\) is an i.i.d. error sequence. The parameters 
+`alpha1`, `alpha2`, and `beta` influence the dynamics of the process.
 }
 \examples{
 \dontrun{

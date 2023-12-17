@@ -9,21 +9,25 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases jackFuncRegen
-#' @title Jackknife Function in regenerative case.
-#' @description A function which return a function computing func and the 
-#' regeneration based jackknife estimator of the variance of func.
-#' @param func The function for which we calculate statistic and the jackknife 
-#' variance
-#' @param atom Atom used to cut finite states Markov chains.
-#' @param small An object of class ‘smallEnsemble’ (see ‘regenboot’).
-#' @param ... Optional additional arguments for the \code{func} function
-#' @details The \code{jackFuncBlock} function is similar but uses the estimated 
-#' jackknife variance based on non-overlapping blocks (calculated with the
-#' \code{jackVarBlock} function). If the \code{blen} argument is not
-#' specified, the created function uses, as a default,
-#' \code{floor(n^(1/3))} where \code{n} is the length of the vector it is
-#' applied to.
-#' @return Return a function object that takes a single vector argument.
+#' @title Jackknife Estimation Function for Regenerative Data
+#' @description Creates a function that calculates both a specified statistic 
+#' and its jackknife variance estimator based on regeneration for regenerative 
+#' data.
+#' @param func A function for which the statistic and the jackknife variance 
+#'        are to be calculated.
+#' @param atom Atom used to segment finite state Markov chains in the 
+#' regeneration method.
+#' @param small An optional object of class ‘smallEnsemble’, typically used with 
+#'        ‘regenboot’ for efficient regeneration-based resampling.
+#' @param ... Optional additional arguments for the \code{func} function.
+#' @details The function `jackFuncRegen` is designed for use with regenerative data, 
+#' such as finite state Markov chains. It employs regeneration-based methods 
+#' to estimate the jackknife variance of a given statistic. This function is 
+#' particularly useful in conjunction with functions like `regenboot` and 
+#' provides an alternative to block-based methods like `jackFuncBlock`.
+#' @return A function object that, when applied to a single vector argument, 
+#'         computes the specified statistic and its jackknife variance based 
+#'         on regeneration.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 

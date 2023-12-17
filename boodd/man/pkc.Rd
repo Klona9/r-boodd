@@ -2,31 +2,49 @@
 % Please edit documentation in R/pkc.R
 \name{pkc}
 \alias{pkc}
-\title{Plot Kernel density}
+\title{Plot Kernel Density Estimates for Null and Alternative Distributions.}
 \usage{
-pkc(nul_dist, alt_dist, alpha, ad = FALSE)
+pkc(nul_dist, alt_dist, alpha)
 }
 \arguments{
-\item{nul_dist}{is the (bootstrap or simulated) distribution under the null}
+\item{nul_dist}{Numeric vector representing the distribution under the null 
+hypothesis.}
 
-\item{alt_dist}{is the (bootstrap or simulated) distribution under an 
-alternative}
+\item{alt_dist}{Numeric vector representing the distribution under an 
+alternative hypothesis.}
 
-\item{alpha}{is the level error of the test}
-
-\item{ad}{something}
+\item{alpha}{Significance level of the test (type I error rate).}
 }
 \value{
-the plot of the kernel density estimates of null and alternative 
-distributions
+Creates a plot showing the kernel density estimates of the null and 
+alternative distributions with the relevant regions highlighted. The function
+ does not return any values.
 }
 \description{
-Function to plot kernel density estimates of null and 
-alternative distributions, with acceptance region of the test an type II 
-error againts an alternative
+Plots kernel density estimates for null and alternative distributions, 
+showing the acceptance region for a hypothesis test and highlighting 
+the type II error against an alternative hypothesis.
 }
 \details{
-some details
+This function visualizes the kernel density estimates for two 
+distributions:
+one under the null hypothesis and the other under an alternative hypothesis.
+It highlights the acceptance region of the test (defined by the significance
+ level `alpha`) 
+and the region corresponding to type II error. This visual representation can
+ be useful for understanding the behavior of hypothesis tests and the 
+ trade-offs between type I and type II errors.
+}
+\examples{
+# Example: Comparing null and alternative distributions
+# Generate two normally distributed samples
+set.seed(123)
+null_dist <- rnorm(1000, mean = 0, sd = 1) # Null distribution
+alt_dist <- rnorm(1000, mean = 0.5, sd = 1) # Alternative distribution
+alpha <- 0.05 # Significance level
+
+# Plot kernel density estimates
+pkc(null_dist, alt_dist, alpha)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
