@@ -11,11 +11,11 @@
 #' @aliases bootglm
 #' @title Bootstrap for Generalized Linear Model
 #' @description Parametric bootstrap for generalized linear model.
-#' @param model an object of class \code{lm} or \code{glm}.
-#' @param data the dataframe used to fit the model.
-#' @param B the number of bootstrap samples.
-#' @param func the function to apply to each sample.
-#' @param ... optional additional arguments for the \code{func} function.
+#' @param model An object of class \code{lm} or \code{glm}.
+#' @param data The dataframe used to fit the model.
+#' @param B The number of bootstrap samples.
+#' @param func The function to apply to each sample.
+#' @param ... Optional additional arguments for the \code{func} function.
 #' @details The parametric bootstrap simply consists in resampling data in the 
 #' model with estimated parameters. \code{bootglm} uses this principle 
 #' for generalized linear models conditionally to the explanatory 

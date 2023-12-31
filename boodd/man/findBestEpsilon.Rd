@@ -2,39 +2,38 @@
 % Please edit documentation in R/findBestEpsilon.R
 \name{findBestEpsilon}
 \alias{findBestEpsilon}
-\title{Calculating the optimal value of the epsilon.}
+\title{Optimal Epsilon for Small Ensembles}
 \usage{
 findBestEpsilon(x, s = median(x), plotIt = FALSE)
 }
 \arguments{
-\item{x}{is a process.}
+\item{x}{A numeric vector representing a Markov process.}
 
-\item{s}{a real number which represents the center of the small ensemble.}
+\item{s}{A real number specifying the center of the small ensemble. 
+Default is the median of x.}
 
-\item{plotIt}{(logical)iIf TRUE, draw plot of the number of regenerations as
-a function of the small ensemble radius.}
+\item{plotIt}{Logical; if TRUE, plots the number of regenerations as a 
+function of the small ensemble radius.}
 }
 \value{
-\code{findBestEpsilon} and \code{smallEnsemble} return an object of class \code{smallEnsemble}
-which is a list with the following components:
+Returns an object of class \code{smallEnsemble}, which is a list containing:
   \itemize{
-    \item \emph{s}: the middle of the small ensemble
-    \item \emph{epsilon}: the estimated best radius of the ensemble
-    \item \emph{delta}: the estimated lower bound of the transition probability
-    \item \emph{trans}: the estimated transition densities \eqn{p_n(X_i,X_{i+1})}
+    \item \code{s}: Center of the small ensemble.
+    \item \code{epsilon}: Estimated optimal radius of the ensemble.
+    \item \code{delta}: Estimated lower bound of the transition probability.
+    \item \code{trans}: Estimated transition densities \eqn{p_n(X_i,X_{i+1})}.
   }
 }
 \description{
-Function to find the best radius epsilon for the 
-truncatures in small ensembles.
+Determines the optimal radius epsilon for truncatures in small ensembles. 
+Useful for identifying the ideal small ensemble radius in a Markov process.
 }
 \details{
-The function \code{fastNadaraya} computes the estimated transition
-densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-estimator of the transition density, with a bandwith \emph{h} provided by the
-user. The optimal \emph{h} is automatically computed inside the function
-\code{findBestEpsilon}.
+`findBestEpsilon` calculates the optimal radius epsilon and its 
+corresponding lower bound delta for small ensembles in a Markov process. 
+It utilizes the `fastNadaraya` function for estimating 
+the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. 
+The function aims to maximize the number of regenerative blocks in the ensemble.
 }
 \examples{
 \dontrun{
@@ -57,5 +56,9 @@ Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 \seealso{
 \code{\link{regenboot}}
 }
-\keyword{chains}
-\keyword{regenerative,bootstrap,Markov}
+\keyword{Markov}
+\keyword{bootstrap,}
+\keyword{chains,}
+\keyword{ensembles}
+\keyword{regenerative,}
+\keyword{small}

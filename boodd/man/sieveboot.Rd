@@ -7,33 +7,31 @@
 sieveboot(x, func, B, order = NULL, ...)
 }
 \arguments{
-\item{x}{a vector of observations.}
+\item{x}{A vector of observations representing the time series.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each bootstrap sample.}
 
-\item{B}{a positive integer: the number of bootstrap samples.}
+\item{B}{A positive integer indicating the number of bootstrap samples.}
 
-\item{order}{a positive integer: the order of the autoregressive process.}
+\item{order}{A positive integer specifying the order of the autoregressive process.
+If not provided, it is automatically determined.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-\code{sieveboot} returns an object of class \code{boodd} 
-(see \link{class.boodd}).
+Returns an object of class \code{boodd} containing the bootstrap results.
 }
 \description{
-The function applies autoregressive sieve bootstrap to stationary time
-series. The idea is to estimate an \emph{AR(p)} model, with p large and to
-resample the centered estimated residuals to reconstruct an \emph{AR(p)}
-bootstrap times series on which a given statistics is computed.
+Applies autoregressive sieve bootstrap to stationary time series.
+             The method estimates an AR(p) model, with a large order p, resamples
+             the centered estimated residuals, and reconstructs an AR(p)
+             bootstrap time series to compute a given statistic.
 }
 \details{
-The sieve bootstrap procedure approximates the given data by a 
-large order autoregressive process.
-
-The validity of the sieve bootstrap was obtained for \eqn{p=o((n/log(n))^(1/4))}. 
-When the order is not specified, we set
-\eqn{p=4*(n^1/4)/log(n)^(1/2)}.
+The sieve bootstrap procedure approximates the data with an 
+         autoregressive process of large order. The method is particularly
+         effective for time series that admit a MA(∞) representation. 
+         The default order, if not specified, is set to \eqn{4*(n^{1/4})/\log(n)^{1/2}}.
 }
 \examples{
 n <- 200
@@ -43,17 +41,18 @@ sieveboot(x,mean,B,order=10)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-
-Bühlmann, P. (1997). Sieve Bootstrap for time series.
-\emph{Bernoulli,} \bold{3}, 123-148.
-
-Choi, E., Hall, P. (2000). Bootstrap confidence regions computed
-from autoregression of abitrary order, \emph{Journal of the Statistical
-  Royal Society}, ser. B, \bold{62}, 461-477.
+            Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+            Bühlmann, P. (1997). Sieve Bootstrap for time series.
+             \emph{Bernoulli,} 3, 123-148.
+            Choi, E., Hall, P. (2000). Bootstrap confidence regions computed from autoregressions 
+            of arbitrary order. \emph{Journal of the Royal Statistical Society},
+             Series B, 62, 461-477.
 }
 \seealso{
-\code{\link{freqboot}},
-\code{\link{aidedboot}}.
+\code{\link{freqboot}}, \code{\link{aidedboot}}.
 }
-\keyword{bootstrap}
+\keyword{autoregressive}
+\keyword{bootstrap,}
+\keyword{process}
+\keyword{series,}
+\keyword{time}

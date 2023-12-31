@@ -52,42 +52,43 @@ lam <- function(s){
 ## tsboot() in the boot library (Angelo Canty and Brian Ripley
 ## (2008). boot: Bootstrap R (S-Plus) Functions. R package version
 ## 1.2-34.) you ought to use the option round=TRUE.
+#' @aliases b.star
 #' @title Determine Optimal Bootstrap Block Lengths
 #' @description  
-# This function calculates the optimal bootstrap block lengths for both the 
-# stationary bootstrap and circular bootstrap methods, based on the data provided.
+#' This function calculates the optimal bootstrap block lengths for both the 
+#' stationary bootstrap and circular bootstrap methods, based on the data provided.
 #' @param data A time series or a matrix of time series data.
 #' @param Kn An integer constant used in the calculation (default determined
-#  by the data).
+#'  by the data).
 #' @param mmax An integer constant representing the maximum lag (default 
-# determined by the data).
+#' determined by the data).
 #' @param Bmax  An integer constant representing the maximum block length
-#  (default determined by the data).
+#'  (default determined by the data).
 #' @param c A numeric constant used in critical value calculations (default
-#  is the 97.5% quantile of the normal distribution).
+#'  is the 97.5 quantile of the normal distribution).
 #' @param round A boolean indicating whether the resulting block lengths should be rounded.
 #' @return A 2 x k matrix, where each column represents a time series and each row 
-#         provides the optimal block length for the stationary bootstrap (first row)
-#         and circular bootstrap (second row).
+#'         provides the optimal block length for the stationary bootstrap (first row)
+#'         and circular bootstrap (second row).
 #' @details 
-# A `b.star` computes optimal block lengths for bootstrapping time series data, 
-# utilizing autocorrelation and autocovariance measures. The function incorporates 
-# several parameters, including `Kn`, `mmax`, `Bmax`, and `c`, to refine the 
-# block length calculations. The method involves a detailed analysis of the data's 
-# autocorrelation structure to identify the most suitable block lengths for 
-# bootstrapping procedures.
+#' A `b.star` computes optimal block lengths for bootstrapping time series data, 
+#' utilizing autocorrelation and autocovariance measures. The function incorporates 
+#' several parameters, including `Kn`, `mmax`, `Bmax`, and `c`, to refine the 
+#' block length calculations. The method involves a detailed analysis of the data's 
+#' autocorrelation structure to identify the most suitable block lengths for 
+#' bootstrapping procedures.
 #' @examples
-# Simulate an ARIMA process
-# X <- arima.sim(n = 200, model = list(ar = c(0.5, 0.4), na = 0.5))
-# Calculate the optimal bootstrap block lengths
-# optimal_choice <- b.star(X)
-# print(optimal_choice)
+#' # Simulate an ARIMA process
+#' X <- arima.sim(n = 200, model = list(ar = c(0.5, 0.4), na = 0.5))
+#' # Calculate the optimal bootstrap block lengths
+#' optimal_choice <- b.star(X)
+#' print(optimal_choice)
 #' @references 
-# Patton, A., Politis, D.N., and White, H. (2008). "Correction to `Automatic 
-# Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White."
-# Politis, D.N., and White, H. (2004). "Automatic Block-Length Selection for the 
-# Dependent Bootstrap." Econometric Reviews, vol. 23.
-# selection for the dependent bootstrap." Econometric Reviews, vol. 23.
+#' Patton, A., Politis, D.N., and White, H. (2008). "Correction to `Automatic 
+#' Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White."
+#' Politis, D.N., and White, H. (2004). "Automatic Block-Length Selection for the 
+#' Dependent Bootstrap." Econometric Reviews, vol. 23.
+#' selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 #' @seealso \code{\link{blockboot}}, \code{\link{lam}}
 #' @keywords blocks
 #' @export

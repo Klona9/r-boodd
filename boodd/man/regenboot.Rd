@@ -7,31 +7,30 @@
 regenboot(x, func, B, ..., atom, small = NULL, s = median(x), plotIt = FALSE)
 }
 \arguments{
-\item{x}{a vector representing a Markov chain.}
+\item{x}{A vector representing a Markov chain.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each sample.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{atom}{either a real number or a string denoting the atom used to cut 
+\item{atom}{Either a real number or a string denoting the atom used to cut 
 finite state Markov chains.}
 
-\item{small}{optional, the value of samll set.}
+\item{small}{Optional, an object of class \code{smallEnsemble}.}
 
-\item{s}{a real number which represents the center of the small ensemble.}
+\item{s}{A real number representing the center of the small ensemble.}
 
-\item{plotIt}{(logical), if TRUE the function returns the plot of optimal 
+\item{plotIt}{Logical, if TRUE, the function returns a plot of the optimal 
 value of epsilon.}
 }
 \value{
 returns an object of class \code{boodd} (see \link{class.boodd})
 }
 \description{
-Perform regenerative bootstrap on a Markov chain in the atomic 
-case or an
-approximate regenerative boostrap in the general Harris case.
+Performs regenerative bootstrap on a Markov chain, either in the atomic case 
+             or an approximate regenerative bootstrap in the general Harris case.
 }
 \details{
 This function \code{regenboot} implements two different kinds of 

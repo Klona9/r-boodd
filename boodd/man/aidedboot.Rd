@@ -7,19 +7,21 @@
 aidedboot(x, XI, g, B, order = NULL, kernel = "normal", bandwidth)
 }
 \arguments{
-\item{x}{a vector or time series.}
+\item{x}{A numeric vector representing a time series.}
 
-\item{XI}{a list of functions defined on the interval \eqn{[0,\pi]}.}
+\item{XI}{A list of functions defined on the interval [0, π].}
 
-\item{g}{a numeric function taking \code{length(XI)} arguments.}
+\item{g}{A numeric function taking `length(XI)` arguments.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples to generate.}
 
-\item{order}{(integer) the order of the autoregressive sieve process.}
+\item{order}{The order of the autoregressive sieve process (integer). 
+If not specified, it defaults to 
+\deqn{floor(4 * (length(x) / log(length(x)))^(1/4)).}}
 
-\item{kernel}{a character string which determines the smoothing kernel.}
+\item{kernel}{A character string specifying the smoothing kernel to use.}
 
-\item{bandwidth}{the kernel bandwidth smoothing parameter.}
+\item{bandwidth}{The kernel bandwidth smoothing parameter.}
 }
 \value{
 \code{aidedboot} returns an object of class \code{boodd} 
@@ -30,6 +32,10 @@ The Aided Frequency Bootstrap (AFB) estimates functionals of the spectral
 density by bootstrapping the periodograms using the quotient of two
 spectral densities.
 
+\eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
+estimate this quantity to generate bootstrap values of the periodogram.
+}
+\details{
 The idea underlying the Aided Frequency Bootstrap is
 importance sampling. It was introduced by Kreiss and Paparoditis (2003) and
 allows to better mimic the asymptotic covariance structure of the
@@ -37,10 +43,6 @@ periodogram in the bootstrap world. Kreiss and Paparoditis (\cite{KP2003})
 considered a spectral density which is easy to estimate (typically based on
 a sieve AR representation of the time series), say \eqn{f_{AR}(\omega)}.
 Then putting
-\eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
-estimate this quantity to generate bootstrap values of the periodogram.
-}
-\details{
 The argument \code{x} is supposed to be a sample of a real valued zero-mean
 stationary time series.
 

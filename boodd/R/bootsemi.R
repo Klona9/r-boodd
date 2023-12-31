@@ -11,14 +11,14 @@
 #' @title Semiparametric Bootstrap
 #' @description The function performs a semiparametric bootstrap for a general
 #' statistics, using a time-series model.
-#' @param x a time series.
-#' @param func the function to apply to each sample.
-#' @param B the number of bootstrap samples.
-#' @param ... optional additional arguments for the \code{func} function.
-#' @param model the chosen model to fit the time series.
-#' @param params the model parameters (see below).
-#' @param model.fit fitting function for generic model (see below).
-#' @param model.sim simulation function for generic model(see below).
+#' @param x A time series.
+#' @param func The function to apply to each sample.
+#' @param B The number of bootstrap samples.
+#' @param ... Optional additional arguments for the \code{func} function.
+#' @param model The chosen model to fit the time series.
+#' @param params The model parameters (see below).
+#' @param model.fit A fitting function for generic model (see below).
+#' @param model.sim A simulation function for generic model(see below).
 #' @details The default basic models currently supported are : \emph{ARIMA} and \emph{GARCH}.
 #' 
 #' The argument \code{params} specifies the parameters of the chosen model. In

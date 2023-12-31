@@ -9,38 +9,27 @@
 ##
 #' @aliases freqboot
 #' @title Frequency Domain Bootstrap
-#' @description 	This function implements the Frequency Domain Bootstrap (FDB).
-#' @param x a vector or time series.
-#' @param XI a list of functions defined on the interval \eqn{[0,\pi]}.
-#' @param g a numeric function taking \code{length(XI)} arguments.
-#' @param B the number of bootstrap samples.
-#' @param kernel a character string which determines the smoothing kernel.
-#' @param bandwidth the kernel bandwidth smoothing parameter.
-#' @details The series \code{x} is supposed to be a sample of a real valued zero-mean
-#' stationary time series.
-#' 
-#' The \code{XI} argument is a list of functions \eqn{\xi_i} (i=1,\dots,p)
-#' used to define a linear functional of the form 
-#' \deqn{A(\xi,f)=(  \int_{0}^{\pi}\xi_{1}(\omega)f(\omega)d\omega,\int_{0}^{\pi
-#' }\xi_{2}(\omega)f(\omega)d\omega,...,\int_{0}^{\pi}\xi_{p}(\omega
-#' )f(\omega)d\omega)
-#' }
-#' 
-#' The \code{g} argument is a numeric function with \emph{p} arguments so that the statistic
-#' computed by bootstrap is \eqn{T(f)=g(A(\xi,f))}.
-#' 
-#' An estimate of the spectral density is obtained by smoothing the periodograms of the series. The 
-#' \code{kernel} argument specifies the smoothing kernel. The possible values
-#' are (the names can be abbreviated):
-#'   \describe{
-#'     \item{\emph{"normal"}}{the Gaussian density function (the default). }
-#'     \item{\emph{"epanechnikov"}}{the centered beta(2,2) density.}
-#'     \item{\emph{"box"}}{the uniform density on [-1,1].}
-#'   }
-#' 
-#' If the \code{bandwidth} argument is not specified, an optimal value is computed.
-#' Refer to the package for the optimal value.
-#' @return \code{freqboot} returns an object of class \code{boodd} (see \link{class.boodd}).
+#' @description Implements the Frequency Domain Bootstrap (FDB) for time series data.
+#' @param x A vector or time series representing the data.
+#' @param XI A list of functions defined on the interval \eqn{[0, \pi]}.
+#' @param g A numeric function accepting \code{length(XI)} arguments, used to compute 
+#' the statistic of interest.
+#' @param B The number of bootstrap samples to generate.
+#' @param kernel A character string specifying the smoothing kernel. The valid values 
+#' are "normal" (default), "epanechnikov", and "box".
+#' @param bandwidth The kernel bandwidth smoothing parameter. If unspecified, an optimal 
+#' value is computed.
+#' @details 
+#' The input series \code{x} is assumed to be a sample from a real-valued, zero-mean, 
+#' stationary time series. The \code{XI} argument consists of functions \eqn{\xi_i} used 
+#' to define a linear functional. The statistic \eqn{T(f)} computed by the bootstrap is 
+#' \eqn{g(A(\xi,f))}, where \eqn{A(\xi,f)} is a functional of the spectral density. 
+#' The spectral density is estimated by smoothing the periodogram of the series, with 
+#' the smoothing kernel specified by \code{kernel} and the smoothing parameter 
+#' \code{bandwidth}.
+#' @return 
+#' Returns an object of class \code{boodd}, which contains the bootstrap results and 
+#' additional attributes.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
@@ -50,7 +39,7 @@
 #' Lahiri, S.N. (2003). \emph{Resampling Methods for Dependent Data}. Springer,
 #' New York.
 #' @seealso \code{\link{aidedboot}}.
-#' @keywords frequency domain, fft, periodogram
+#' @keywords frequency domain, bootstrap, spectral analysis, time series
 #' @export
 #' @examples 
 #' set.seed(123)

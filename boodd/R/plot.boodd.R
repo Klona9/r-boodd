@@ -10,50 +10,45 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases plot.boodd
-#' @title Plot objects of class boodd
-#' @description The bootstrap functions return an object of class \code{boodd}
-#' containing the generated data. The generic function \code{plot} may be applied
-#' to these objects.
-#' @param x an object of class \code{boodd}.
-#' @param with.density (logical) TRUE if estimated density of the bootstrap 
-#' distribution is plotted.
-#' @param which which columns of the data to plot.
-#' @param byrow (logical) TRUE if display the matrix of histograms by row.
-#' @param ... optional additional arguments for the \code{func} function.
-#' @details The function \code{plot.boodd} plots a histogram (or a matrix of
-#' histograms) of the output data with an estimation of the bootstrap density if
-#' the \code{with.density} argument is set to \code{TRUE}. If the generated
-#' data have more than 1 column, the function displays a matrix of histograms.
-#' The \code{which} argument lets you specify which columns of the
-#' \code{boodd} object should be plotted. The \code{plot.boodd} function
-#' cannot display more than 6 columns. The \code{byrow} argument indicates if
-#' the matrix is organized by rows or by columns. The \code{main} and
-#' \code{xlab} additional parameters may be vectors in order to specify different
-#'  strings for each histogram.
-#' @return The function \code{plot.boodd} returns an invisible list containing
-#' the output of the \code{\link{hist}} function. In the case of multiple
-#' histograms, it is a list of lists.
+#' @title Plot objects of class 'boodd'
+#' @description Plots histograms or density estimates for objects of class 'boodd', 
+#'              which are returned by bootstrap functions such as boots, 
+#'              bootsemi, blockboot, regenboot, etc.
+#' @param x An object of class \code{boodd}.
+#' @param with.density Logical value indicating whether to plot the estimated density 
+#'        of the bootstrap distribution (default is TRUE).
+#' @param which Specifies which columns of the data to plot.
+#' @param byrow Logical value indicating whether to display the matrix of 
+#' histograms by row (default is FALSE).
+#' @param ... Optional additional arguments for the \code{plot} function.
+#' @details The function \code{plot.boodd} plots histograms or density estimates of 
+#'          the output data contained in an object of class 'boodd'. When the data have 
+#'          more than one column, the function can display a matrix of histograms. 
+#'          The argument \code{which} allows the selection of specific columns to plot, 
+#'          while \code{byrow} controls the layout of the matrix display.
+#' @return The function returns an invisible list containing the output of the
+#'           \code{hist} function.
+#'         In the case of multiple histograms, it returns a list of lists.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' 
-#' Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
-#'  Bootstrap}, Chapman and Hall.
-#' @seealso \code{\link{confint.boodd}},\code{\link{summary.boodd}}.
-#' @keywords bootstrap
+#'             Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#'             Efron, B., Tibshirani, R. (1993). 
+#'             \emph{An Introduction to the Bootstrap}, Chapman and Hall.
+#' @seealso \code{\link{confint.boodd}}, \code{\link{summary.boodd}}.
+#' @keywords bootstrap, plotting
 #' @export
-#' @examples 
+#' @examples
 #' B <- 299
 #' x <- round(rnorm(15),3)
-#' boo1 <- boots(x,mean,B)
+#' boo1 <- boots(x, mean, B)
 #' plot(boo1)
 #' confint(boo1)
-#' confint(boo1,method="bperc")
+#' confint(boo1, method="bperc")
 #' 
-#' # bootstrap of several statistics 
-#' mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
-#' boo2 <- boots(x,mv,B)
+#' # Bootstrap of several statistics 
+#' mv <- function(data) {c(mean(data), var(data))} # compute both mean and variance
+#' boo2 <- boots(x, mv, B)
 #' # Compute both percentile and t-percentile confidence intervals when variance is bootstrapped
-#' confint(boo2,method="all")
+#' confint(boo2, method="all")
 ##
 
 plot.boodd <- function(x,with.density=TRUE,which,byrow=FALSE,...) {

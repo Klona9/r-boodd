@@ -7,15 +7,15 @@
 bootglm(model, data, func, B, ...)
 }
 \arguments{
-\item{model}{an object of class \code{lm} or \code{glm}.}
+\item{model}{An object of class \code{lm} or \code{glm}.}
 
-\item{data}{the dataframe used to fit the model.}
+\item{data}{The dataframe used to fit the model.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each sample.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
 \code{bootglm} returns an object of class \code{boodd} 

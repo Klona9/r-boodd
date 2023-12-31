@@ -13,6 +13,18 @@
 #' density by bootstrapping the periodograms using the quotient of two
 #' spectral densities.
 #' 
+#' \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
+#' estimate this quantity to generate bootstrap values of the periodogram.
+#' @param x A numeric vector representing a time series.
+#' @param XI A list of functions defined on the interval [0, π].
+#' @param g A numeric function taking `length(XI)` arguments.
+#' @param B The number of bootstrap samples to generate.
+#' @param order The order of the autoregressive sieve process (integer). 
+#'        If not specified, it defaults to 
+#'        \deqn{floor(4 * (length(x) / log(length(x)))^(1/4)).}
+#' @param kernel A character string specifying the smoothing kernel to use.
+#' @param bandwidth The kernel bandwidth smoothing parameter.
+#' @details 
 #' The idea underlying the Aided Frequency Bootstrap is
 #' importance sampling. It was introduced by Kreiss and Paparoditis (2003) and
 #' allows to better mimic the asymptotic covariance structure of the
@@ -20,16 +32,7 @@
 #' considered a spectral density which is easy to estimate (typically based on
 #' a sieve AR representation of the time series), say \eqn{f_{AR}(\omega)}.
 #' Then putting
-#' \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
-#' estimate this quantity to generate bootstrap values of the periodogram.
-#' @param x a vector or time series.
-#' @param XI a list of functions defined on the interval \eqn{[0,\pi]}.
-#' @param g a numeric function taking \code{length(XI)} arguments.
-#' @param B the number of bootstrap samples.
-#' @param order (integer) the order of the autoregressive sieve process.
-#' @param kernel a character string which determines the smoothing kernel.
-#' @param bandwidth the kernel bandwidth smoothing parameter.
-#' @details The argument \code{x} is supposed to be a sample of a real valued zero-mean
+#' The argument \code{x} is supposed to be a sample of a real valued zero-mean
 #' stationary time series.
 #' 
 #' The autoregressive sieve process of order \eqn{l=l(n)} is modelled as

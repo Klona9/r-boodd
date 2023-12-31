@@ -2,29 +2,31 @@
 % Please edit documentation in R/fastNadaraya.R
 \name{fastNadaraya}
 \alias{fastNadaraya}
-\title{Nadaraya Watson estimator.}
+\title{Nadaraya-Watson Estimator for Transition Densities.}
 \usage{
 fastNadaraya(x, h)
 }
 \arguments{
-\item{x}{is a process.}
+\item{x}{A numeric vector representing a Markov process.}
 
-\item{h}{value of the bandwith.}
+\item{h}{The bandwidth value for the kernel estimation.}
 }
 \value{
-returns a vector of size \code{length(x)-1}.
+Returns a numeric vector of size \code{length(x) - 1}, containing 
+the estimated transition densities for each state transition in the Markov chain.
 }
 \description{
-Function to calculate the Nadaraya Watson estimator in order to 
-calculate the estimator of the transition kernels.
+Calculates the Nadaraya-Watson estimator for estimating the transition densities 
+of a Markov chain. This function is particularly useful for approximating 
+transition kernels in Markov chain analysis.
 }
 \details{
-The function \code{fastNadaraya} computes the estimated transition
-densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-estimator of the transition density, with a bandwith \emph{h} provided by the
-user. The optimal \emph{h} is automatically computed inside the function
-\code{findBestEpsilon}.
+The `fastNadaraya` function computes the estimated transition densities 
+\eqn{p_n(X_i, X_{i+1})} of a Markov chain. It utilizes a Nadaraya kernel-type 
+estimator for the transition density, with a bandwidth \code{h} provided by the user. 
+This function is especially used in conjunction with \code{findBestEpsilon} 
+to determine optimal bandwidths. The function employs kernel smoothing techniques 
+to estimate the probability density function of the transitions in the Markov process.
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
@@ -45,5 +47,7 @@ Radulovi\'{c}, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
 \code{\link{plot.boodd}},
 \code{\link{confint.boodd}}.
 }
+\keyword{Markov}
+\keyword{bootstrap,}
 \keyword{chains}
-\keyword{regenerative,bootstrap,Markov}
+\keyword{regenerative,}

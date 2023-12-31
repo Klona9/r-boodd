@@ -15,19 +15,19 @@ blockboot(
 )
 }
 \arguments{
-\item{x}{a time series.}
+\item{x}{A time series.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each sample.}
 
-\item{B}{a positive integer: the number of bootstrap samples.}
+\item{B}{A positive integer: the number of bootstrap samples.}
 
-\item{length.block}{length of blocks.}
+\item{length.block}{A length of blocks.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{method}{the block bootstrap method.}
+\item{method}{The block bootstrap method.}
 
-\item{period}{an integer specifying the length of the period.}
+\item{period}{An integer specifying the length of the period.}
 }
 \value{
 \code{blockboot} returns an object of class \code{boodd}.

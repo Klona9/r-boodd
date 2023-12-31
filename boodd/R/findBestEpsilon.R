@@ -11,32 +11,33 @@
 # 
 # ------------------------------------------------------------------------
 #' @aliases findBestEpsilon
-#' @title Calculating the optimal value of the epsilon.
-#' @description Function to find the best radius epsilon for the 
-#' truncatures in small ensembles.
-#' @param x is a process.
-#' @param s a real number which represents the center of the small ensemble.
-#' @param plotIt (logical)iIf TRUE, draw plot of the number of regenerations as
-#'  a function of the small ensemble radius.
-#' @details The function \code{fastNadaraya} computes the estimated transition
-#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-#' estimator of the transition density, with a bandwith \emph{h} provided by the
-#' user. The optimal \emph{h} is automatically computed inside the function
-#' \code{findBestEpsilon}.
+#' @title Optimal Epsilon for Small Ensembles
+#' @description 
+#' Determines the optimal radius epsilon for truncatures in small ensembles. 
+#' Useful for identifying the ideal small ensemble radius in a Markov process.
+#' @param x A numeric vector representing a Markov process.
+#' @param s A real number specifying the center of the small ensemble. 
+#' Default is the median of x.
+#' @param plotIt Logical; if TRUE, plots the number of regenerations as a 
+#' function of the small ensemble radius.
+#' @details `findBestEpsilon` calculates the optimal radius epsilon and its 
+#' corresponding lower bound delta for small ensembles in a Markov process. 
+#' It utilizes the `fastNadaraya` function for estimating 
+#' the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. 
+#' The function aims to maximize the number of regenerative blocks in the ensemble.
 #' 
-#' @return \code{findBestEpsilon} and \code{smallEnsemble} return an object of class \code{smallEnsemble}
-#' which is a list with the following components:
+#' @return 
+#'  Returns an object of class \code{smallEnsemble}, which is a list containing:
 #'   \itemize{
-#'     \item \emph{s}: the middle of the small ensemble
-#'     \item \emph{epsilon}: the estimated best radius of the ensemble
-#'     \item \emph{delta}: the estimated lower bound of the transition probability
-#'     \item \emph{trans}: the estimated transition densities \eqn{p_n(X_i,X_{i+1})}
+#'     \item \code{s}: Center of the small ensemble.
+#'     \item \code{epsilon}: Estimated optimal radius of the ensemble.
+#'     \item \code{delta}: Estimated lower bound of the transition probability.
+#'     \item \code{trans}: Estimated transition densities \eqn{p_n(X_i,X_{i+1})}.
 #'   }
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{regenboot}}
-#' @keywords regenerative,bootstrap,Markov chains
+#' @keywords regenerative, bootstrap, Markov chains, small ensembles
 #' @export
 #' @examples
 #' \dontrun{

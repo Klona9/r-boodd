@@ -47,7 +47,8 @@ export(
     "genETARCH",
     "field.sub",
     "block.sub", 
-    "fastNadaraya"
+    "fastNadaraya", 
+    "blockboot.seasonal"
 )
 
 S3method(plot,boodd)

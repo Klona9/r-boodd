@@ -11,14 +11,14 @@
 #' @title Bootstrap for the iid case
 #' @description Bootstrap for the iid case as described in chapter 2 of [3]. 
 #' See also [1] and [2] for details.
-#' @param x a vector or a matrix.
-#' @param func the function to apply to each sample.
-#' @param B the number of bootstrap samples.
+#' @param x A vector or a matrix.
+#' @param func The function to apply to each sample.
+#' @param B The number of bootstrap samples.
 #' @param smooth (logical) specify smooth bootstrap.
-#' @param moonsize size for 'm out of n' bootstrap.
+#' @param moonsize A size for 'm out of n' bootstrap.
 #' @param mreplace (logical) TRUE if bootstrap is done with replacement in 
 #' 'm out of n'.
-#' @param ... optional additional arguments for the \code{func} function.
+#' @param ... An optional additional arguments for the \code{func} function.
 #' @details The function \code{boots} performs a naive bootstrap in the iid 
 #' case. The \code{func} argument must be a function whose first argument is a 
 #' vector and which returns either a single value or a vector.

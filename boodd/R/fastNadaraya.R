@@ -9,18 +9,22 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases fastNadaraya
-#' @title Nadaraya Watson estimator.
-#' @description Function to calculate the Nadaraya Watson estimator in order to 
-#' calculate the estimator of the transition kernels.
-#' @param x is a process.
-#' @param h value of the bandwith.
-#' @details The function \code{fastNadaraya} computes the estimated transition
-#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-#' estimator of the transition density, with a bandwith \emph{h} provided by the
-#' user. The optimal \emph{h} is automatically computed inside the function
-#' \code{findBestEpsilon}.
-#' @return returns a vector of size \code{length(x)-1}.
+#' @title Nadaraya-Watson Estimator for Transition Densities.
+#' @description 
+#' Calculates the Nadaraya-Watson estimator for estimating the transition densities 
+#' of a Markov chain. This function is particularly useful for approximating 
+#' transition kernels in Markov chain analysis.
+#' @param x A numeric vector representing a Markov process.
+#' @param h The bandwidth value for the kernel estimation.
+#' @details 
+#' The `fastNadaraya` function computes the estimated transition densities 
+#' \eqn{p_n(X_i, X_{i+1})} of a Markov chain. It utilizes a Nadaraya kernel-type 
+#' estimator for the transition density, with a bandwidth \code{h} provided by the user. 
+#' This function is especially used in conjunction with \code{findBestEpsilon} 
+#' to determine optimal bandwidths. The function employs kernel smoothing techniques 
+#' to estimate the probability density function of the transitions in the Markov process.
+#' @return Returns a numeric vector of size \code{length(x) - 1}, containing 
+#' the estimated transition densities for each state transition in the Markov chain.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
@@ -36,7 +40,7 @@
 #' \code{\link{blockboot}},
 #' \code{\link{plot.boodd}},
 #' \code{\link{confint.boodd}}.
-#' @keywords regenerative,bootstrap,Markov chains
+#' @keywords regenerative, bootstrap, Markov chains
 #' @export
 fastNadaraya <- function(x,h) {
   n <- length(x)-1

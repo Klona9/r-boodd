@@ -2,7 +2,7 @@
 % Please edit documentation in R/confint.boodd.R
 \name{confint.boodd}
 \alias{confint.boodd}
-\title{Summary for objects of class boodd}
+\title{Calculate Confidence Intervals for 'boodd' Objects.}
 \usage{
 \method{confint}{boodd}(
   object,
@@ -13,18 +13,21 @@
 )
 }
 \arguments{
-\item{object}{an object of class \code{boodd}.}
+\item{object}{An object of class \code{boodd}.}
 
-\item{alpha}{error level for confidence interval.}
+\item{alpha}{Error level for the confidence interval (default is 0.05).}
 
-\item{method}{method used to build the confidence interval. The default is 
-\emph{perc}.}
+\item{method}{Method used to build the confidence interval. 
+Choices include \code{perc} (percentile), \code{bperc} (basic percentile), 
+\code{aboot} (asymptotic bootstrap), \code{tboot} (bootstrap-t), 
+\code{tsymboot} (symmetric bootstrap-t), and \code{all} 
+(all the previous methods). Default is \code{perc}.}
 
-\item{recenter}{(logical) if TRUE, indicates whether to center the intervals 
-on the mean value of the bootstrap samples (only for \emph{tboot} or 
-\emph{tsymboot} methods).}
+\item{recenter}{Logical; if TRUE, indicates whether to center the intervals 
+on the mean value of the bootstrap samples. Relevant only for 
+\code{tboot} or \code{tsymboot} methods.}
 
-\item{...}{optional additional arguments.}
+\item{...}{Optional additional arguments.}
 }
 \value{
 If the \code{method} argument is not "all", the function
@@ -36,30 +39,20 @@ the function \code{confint.boodd} returns a list with the confidence
 intervals for all supported methods.
 }
 \description{
-The bootstrap functions return an object of class \code{boodd}
-containing the generated data. The generic function \code{summary} may be
-applied to these objects.
+#' Calculates confidence intervals for an object of class \code{boodd} returned 
+by bootstrap functions such as \code{boots}, \code{bootsemi}, \code{blockboot}, 
+or \code{regenboot}.
 }
 \details{
-The function \code{confint.boodd} provides a confidence interval. Several
-methods are available (see \cite{EfronTibshirani1993}):
- \itemize{
-   \item \emph{perc}: percentile
-   \item \emph{bperc}: basic percentile
-   \item \emph{aboot}: asymptotic bootstrap
-   \item \emph{tboot}: bootstrap-t
-   \item \emph{tsymboot}: symmetric bootstrap-t
-   \item \emph{all}: all the previous methods
- }
- The \emph{tboot} and \emph{tsymboot} methods require the function 
-\code{func} to which the bootstrap method is applied to return an 
-even number of values corresponding to estimates of the parameters 
-and estimates of their variances.
+This function provides confidence intervals using several methods, 
+offering flexibility depending on the desired approach. The \code{tboot} 
+and \code{tsymboot} methods require the function to which the bootstrap 
+method is applied to return an even number of values corresponding to 
+parameter estimates and their variances.
 
-The \emph{recenter} argument is used only by the \emph{tboot} and
-\emph{tsymboot} methods and is \emph{TRUE} by default (unless the
-object was obtained by \emph{Circular Block Bootstrap}, in which case
-it is \emph{FALSE} by default).
+The \code{recenter} argument is used only by the \code{tboot} and
+\code{tsymboot} methods and defaults to TRUE for block bootstrap methods 
+and FALSE otherwise.
 }
 \examples{
 B <- 299

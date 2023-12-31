@@ -2,7 +2,7 @@
 % Please edit documentation in R/blockboot.seasonal.R
 \name{blockboot.seasonal}
 \alias{blockboot.seasonal}
-\title{Seasonal block bootstrap.}
+\title{Generalized Seasonal Block Bootstrap for Time Series.}
 \usage{
 blockboot.seasonal(
   x,
@@ -15,29 +15,48 @@ blockboot.seasonal(
 )
 }
 \arguments{
-\item{x}{a time series.}
+\item{x}{A time series vector.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{A function to apply to each sample.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples to generate.}
 
-\item{length.block}{length of blocks.}
+\item{length.block}{The length of the blocks to use in the bootstrap; 
+if NULL, a default value is used based on the time series period.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{method}{the generalized block bootstrap method.}
+\item{method}{The bootstrap method to use; can be "GSBB" for Generalized Seasonal 
+Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.}
 
-\item{period}{an integer specifying the length of the period.}
+\item{period}{The length of the seasonal period in the time series.}
+}
+\value{
+An object of class `boodd` containing the results of the bootstrap 
+        procedure and the statistic computed by the `func` function.
 }
 \description{
-The function applies generalized block bootstrap methods to a 
-PC processes. 
-This function allows the following block bootstrap methods to be used: 
-the GSBB algorithm in version of moving blocks and the CGSBB algorithm in 
-version of the circular.
+Applies generalized block bootstrap methods, including the Generalized Seasonal Block 
+Bootstrap (GSBB) and the Circular Generalized Seasonal Block Bootstrap (CGSBB), to 
+periodically correlated (PC) processes in time series analysis.
 }
 \details{
-some details
+This function is designed to handle the bootstrapping of time series data 
+that exhibit periodic correlation. It allows the use of two methods: 
+GSBB, which is based on moving blocks, and CGSBB, which utilizes a circular 
+approach. The function selects blocks of data with a specified length and 
+applies the user-defined function to each bootstrap sample.
+
+The function adapts to the seasonal structure of the data, making it suitable 
+for time series with inherent periodicity. The choice between GSBB and CGSBB 
+methods can be made based on the specific characteristics of the time series.
+}
+\examples{
+ts_data <- arima.sim(list(order = c(4, 0, 0), ar = c(0.7, 0.4, -0.3, -0.1)), n = 200)
+block_length <- 50
+period_length <- 12
+result <- blockboot.seasonal(ts_data, mean, B = 100, length.block = block_length,
+ period = period_length, method = "GSBB")
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

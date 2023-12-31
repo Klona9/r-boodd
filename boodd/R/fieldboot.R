@@ -10,30 +10,26 @@
 ##
 #' @aliases fieldboot
 #' @title Random Field Bootstrap
-#' @description The function bootstraps a data array representing a random 
-#' field using the Moving Block Bootstrap, Circular Block Bootstrap or 
+#' @description 
+#' Performs a bootstrap analysis on a multidimensional array representing a discrete random 
+#' field using various block bootstrap methods such as Moving Block, Circular Block, or 
 #' Nonoverlapping Block Bootstrap.
-#' @param arr the data array.
-#' @param func the function to apply to each sample.
-#' @param B the number of bootstrap samples.
-#' @param blocklens a scalar or a vector of block lengths.
-#' @param method method for array reconstruction.
-#' @param ... optional additional arguments for the \code{func} function.
-#' @details The \code{arr} argument is a multidimensional array (with at least two dimensions).
-#' 
-#' The \code{blocklens} argument specifies the block lengths in all
-#' dimensions. If it is a scalar integer value, the same size is used for
-#' all dimensions, otherwise it must be an integer vector with as many elements
-#' as there are dimensions in the array.
-#' 
-#' Different block bootstrap methods are supported to rebuild an array by bootstrapping
-#' its blocks. The possible values of the \code{method} argument are:
-#'   \emph{"movingblock"}, \emph{"nonoverlapping"}, or
-#' \emph{"circular"}.
-#' If it is not specified, the default method is \emph{"movingblock"}.
-#' Method names may be abbreviated.
-#' @return The \code{fieldboot} function returns an object of class \code{boodd} 
-#' (see \link{class.boodd}).
+#' @param arr The data array, a multidimensional array representing the discrete 
+#' random field.
+#' @param func The function to apply to each bootstrap sample.
+#' @param B The number of bootstrap samples to generate.
+#' @param blocklens A scalar or a vector of block lengths for the bootstrap.
+#' @param method he method for array reconstruction, either "movingblock", "nonoverlapping", 
+#' or "circular". Default is "movingblock".
+#' @param ... Optional additional arguments for the \code{func} function.
+#' @details 
+#' The `fieldboot` function applies the specified `func` to bootstrap samples of the 
+#' provided data array. The `blocklens` parameter determines the size of the blocks 
+#' used in the bootstrap method. The `method` parameter specifies the type of block 
+#' bootstrap to use. This function is useful for assessing the variability and distribution 
+#' properties of a statistic in the context of random fields.
+#' @return  
+#' Returns an object of class \code{boodd}, containing the bootstrap results and addition
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
@@ -53,7 +49,14 @@
 #' @seealso \code{\link{blockboot}},
 #' \code{\link{jackVarBlock}},
 #' \code{\link{jackVarField}}
-#' @keywords random fields
+#' @keywords random fields, bootstrap
+#' @examples 
+#' \dontrun{
+#' set.seed(123)
+#' arr <- array(rnorm(1000), dim = c(10, 10, 10))
+#' res <- fieldboot(arr, mean, B = 100, blocklens = c(2, 2, 2))
+#' print(res)
+#' }
 #' @export
 #' ##
 fieldboot <- function(arr,func,B,blocklens,...,method=c("movingblock","nonoverlapping","circular")) {

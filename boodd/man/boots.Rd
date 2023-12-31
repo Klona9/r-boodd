@@ -7,20 +7,20 @@
 boots(x, func, B, smooth = FALSE, moonsize = NULL, mreplace = TRUE, ...)
 }
 \arguments{
-\item{x}{a vector or a matrix.}
+\item{x}{A vector or a matrix.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each sample.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples.}
 
 \item{smooth}{(logical) specify smooth bootstrap.}
 
-\item{moonsize}{size for 'm out of n' bootstrap.}
+\item{moonsize}{A size for 'm out of n' bootstrap.}
 
 \item{mreplace}{(logical) TRUE if bootstrap is done with replacement in 
 'm out of n'.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{An optional additional arguments for the \code{func} function.}
 }
 \value{
 An object of class \code{boodd} containing either a vector or a

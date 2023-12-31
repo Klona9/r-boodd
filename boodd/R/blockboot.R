@@ -17,13 +17,13 @@
 #' Block Bootstrap (\cite{PolRom92}), the Stationary Bootstrap
 #' (\cite{PolRom94}) and the Generalized Seasonal Block Bootstrap
 #' (\cite{DLPP2014}).
-#' @param x a time series.
-#' @param func the function to apply to each sample.
-#' @param B a positive integer: the number of bootstrap samples.
-#' @param length.block length of blocks.
-#' @param ... optional additional arguments for the \code{func} function.
-#' @param method the block bootstrap method.
-#' @param period an integer specifying the length of the period.
+#' @param x A time series.
+#' @param func The function to apply to each sample.
+#' @param B A positive integer: the number of bootstrap samples.
+#' @param length.block A length of blocks.
+#' @param ... Optional additional arguments for the \code{func} function.
+#' @param method The block bootstrap method.
+#' @param period An integer specifying the length of the period.
 #' @details The possible values of the \code{method} argument are: 
 #' \emph{"movingblock"}, \emph{"nonoverlapping"},
 #' \emph{"circular"}, \emph{"stationary"} or \emph{"seasonal"}.
@@ -116,12 +116,12 @@ blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","non
     if (missing(period)) {
       if (is.ts(x)) {
         warning("Missing 'period' argument, using the frequency of the series (",frequency(x),").")
-        period <- frequency(x)
+        period <- round(frequency(x))+1
       } else {
         stop("missing 'period' argument")
       }
     }
-    res <- blockboot.seasonal(x,func,B,length.block,period,...)
+    res <- blockboot.seasonal(x,func,B,length.block,period= round(frequency(x))+1,method="GSBB",...)
   }
   
   if (len == 1) {

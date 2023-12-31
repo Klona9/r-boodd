@@ -7,27 +7,35 @@
 field.sub(arr, func, blocklens, ...)
 }
 \arguments{
-\item{arr}{the data array.}
+\item{arr}{A multidimensional array representing the discrete random field.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{A function to apply to each subsample. 
+The function should accept the subsample as input and return a vector.}
 
-\item{blocklens}{a scalar or a vector of block lengths.}
+\item{blocklens}{A scalar or vector specifying the block lengths for subsampling.
+If a scalar is provided, the same block length is used for all dimensions}
 
 \item{...}{optional additional arguments for the \code{func} function.}
 }
 \value{
-The \code{fieldboot} function returns an object of class 
-\code{boodd} (see \link{class.boodd}).
+Returns a matrix or vector, depending on the output of the `func` 
+function. Each row in the matrix 
+corresponds to the result of applying `func` to a subsample.
 }
 \description{
-Subsampling of discrete multidimensional random fields.
+Performs subsampling on a multidimensional array representing a
+ discrete random field. 
+This function applies a specified function to each subsample, which is 
+defined by the block lengths.
 }
 \details{
-The \code{arr} argument is a multidimensional array (with at least
- two dimensions). The \code{blocklens} argument specifies the block lengths
- in all dimensions. If it is a scalar integer value, the same size is used
- for all dimensions, otherwise it must be an integer vector with as many
- elements as there are dimensions in the array.
+The `field.sub` function is designed for subsampling in multidimensional arrays. 
+The `blocklens` argument defines the size of each subsample. If `blocklens` 
+is a scalar, 
+it applies uniformly across all dimensions of the array. Otherwise, it must 
+be a vector with a length equal to the number of dimensions in `arr`. 
+The function `func` is applied to each subsample, 
+and the results are returned in a matrix or vector, depending on the output of `func`.
 }
 \examples{
 \dontrun{

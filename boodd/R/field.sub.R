@@ -10,18 +10,27 @@
 ##
 #' @aliases field.sub
 #' @title Field subsampling 
-#' @description Subsampling of discrete multidimensional random fields.
-#' @param arr the data array.
-#' @param func the function to apply to each sample.
-#' @param blocklens a scalar or a vector of block lengths.
+#' @description Performs subsampling on a multidimensional array representing a
+#'  discrete random field. 
+#' This function applies a specified function to each subsample, which is 
+#' defined by the block lengths.
+#' @param arr A multidimensional array representing the discrete random field.
+#' @param func A function to apply to each subsample. 
+#' The function should accept the subsample as input and return a vector.
+#' @param blocklens A scalar or vector specifying the block lengths for subsampling.
+#'  If a scalar is provided, the same block length is used for all dimensions
 #' @param ... optional additional arguments for the \code{func} function.
-#' @details The \code{arr} argument is a multidimensional array (with at least
-#'  two dimensions). The \code{blocklens} argument specifies the block lengths
-#'  in all dimensions. If it is a scalar integer value, the same size is used
-#'  for all dimensions, otherwise it must be an integer vector with as many
-#'  elements as there are dimensions in the array.
-#' @return The \code{fieldboot} function returns an object of class 
-#' \code{boodd} (see \link{class.boodd}).
+#' @details 
+#' The `field.sub` function is designed for subsampling in multidimensional arrays. 
+#' The `blocklens` argument defines the size of each subsample. If `blocklens` 
+#' is a scalar, 
+#' it applies uniformly across all dimensions of the array. Otherwise, it must 
+#' be a vector with a length equal to the number of dimensions in `arr`. 
+#' The function `func` is applied to each subsample, 
+#' and the results are returned in a matrix or vector, depending on the output of `func`.
+#' @return Returns a matrix or vector, depending on the output of the `func` 
+#' function. Each row in the matrix 
+#' corresponds to the result of applying `func` to a subsample.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{fieldboot}}

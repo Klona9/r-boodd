@@ -7,49 +7,36 @@
 freqboot(x, XI, g, B, kernel = "normal", bandwidth)
 }
 \arguments{
-\item{x}{a vector or time series.}
+\item{x}{A vector or time series representing the data.}
 
-\item{XI}{a list of functions defined on the interval \eqn{[0,\pi]}.}
+\item{XI}{A list of functions defined on the interval \eqn{[0, \pi]}.}
 
-\item{g}{a numeric function taking \code{length(XI)} arguments.}
+\item{g}{A numeric function accepting \code{length(XI)} arguments, used to compute 
+the statistic of interest.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples to generate.}
 
-\item{kernel}{a character string which determines the smoothing kernel.}
+\item{kernel}{A character string specifying the smoothing kernel. The valid values 
+are "normal" (default), "epanechnikov", and "box".}
 
-\item{bandwidth}{the kernel bandwidth smoothing parameter.}
+\item{bandwidth}{The kernel bandwidth smoothing parameter. If unspecified, an optimal 
+value is computed.}
 }
 \value{
-\code{freqboot} returns an object of class \code{boodd} (see \link{class.boodd}).
+Returns an object of class \code{boodd}, which contains the bootstrap results and 
+additional attributes.
 }
 \description{
-This function implements the Frequency Domain Bootstrap (FDB).
+Implements the Frequency Domain Bootstrap (FDB) for time series data.
 }
 \details{
-The series \code{x} is supposed to be a sample of a real valued zero-mean
-stationary time series.
-
-The \code{XI} argument is a list of functions \eqn{\xi_i} (i=1,\dots,p)
-used to define a linear functional of the form 
-\deqn{A(\xi,f)=(  \int_{0}^{\pi}\xi_{1}(\omega)f(\omega)d\omega,\int_{0}^{\pi
-}\xi_{2}(\omega)f(\omega)d\omega,...,\int_{0}^{\pi}\xi_{p}(\omega
-)f(\omega)d\omega)
-}
-
-The \code{g} argument is a numeric function with \emph{p} arguments so that the statistic
-computed by bootstrap is \eqn{T(f)=g(A(\xi,f))}.
-
-An estimate of the spectral density is obtained by smoothing the periodograms of the series. The 
-\code{kernel} argument specifies the smoothing kernel. The possible values
-are (the names can be abbreviated):
-  \describe{
-    \item{\emph{"normal"}}{the Gaussian density function (the default). }
-    \item{\emph{"epanechnikov"}}{the centered beta(2,2) density.}
-    \item{\emph{"box"}}{the uniform density on [-1,1].}
-  }
-
-If the \code{bandwidth} argument is not specified, an optimal value is computed.
-Refer to the package for the optimal value.
+The input series \code{x} is assumed to be a sample from a real-valued, zero-mean, 
+stationary time series. The \code{XI} argument consists of functions \eqn{\xi_i} used 
+to define a linear functional. The statistic \eqn{T(f)} computed by the bootstrap is 
+\eqn{g(A(\xi,f))}, where \eqn{A(\xi,f)} is a functional of the spectral density. 
+The spectral density is estimated by smoothing the periodogram of the series, with 
+the smoothing kernel specified by \code{kernel} and the smoothing parameter 
+\code{bandwidth}.
 }
 \examples{
 set.seed(123)
@@ -75,7 +62,10 @@ New York.
 \seealso{
 \code{\link{aidedboot}}.
 }
+\keyword{analysis,}
+\keyword{bootstrap,}
 \keyword{domain,}
-\keyword{fft,}
 \keyword{frequency}
-\keyword{periodogram}
+\keyword{series}
+\keyword{spectral}
+\keyword{time}

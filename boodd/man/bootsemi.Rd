@@ -16,21 +16,21 @@ bootsemi(
 )
 }
 \arguments{
-\item{x}{a time series.}
+\item{x}{A time series.}
 
-\item{func}{the function to apply to each sample.}
+\item{func}{The function to apply to each sample.}
 
-\item{B}{the number of bootstrap samples.}
+\item{B}{The number of bootstrap samples.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{model}{the chosen model to fit the time series.}
+\item{model}{The chosen model to fit the time series.}
 
-\item{params}{the model parameters (see below).}
+\item{params}{The model parameters (see below).}
 
-\item{model.fit}{fitting function for generic model (see below).}
+\item{model.fit}{A fitting function for generic model (see below).}
 
-\item{model.sim}{simulation function for generic model(see below).}
+\item{model.sim}{A simulation function for generic model(see below).}
 }
 \value{
 \code{bootsemi} returns an object of class \code{boodd} 

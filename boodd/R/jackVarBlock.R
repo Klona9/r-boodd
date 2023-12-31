@@ -1,52 +1,66 @@
-
-## 
 # ------------------------------------------------------------------------
 # 
-# "jackVarBlock(x,func,blen,...)" --
+# "jackVarBlock(x, func, blen, ...)" --
 # 
 # Jackknife estimator by blocks for the variance of function 'func'.
 # 
 # ------------------------------------------------------------------------
-#' @aliases jackVarBlock
-#' @title Jackknife Variance for blocks.
-#' @description Estimate the variance of a statistic applied to a vector or 
-#' a matrix using a jackknife procedure.
-#' @param x a vector or a matrix.
-#' @param func the function to apply to each sample.
-#' @param blen an integer or a vector of integers for the block lengths.
-#' @param ... optional additional arguments for the ‘func’ function.
-#' @details The \code{jackVarBlock} function computes the same kind of estimator
-#' but using blocks of observations of length \code{blen}. The sample
-#' \code{x} is split into \deqn{T_{n-1}^{i}=func(x[-B_i]).}
-#' 
-#' Then
-#' \deqn{J^{i}=nT_n - (n-blen) T_{n-1}^{i},}
-#' \deqn{\bar{J}=\frac{1}{bnum}\sum J^{i},}
-#' \deqn{V=\frac{1}{n\ bnum}\sum_{i=1}^bnum (J^{i}-\bar{J})^t(J^{i}-\bar{J}).}
-#' @return return a scalar or a variance-covariance matrix depending on whether 
-#' the function ‘func’ is univariate or multivariate. If the function ‘func’
-#' returns a vector of length ‘p’, the variance-covariance matrix has
-#' size ‘p x p’.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' 
-#' Efron, B. (1979). Bootstrap methods: an other look at the jackknife,
-#' \emph{Ann. Statist.}, 7, 1-26.
-#'
-#' Gray, H., Schucany, W. and Watkins, T. (1972). 
-#' \emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
-#' 
-#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
-#' @seealso \code{\link{regenboot}}, \code{\link{blockboot}}
-#' @keywords Jackknife
-#' @export
-#' @examples
-#' #set.seed(1)
-#' #x <- arima.sim(list(order=c(1,0,4),ar=0.5,ma=c(0.7,0.4,-0.3,-0.1)),n=101)
-#' ## Jackknife variance estimator of 'func' with blocks of length blen
-#' #blen <- 10
-#' #V1 <- jackVarBlock(x,mean,blen)
 ##
+#' @aliases jackVarBlock
+#' @title Block Jackknife Variance Estimator
+#' @description 
+#' Estimates the variance of a statistic applied to a vector or a matrix 
+#' using a block jackknife procedure.
+#' @param x A vector or a matrix representing the data.
+#' @param func The function to apply to each sample for calculating the statistic.
+#' @param blen An integer or a vector of integers specifying the block 
+#' lengths for the jackknife procedure.
+#' @param ... Optional additional arguments for the ‘func’ function.
+#' @details 
+#' The \code{jackVarBlock} function extends the jackknife variance estimation to block data. 
+#' The data \code{x} is divided into blocks of length \code{blen}, and the function \code{func} 
+#' is applied to the data with each block removed in turn. This approach is particularly useful 
+#' for dependent data, where traditional jackknife methods may not be appropriate.
+#'
+#' The variance-covariance matrix is calculated based on these recalculated statistics and the 
+#' original statistic \deqn{T_n = func(x)}, using the block jackknife formula.
+#' 
+#' @return 
+#' Returns a scalar or a variance-covariance matrix, depending on whether the function ‘func’ 
+#' is univariate or multivariate. For a function returning a vector of length 
+#' ‘p’, the variance-covariance matrix will be of size ‘p x p’.
+#' 
+#' @references 
+#' Patrice Bertail and Anna Dudek (2020), 
+#' \emph{Bootstrap for Dependent Data, with an R package} 
+#' (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Efron, B. (1979). Bootstrap methods: another look at the jackknife, 
+#' \emph{Ann. Statist.}, 7, 1-26.
+#' 
+#' Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}. 
+#' Marcel Dekker, New York.
+#' 
+#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series, 
+#' \emph{J. Roy. Statist. Soc., Ser. B}, 
+#' 11, 68-84.
+#' 
+#' @seealso 
+#' \code{\link{regenboot}}, 
+#' \code{\link{blockboot}}
+#' 
+#' @keywords 
+#' jackknife, variance estimation, resampling, blocks
+#' 
+#' @export
+#' @examples 
+#' # set.seed(1)
+#' # x <- arima.sim(list(order = c(1, 0, 4), ar = 0.5, ma = c(0.7, 0.4, -0.3, -0.1)), n = 101)
+#' ## Jackknife variance estimator of 'func' with blocks of length blen
+#' # blen <- 10
+#' # V1 <- jackVarBlock(x, mean, blen)
+##
+
 jackVarBlock <- function(x,func,blen,...) {
   # Test the value returned by func
   Tn <- func(x,...)
