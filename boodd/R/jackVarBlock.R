@@ -15,7 +15,7 @@
 #' @param func The function to apply to each sample for calculating the statistic.
 #' @param blen An integer or a vector of integers specifying the block 
 #' lengths for the jackknife procedure.
-#' @param ... Optional additional arguments for the ‘func’ function.
+#' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
 #' The \code{jackVarBlock} function extends the jackknife variance estimation to block data. 
 #' The data \code{x} is divided into blocks of length \code{blen}, and the function \code{func} 
@@ -26,9 +26,9 @@
 #' original statistic \deqn{T_n = func(x)}, using the block jackknife formula.
 #' 
 #' @return 
-#' Returns a scalar or a variance-covariance matrix, depending on whether the function ‘func’ 
+#' Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func} 
 #' is univariate or multivariate. For a function returning a vector of length 
-#' ‘p’, the variance-covariance matrix will be of size ‘p x p’.
+#' p, the variance-covariance matrix will be of size p x p.
 #' 
 #' @references 
 #' Patrice Bertail and Anna Dudek (2020), 

@@ -18,9 +18,9 @@ If a scalar is provided, the same block length is used for all dimensions}
 \item{...}{optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a matrix or vector, depending on the output of the `func` 
+Returns a matrix or vector, depending on the output of the \code{func} 
 function. Each row in the matrix 
-corresponds to the result of applying `func` to a subsample.
+corresponds to the result of applying \code{func} to a subsample.
 }
 \description{
 Performs subsampling on a multidimensional array representing a
@@ -29,13 +29,13 @@ This function applies a specified function to each subsample, which is
 defined by the block lengths.
 }
 \details{
-The `field.sub` function is designed for subsampling in multidimensional arrays. 
-The `blocklens` argument defines the size of each subsample. If `blocklens` 
+The \code{field.sub} function is designed for subsampling in multidimensional arrays. 
+The \code{blocklens} argument defines the size of each subsample. If \code{blocklens} 
 is a scalar, 
 it applies uniformly across all dimensions of the array. Otherwise, it must 
-be a vector with a length equal to the number of dimensions in `arr`. 
-The function `func` is applied to each subsample, 
-and the results are returned in a matrix or vector, depending on the output of `func`.
+be a vector with a length equal to the number of dimensions in \code{arr}. 
+The function \code{func} is applied to each subsample, 
+and the results are returned in a matrix or vector, depending on the output of \code{func}.
 }
 \examples{
 \dontrun{

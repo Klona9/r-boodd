@@ -34,8 +34,8 @@
 #' for time series with inherent periodicity. The choice between GSBB and CGSBB 
 #' methods can be made based on the specific characteristics of the time series.
 #'
-#' @return An object of class `boodd` containing the results of the bootstrap 
-#'         procedure and the statistic computed by the `func` function.
+#' @return An object of class \code{boodd} containing the results of the bootstrap 
+#'         procedure and the statistic computed by the \code{func} function.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 

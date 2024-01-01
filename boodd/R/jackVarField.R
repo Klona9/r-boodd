@@ -14,15 +14,15 @@
  #' @param arr A data array representing the random field.
  #' @param func The function to apply to each subsample of the array.
  #' @param blocklens A vector specifying the block lengths in each dimension of the array.
- #' @param ... Optional additional arguments for the ‘func’ function.
- #' @details The `jackVarField` function computes the jackknife variance 
+ #' @param ... Optional additional arguments for the \code{func} function.
+ #' @details The \code{jackVarField} function computes the jackknife variance 
  #' estimator for random fields. It involves dividing the array into blocks 
- #' specified by `blocklens` and applying the `func`to these blocks.
+ #' specified by \code{blocklens} and applying the \code{func} to these blocks.
  #'  This method is particularly useful for data with spatial or multidimensional
  #'   structure.
- #' @return Returns a scalar or a variance-covariance matrix, depending on whether the function `func`
- #'         is univariate or multivariate. For a function returning a vector of length `p`, 
- #'         the variance-covariance matrix will be of size `p x p`.
+ #' @return Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
+ #'         is univariate or multivariate. For a function returning a vector of length p, 
+ #'         the variance-covariance matrix will be of size p x p.
  #' @references Patrice Bertail and Anna Dudek (2020), 
  #'             \emph{Bootstrap for Dependent Data, with an R package} 
  #'             (by Bernard Desgraupes and Karolina Marek).

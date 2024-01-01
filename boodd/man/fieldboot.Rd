@@ -25,8 +25,8 @@ random field.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{method}{he method for array reconstruction, either "movingblock", "nonoverlapping", 
-or "circular". Default is "movingblock".}
+\item{method}{he method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
+or \code{circular}. Default is \code{movingblock}.}
 }
 \value{
 Returns an object of class \code{boodd}, containing the bootstrap results and addition
@@ -37,9 +37,9 @@ field using various block bootstrap methods such as Moving Block, Circular Block
 Nonoverlapping Block Bootstrap.
 }
 \details{
-The `fieldboot` function applies the specified `func` to bootstrap samples of the 
-provided data array. The `blocklens` parameter determines the size of the blocks 
-used in the bootstrap method. The `method` parameter specifies the type of block 
+The \code{fieldboot} function applies the specified \code{func} to bootstrap samples of the 
+provided data array. The \code{blocklens} parameter determines the size of the blocks 
+used in the bootstrap method. The \code{method} parameter specifies the type of block 
 bootstrap to use. This function is useful for assessing the variability and distribution 
 properties of a statistic in the context of random fields.
 }

@@ -32,8 +32,8 @@ Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.}
 \item{period}{The length of the seasonal period in the time series.}
 }
 \value{
-An object of class `boodd` containing the results of the bootstrap 
-        procedure and the statistic computed by the `func` function.
+An object of class \code{boodd} containing the results of the bootstrap 
+        procedure and the statistic computed by the \code{func} function.
 }
 \description{
 Applies generalized block bootstrap methods, including the Generalized Seasonal Block 

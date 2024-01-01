@@ -71,9 +71,9 @@ lam <- function(s){
 #'         provides the optimal block length for the stationary bootstrap (first row)
 #'         and circular bootstrap (second row).
 #' @details 
-#' A `b.star` computes optimal block lengths for bootstrapping time series data, 
+#' A \code{b.star} computes optimal block lengths for bootstrapping time series data, 
 #' utilizing autocorrelation and autocovariance measures. The function incorporates 
-#' several parameters, including `Kn`, `mmax`, `Bmax`, and `c`, to refine the 
+#' several parameters, including \code{Kn}, \code{mmax}, \code{Bmax}, and \code{c}, to refine the 
 #' block length calculations. The method involves a detailed analysis of the data's 
 #' autocorrelation structure to identify the most suitable block lengths for 
 #' bootstrapping procedures.
@@ -270,12 +270,12 @@ b.star <- function(data,
 #' @param d A period of the time series.
 #' @param PLT A boolean; if TRUE, the function plots the Mean Square Error (MSE) 
 #'        of the overall mean for various block lengths.
-#' @details The function `bopt_circy` computes the optimal block length for bootstrap 
+#' @details The function \code{bopt_circy} computes the optimal block length for bootstrap 
 #' algorithms suitable for handling periodically correlated (PC) time series. 
 #' The calculation is based on minimizing the mean square error of the overall 
 #' mean estimation. The function utilizes the seasonal autocorrelation function (ACF) 
 #' and other statistical measures to determine the most effective block length 
-#' for the bootstrap process. If `PLT` is set to TRUE, the function also provides 
+#' for the bootstrap process. If \code{PLT} is set to TRUE, the function also provides 
 #' a visual plot of MSE against different block lengths.
 #' @return 
 #' Returns the optimal block length as a numeric value, calculated for the 

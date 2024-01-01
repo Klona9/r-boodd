@@ -8,7 +8,7 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases confint.boodd
-#' @title Calculate Confidence Intervals for 'boodd' Objects.
+#' @title Calculate Confidence Intervals for \code{boodd} Objects.
 #' @description 
 #' #' Calculates confidence intervals for an object of class \code{boodd} returned 
 #' by bootstrap functions such as \code{boots}, \code{bootsemi}, \code{blockboot}, 
@@ -35,11 +35,11 @@
 #' \code{tsymboot} methods and defaults to TRUE for block bootstrap methods 
 #' and FALSE otherwise.
 #' 
-#' @return If the \code{method} argument is not "all", the function
+#' @return If the \code{method} argument is not \code{all}, the function
 #' \code{confint.boodd} returns a two-column matrix representing the lower and
 #' upper bounds of the interval. Each row of the matrix corresponds to the
 #' variable to which the interval applies. The default value of the
-#' \code{method} argument is "perc". If the \code{method} argument is "all",
+#' \code{method} argument is \code{perc}. If the \code{method} argument is \code{all},
 #' the function \code{confint.boodd} returns a list with the confidence
 #' intervals for all supported methods.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

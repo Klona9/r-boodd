@@ -16,7 +16,7 @@
 #' the statistic of interest.
 #' @param B The number of bootstrap samples to generate.
 #' @param kernel A character string specifying the smoothing kernel. The valid values 
-#' are "normal" (default), "epanechnikov", and "box".
+#' are normal (default), epanechnikov, and box.
 #' @param bandwidth The kernel bandwidth smoothing parameter. If unspecified, an optimal 
 #' value is computed.
 #' @details 

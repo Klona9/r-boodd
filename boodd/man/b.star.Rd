@@ -33,9 +33,9 @@ This function calculates the optimal bootstrap block lengths for both the
 stationary bootstrap and circular bootstrap methods, based on the data provided.
 }
 \details{
-A `b.star` computes optimal block lengths for bootstrapping time series data, 
+A \code{b.star} computes optimal block lengths for bootstrapping time series data, 
 utilizing autocorrelation and autocovariance measures. The function incorporates 
-several parameters, including `Kn`, `mmax`, `Bmax`, and `c`, to refine the 
+several parameters, including \code{Kn}, \code{mmax}, \code{Bmax}, and \code{c}, to refine the 
 block length calculations. The method involves a detailed analysis of the data's 
 autocorrelation structure to identify the most suitable block lengths for 
 bootstrapping procedures.

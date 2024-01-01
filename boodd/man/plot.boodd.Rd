@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot.boodd.R
 \name{plot.boodd}
 \alias{plot.boodd}
-\title{Plot objects of class 'boodd'}
+\title{Plot objects of class \code{boodd}}
 \usage{
 \method{plot}{boodd}(x, with.density = TRUE, which, byrow = FALSE, ...)
 }
@@ -25,13 +25,13 @@ The function returns an invisible list containing the output of the
         In the case of multiple histograms, it returns a list of lists.
 }
 \description{
-Plots histograms or density estimates for objects of class 'boodd', 
+Plots histograms or density estimates for objects of class \code{boodd}, 
              which are returned by bootstrap functions such as boots, 
              bootsemi, blockboot, regenboot, etc.
 }
 \details{
 The function \code{plot.boodd} plots histograms or density estimates of 
-         the output data contained in an object of class 'boodd'. When the data have 
+         the output data contained in an object of class \code{boodd}. When the data have 
          more than one column, the function can display a matrix of histograms. 
          The argument \code{which} allows the selection of specific columns to plot, 
          while \code{byrow} controls the layout of the matrix display.

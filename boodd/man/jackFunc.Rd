@@ -16,12 +16,12 @@ Returns a function object which, when applied to a vector, computes the specifie
 and its jackknife variance.
 }
 \description{
-Creates a vector-valued function for computing both the statistic defined by 'func' 
+Creates a vector-valued function for computing both the statistic defined by \code{func} 
 and the estimated jackknife variance.
 }
 \details{
 The \code{jackFunc} function constructs a new function that, when applied to a data sample, 
-calculates both the statistic specified by 'func' and its associated jackknife variance. 
+calculates both the statistic specified by \code{func} and its associated jackknife variance. 
 This newly created function is useful in generic bootstrap procedures, particularly 
 for constructing bootstrap-t confidence intervals.
 

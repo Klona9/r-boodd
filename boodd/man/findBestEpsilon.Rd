@@ -29,9 +29,9 @@ Determines the optimal radius epsilon for truncatures in small ensembles.
 Useful for identifying the ideal small ensemble radius in a Markov process.
 }
 \details{
-`findBestEpsilon` calculates the optimal radius epsilon and its 
+The \code{findBestEpsilon} calculates the optimal radius epsilon and its 
 corresponding lower bound delta for small ensembles in a Markov process. 
-It utilizes the `fastNadaraya` function for estimating 
+It utilizes the \code{fastNadaraya} function for estimating 
 the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. 
 The function aims to maximize the number of regenerative blocks in the ensemble.
 }

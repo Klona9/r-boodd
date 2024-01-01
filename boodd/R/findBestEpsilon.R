@@ -20,9 +20,9 @@
 #' Default is the median of x.
 #' @param plotIt Logical; if TRUE, plots the number of regenerations as a 
 #' function of the small ensemble radius.
-#' @details `findBestEpsilon` calculates the optimal radius epsilon and its 
+#' @details The \code{findBestEpsilon} calculates the optimal radius epsilon and its 
 #' corresponding lower bound delta for small ensembles in a Markov process. 
-#' It utilizes the `fastNadaraya` function for estimating 
+#' It utilizes the \code{fastNadaraya} function for estimating 
 #' the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. 
 #' The function aims to maximize the number of regenerative blocks in the ensemble.
 #' 

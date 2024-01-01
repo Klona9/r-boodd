@@ -25,12 +25,12 @@ and Empirical Moving Block Bootstrap (EMBB) algorithms for periodically
 correlated time series.
 }
 \details{
-The function `bopt_circy` computes the optimal block length for bootstrap 
+The function \code{bopt_circy} computes the optimal block length for bootstrap 
 algorithms suitable for handling periodically correlated (PC) time series. 
 The calculation is based on minimizing the mean square error of the overall 
 mean estimation. The function utilizes the seasonal autocorrelation function (ACF) 
 and other statistical measures to determine the most effective block length 
-for the bootstrap process. If `PLT` is set to TRUE, the function also provides 
+for the bootstrap process. If \code{PLT} is set to TRUE, the function also provides 
 a visual plot of MSE against different block lengths.
 }
 \references{

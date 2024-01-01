@@ -13,8 +13,8 @@
 #' @description The bootstrap functions return an object of class \code{boodd}
 #' containing the generated data. The generic function \code{summary} may be
 #' applied to these objects.
-#' @param object an object of class \code{boodd}.
-#' @param ... optional additional arguments for the \code{func} function.
+#' @param object An object of class \code{boodd}.
+#' @param ... An optional additional arguments for the \code{func} function.
 #' @details The function \code{summary.boodd} displays basic information about
 #' the values of the samples computed by the bootsrap functions.
 #' @return The function \code{summary.boodd} returns the \code{kind} attribute

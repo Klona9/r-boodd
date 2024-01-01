@@ -7,9 +7,9 @@
 \method{summary}{boodd}(object, ...)
 }
 \arguments{
-\item{object}{an object of class \code{boodd}.}
+\item{object}{An object of class \code{boodd}.}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{An optional additional arguments for the \code{func} function.}
 }
 \value{
 The function \code{summary.boodd} returns the \code{kind} attribute

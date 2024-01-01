@@ -20,7 +20,7 @@
 #' distributions:
 #' one under the null hypothesis and the other under an alternative hypothesis.
 #' It highlights the acceptance region of the test (defined by the significance
-#'  level `alpha`) 
+#'  level \code{alpha}) 
 #' and the region corresponding to type II error. This visual representation can
 #'  be useful for understanding the behavior of hypothesis tests and the 
 #'  trade-offs between type I and type II errors.

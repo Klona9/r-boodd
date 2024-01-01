@@ -20,7 +20,7 @@
 #' @param alpha The significance level of the test (type I error rate).
 #' @details The function calculates the proportion of the alternative 
 #' distribution that falls beyond the critical values of the null distribution,
-#'  defined by the significance level `alpha`. This proportion represents the 
+#'  defined by the significance level \code{alpha}. This proportion represents the 
 #'  power of the test, or the probability of correctly rejecting the null 
 #'  hypothesis when the alternative hypothesis is true.
 #' @return A numeric value representing the power of the test.

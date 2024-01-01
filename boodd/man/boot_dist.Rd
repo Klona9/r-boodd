@@ -11,13 +11,13 @@ boot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
 
 \item{comp}{The index of the component of the vector to be plotted or analyzed.}
 
-\item{PLT}{A boolean value; if `TRUE`, the function plots the distribution, 
+\item{PLT}{A boolean value; if TRUE, the function plots the distribution, 
 otherwise it returns only the computed distribution.}
 
-\item{nn}{A boolean value; if `TRUE`, a normal approximation is superimposed 
+\item{nn}{A boolean value; if TRUE, a normal approximation is superimposed 
 on the histogram.}
 
-\item{recenter}{A boolean value; if `TRUE`, the data is recentered.}
+\item{recenter}{A boolean value; if TRUE, the data is recentered.}
 }
 \value{
 A numeric vector representing the rescaled and optionally recentered 
@@ -29,11 +29,11 @@ This function computes the rescaled and recentered bootstrap
  distribution and superimposes a normal approximation for comparison.
 }
 \details{
-The function adjusts the bootstrap samples based on the `recenter` 
+The function adjusts the bootstrap samples based on the \code{recenter} 
 parameter and computes a standardized version of the selected component of 
-the bootstrap samples. If `PLT` is `TRUE`, it generates a histogram of the 
-standardized distribution with optional normal approximation overlay if `nn` 
-is `TRUE`.
+the bootstrap samples. If \code{PLT} is \code{TRUE}, it generates a histogram of the 
+standardized distribution with optional normal approximation overlay if \code{nn} 
+is \code{TRUE}.
 }
 \examples{
 \dontrun{

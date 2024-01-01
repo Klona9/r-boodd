@@ -2,7 +2,7 @@
 % Please edit documentation in R/confint.boodd.R
 \name{confint.boodd}
 \alias{confint.boodd}
-\title{Calculate Confidence Intervals for 'boodd' Objects.}
+\title{Calculate Confidence Intervals for \code{boodd} Objects.}
 \usage{
 \method{confint}{boodd}(
   object,
@@ -30,11 +30,11 @@ on the mean value of the bootstrap samples. Relevant only for
 \item{...}{Optional additional arguments.}
 }
 \value{
-If the \code{method} argument is not "all", the function
+If the \code{method} argument is not \code{all}, the function
 \code{confint.boodd} returns a two-column matrix representing the lower and
 upper bounds of the interval. Each row of the matrix corresponds to the
 variable to which the interval applies. The default value of the
-\code{method} argument is "perc". If the \code{method} argument is "all",
+\code{method} argument is \code{perc}. If the \code{method} argument is \code{all},
 the function \code{confint.boodd} returns a list with the confidence
 intervals for all supported methods.
 }

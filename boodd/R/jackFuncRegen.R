@@ -17,14 +17,14 @@
 #'        are to be calculated.
 #' @param atom Atom used to segment finite state Markov chains in the 
 #' regeneration method.
-#' @param small An optional object of class ‘smallEnsemble’, typically used with 
-#'        ‘regenboot’ for efficient regeneration-based resampling.
+#' @param small An optional object of class \code{smallEnsemble}, typically used with 
+#'        \code{regenboot} for efficient regeneration-based resampling.
 #' @param ... Optional additional arguments for the \code{func} function.
-#' @details The function `jackFuncRegen` is designed for use with regenerative data, 
+#' @details The function \code{jackFuncRegen} is designed for use with regenerative data, 
 #' such as finite state Markov chains. It employs regeneration-based methods 
 #' to estimate the jackknife variance of a given statistic. This function is 
-#' particularly useful in conjunction with functions like `regenboot` and 
-#' provides an alternative to block-based methods like `jackFuncBlock`.
+#' particularly useful in conjunction with functions like \code{regenboot} and 
+#' provides an alternative to block-based methods like \code{jackFuncBlock}.
 #' @return A function object that, when applied to a single vector argument, 
 #'         computes the specified statistic and its jackknife variance based 
 #'         on regeneration.

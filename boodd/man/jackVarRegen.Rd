@@ -11,25 +11,25 @@ jackVarRegen(x, func, ..., atom, small = NULL, s = median(x))
 
 \item{func}{The function to apply to each sample.}
 
-\item{...}{Optional additional arguments for the ‘func’ function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 
 \item{atom}{Atom used to segment finite state Markov chains in the regeneration method.}
 
-\item{small}{An optional object of class ‘smallEnsemble’ (typically used with ‘regenboot’).}
+\item{small}{An optional object of class \code{smallEnsemble} (typically used with \code{regenboot}).}
 
 \item{s}{A real number representing the center for the small set.}
 }
 \value{
 Returns a scalar or a variance-covariance matrix, depending on whether the function 
-        ‘func’ is univariate or multivariate. For a function returning a vector of length ‘p’, 
-        the variance-covariance matrix will be ‘p x p’.
+        \code{func} is univariate or multivariate. For a function returning a vector of length p, 
+        the variance-covariance matrix will be p x p.
 }
 \description{
 Estimates the variance of a statistic applied to a vector or 
              a matrix using a jackknife procedure tailored for regenerative processes.
 }
 \details{
-The `jackVarRegen` function is a versatile tool for estimating the jackknife variance 
+The \code{jackVarRegen} function is a versatile tool for estimating the jackknife variance 
          in cases of regenerative statistics. It accommodates variable length blocks and is 
          effective for both finite state and homogeneous Markov chains.
 }
