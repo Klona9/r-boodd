@@ -2,7 +2,7 @@
 % Please edit documentation in R/smallEnsemble.R
 \name{smallEnsemble}
 \alias{smallEnsemble}
-\title{Class 'smallEnsemble'}
+\title{Class \code{smallEnsemble}}
 \usage{
 smallEnsemble(s, eps, delta, trans)
 }
@@ -26,7 +26,7 @@ bootstrap methods for Markov chains. This function allows manual specification
 of parameters for the small ensemble.
 }
 \details{
-The `smallEnsemble` object is used in regenerative bootstrap methods, particularly 
+The \code{smallEnsemble} object is used in regenerative bootstrap methods, particularly 
 in the context of Markov chains. It defines a small set, characterized by a central 
 point \code{s}, a width \code{eps}, and a regenerative property parameter \code{delta}.
 The \code{trans} parameter specifies the transition kernel for the Markov chain.

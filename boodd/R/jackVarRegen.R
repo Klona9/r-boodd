@@ -12,16 +12,16 @@
 #'              a matrix using a jackknife procedure tailored for regenerative processes.
 #' @param x A vector or a matrix representing the data.
 #' @param func The function to apply to each sample.
-#' @param ... Optional additional arguments for the ‘func’ function.
+#' @param ... Optional additional arguments for the \code{func} function.
 #' @param atom Atom used to segment finite state Markov chains in the regeneration method.
-#' @param small An optional object of class ‘smallEnsemble’ (typically used with ‘regenboot’).
+#' @param small An optional object of class \code{smallEnsemble} (typically used with \code{regenboot}).
 #' @param s A real number representing the center for the small set.
-#' @details The `jackVarRegen` function is a versatile tool for estimating the jackknife variance 
+#' @details The \code{jackVarRegen} function is a versatile tool for estimating the jackknife variance 
 #'          in cases of regenerative statistics. It accommodates variable length blocks and is 
 #'          effective for both finite state and homogeneous Markov chains.
 #' @return Returns a scalar or a variance-covariance matrix, depending on whether the function 
-#'         ‘func’ is univariate or multivariate. For a function returning a vector of length ‘p’, 
-#'         the variance-covariance matrix will be ‘p x p’.
+#'         \code{func} is univariate or multivariate. For a function returning a vector of length p, 
+#'         the variance-covariance matrix will be p x p.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, 
 #'             with an R package} (by Bernard Desgraupes and Karolina Marek).
 #'             Efron, B. (1979). Bootstrap methods: another look at the jackknife,

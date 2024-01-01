@@ -29,14 +29,14 @@ the variance is available. This function is useful for assessing the distributio
 bootstrap estimates, particularly when comparing them to a normal approximation.
 }
 \details{
-The `tboot_dist` function is designed to work with bootstrap samples that 
+The \code{tboot_dist} function is designed to work with bootstrap samples that 
 include estimates of both the parameter of interest and its variance. 
 The function calculates a standardized version of the bootstrap estimates 
 (the t-bootstrap distribution) and optionally plots this distribution.
 
-If `PLT` is TRUE, the function generates a histogram of the t-bootstrap 
-distribution with optional normal approximation overlay if `nn` is TRUE. 
-The `recenter` parameter controls whether the distribution is centered 
+If \code{PLT} is TRUE, the function generates a histogram of the t-bootstrap 
+distribution with optional normal approximation overlay if \code{nn} is TRUE. 
+The \code{recenter} parameter controls whether the distribution is centered 
 around the mean of the bootstrap samples.
 }
 \examples{

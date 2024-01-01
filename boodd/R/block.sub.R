@@ -14,18 +14,18 @@
 #' @param x A numeric vector or time series data.
 #' @param func The function to apply to each sample.
 #' @param length.block A scalar or a vector indicating the lengths of the blocks. 
-#' @param ... optional additional arguments for the \code{func} function.
+#' @param ... An optional additional arguments for the \code{func} function.
 #' @details  This function performs block subsampling on time series data using
 #'  the moving block method. 
 #' It applies a specified function to each subsample defined by block lengths.
-#' `block.sub` divides the input time series `x` into overlapping
-#'  blocks of size `length.block` and applies the function `func` to each 
-#'  block. The function `func` should be capable of handling a vector input and
+#' \code{block.sub} divides the input time series \code{x} into overlapping
+#'  blocks of size \code{length.block} and applies the function \code{func} to each 
+#'  block. The function \code{func} should be capable of handling a vector input and
 #'  should return a single value or a vector of fixed length. The results from
-#'  applying `func` to each block are compiled and returned as a matrix.
-#' @return A matrix with rows corresponding to the results of applying `func` to 
+#'  applying \code{func} to each block are compiled and returned as a matrix.
+#' @return A matrix with rows corresponding to the results of applying \code{func} to 
 #' each block. The number of columns in the matrix is equal to the length 
-#' of the output of the `func` function.
+#' of the output of the \code{func} function.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{fieldboot}}

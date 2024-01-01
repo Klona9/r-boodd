@@ -16,8 +16,8 @@
 #' \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
 #' estimate this quantity to generate bootstrap values of the periodogram.
 #' @param x A numeric vector representing a time series.
-#' @param XI A list of functions defined on the interval [0, π].
-#' @param g A numeric function taking `length(XI)` arguments.
+#' @param XI A list of functions defined on the interval \eqn{[0, π]}.
+#' @param g A numeric function taking \code{length(XI)} arguments.
 #' @param B The number of bootstrap samples to generate.
 #' @param order The order of the autoregressive sieve process (integer). 
 #'        If not specified, it defaults to 

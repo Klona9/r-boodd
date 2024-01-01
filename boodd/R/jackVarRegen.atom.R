@@ -17,15 +17,15 @@
 #' @param x A vector or a matrix representing the Markov chain.
 #' @param func The function to apply to each sample.
 #' @param atom The atom used to segment finite state Markov chains.
-#' @param ... Optional additional arguments for the ‘func’ function.
+#' @param ... Optional additional arguments for the \code{func} function.
 #' @details This function uses a regenerative approach to estimate the 
 #'          jackknife variance of a statistic for finite state Markov chains. 
-#'          It segments the chain at the specified 'atom' and applies the 'func' 
+#'          It segments the chain at the specified \code{atom} and applies the \code{func} 
 #'          to these segments to estimate the variance.
 #' @return Returns a scalar or a variance-covariance matrix depending on 
-#'         whether the function ‘func’ is univariate or multivariate. For a function 
-#'         returning a vector of length ‘p’, the variance-covariance matrix 
-#'         will be of size ‘p x p’.
+#'         whether the function \code{func} is univariate or multivariate. For a function 
+#'         returning a vector of length \code{p}, the variance-covariance matrix 
+#'         will be of size p x p.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #'             Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #'             Efron, B. (1979). Bootstrap methods: another look at the jackknife,

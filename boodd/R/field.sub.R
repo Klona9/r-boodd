@@ -21,16 +21,16 @@
 #'  If a scalar is provided, the same block length is used for all dimensions
 #' @param ... optional additional arguments for the \code{func} function.
 #' @details 
-#' The `field.sub` function is designed for subsampling in multidimensional arrays. 
-#' The `blocklens` argument defines the size of each subsample. If `blocklens` 
+#' The \code{field.sub} function is designed for subsampling in multidimensional arrays. 
+#' The \code{blocklens} argument defines the size of each subsample. If \code{blocklens} 
 #' is a scalar, 
 #' it applies uniformly across all dimensions of the array. Otherwise, it must 
-#' be a vector with a length equal to the number of dimensions in `arr`. 
-#' The function `func` is applied to each subsample, 
-#' and the results are returned in a matrix or vector, depending on the output of `func`.
-#' @return Returns a matrix or vector, depending on the output of the `func` 
+#' be a vector with a length equal to the number of dimensions in \code{arr}. 
+#' The function \code{func} is applied to each subsample, 
+#' and the results are returned in a matrix or vector, depending on the output of \code{func}.
+#' @return Returns a matrix or vector, depending on the output of the \code{func} 
 #' function. Each row in the matrix 
-#' corresponds to the result of applying `func` to a subsample.
+#' corresponds to the result of applying \code{func} to a subsample.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' @seealso \code{\link{fieldboot}}

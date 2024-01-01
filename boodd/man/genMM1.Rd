@@ -14,7 +14,7 @@ genMM1(n, lambda, mu)
 \item{mu}{Rate parameter for the exponential service times (service rate).}
 }
 \value{
-A numeric vector of length `n+1`, representing the number of customers 
+A numeric vector of length n+1, representing the number of customers 
 in the queue at each time step.
 }
 \description{
@@ -26,7 +26,7 @@ Simulates an M/M/1 queue process for a given number of time steps.
 The M/M/1 queue is represented by the equation 
 \deqn{\(X_{t+1} = \max(0, (X_t + U_t - V_t))\)},
 where \(U_t\) and \(V_t\) are exponentially distributed random variables with 
-parameters `lambda` and `mu`, respectively.
+parameters \code{lambda} and \code{mu}, respectively.
 }
 \examples{
 \dontrun{

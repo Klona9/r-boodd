@@ -13,21 +13,21 @@ jackVarField(arr, func, blocklens, ...)
 
 \item{blocklens}{A vector specifying the block lengths in each dimension of the array.}
 
-\item{...}{Optional additional arguments for the ‘func’ function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether the function `func`
-        is univariate or multivariate. For a function returning a vector of length `p`, 
-        the variance-covariance matrix will be of size `p x p`.
+Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
+        is univariate or multivariate. For a function returning a vector of length p, 
+        the variance-covariance matrix will be of size p x p.
 }
 \description{
 Estimates the variance of a statistic applied to random fields
  using multidimensional blocks.
 }
 \details{
-The `jackVarField` function computes the jackknife variance 
+The \code{jackVarField} function computes the jackknife variance 
 estimator for random fields. It involves dividing the array into blocks 
-specified by `blocklens` and applying the `func`to these blocks.
+specified by \code{blocklens} and applying the \code{func} to these blocks.
  This method is particularly useful for data with spatial or multidimensional
   structure.
 }

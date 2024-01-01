@@ -8,7 +8,7 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases smallEnsemble
-#' @title Class 'smallEnsemble'
+#' @title Class \code{smallEnsemble}
 #' @description 
 #' Creates an object of class \code{smallEnsemble}, typically used in regenerative 
 #' bootstrap methods for Markov chains. This function allows manual specification 
@@ -20,7 +20,7 @@
 #' @param trans The transition kernel of the Markov chain.
 #'
 #' @details
-#' The `smallEnsemble` object is used in regenerative bootstrap methods, particularly 
+#' The \code{smallEnsemble} object is used in regenerative bootstrap methods, particularly 
 #' in the context of Markov chains. It defines a small set, characterized by a central 
 #' point \code{s}, a width \code{eps}, and a regenerative property parameter \code{delta}.
 #' The \code{trans} parameter specifies the transition kernel for the Markov chain.

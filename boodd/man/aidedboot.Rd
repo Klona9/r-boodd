@@ -9,9 +9,9 @@ aidedboot(x, XI, g, B, order = NULL, kernel = "normal", bandwidth)
 \arguments{
 \item{x}{A numeric vector representing a time series.}
 
-\item{XI}{A list of functions defined on the interval [0, π].}
+\item{XI}{A list of functions defined on the interval \eqn{[0, π]}.}
 
-\item{g}{A numeric function taking `length(XI)` arguments.}
+\item{g}{A numeric function taking \code{length(XI)} arguments.}
 
 \item{B}{The number of bootstrap samples to generate.}
 

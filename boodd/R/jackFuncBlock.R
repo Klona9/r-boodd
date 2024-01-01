@@ -9,7 +9,7 @@
 #' @aliases jackFuncBlock
 #' @title Jackknife Function Constructor for Blocks
 #' @description 
-#' Creates a vector-valued function for computing both the statistic defined by 'func' 
+#' Creates a vector-valued function for computing both the statistic defined by \code{func} 
 #' and the estimated jackknife variance for block data.
 #' @param func The function used to compute the statistic on each sample.
 #' @param blen An integer specifying the block length for the jackknife variance estimation. 
@@ -18,7 +18,7 @@
 #' @details 
 #' The \code{jackFuncBlock} function constructs a new function that, 
 #' when applied to a data sample, 
-#' calculates both the statistic specified by 'func' and its associated 
+#' calculates both the statistic specified by \code{func} and its associated 
 #' jackknife variance for block data. 
 #' This function is particularly useful in the analysis of dependent data
 #'  where block-based methods are appropriate.

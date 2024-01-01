@@ -13,8 +13,8 @@ are to be calculated.}
 \item{atom}{Atom used to segment finite state Markov chains in the 
 regeneration method.}
 
-\item{small}{An optional object of class ‘smallEnsemble’, typically used with 
-‘regenboot’ for efficient regeneration-based resampling.}
+\item{small}{An optional object of class \code{smallEnsemble}, typically used with 
+\code{regenboot} for efficient regeneration-based resampling.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
@@ -29,11 +29,11 @@ and its jackknife variance estimator based on regeneration for regenerative
 data.
 }
 \details{
-The function `jackFuncRegen` is designed for use with regenerative data, 
+The function \code{jackFuncRegen} is designed for use with regenerative data, 
 such as finite state Markov chains. It employs regeneration-based methods 
 to estimate the jackknife variance of a given statistic. This function is 
-particularly useful in conjunction with functions like `regenboot` and 
-provides an alternative to block-based methods like `jackFuncBlock`.
+particularly useful in conjunction with functions like \code{regenboot} and 
+provides an alternative to block-based methods like \code{jackFuncBlock}.
 }
 \examples{
 #x=genMM1(100,0.2,.2)

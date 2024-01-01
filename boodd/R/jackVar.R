@@ -13,7 +13,7 @@
 #' Estimates the variance of a statistic applied to i.i.d data using the jackknife procedure.
 #' @param x A vector or a matrix representing the data.
 #' @param func The function to apply to each sample for calculating the statistic.
-#' @param ... Optional additional arguments for the ‘func’ function.
+#' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
 #' When \code{x} is a vector of length \emph{n} or a matrix with \emph{n} rows, 
 #' the function \code{func} is applied to \code{x} with each \emph{i}-th element removed, 
@@ -25,9 +25,9 @@
 #' biased due to the finite sample size.
 #' 
 #' @return 
-#' Returns a scalar or a variance-covariance matrix, depending on whether the function ‘func’ 
+#' Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func} 
 #' is univariate or multivariate. For a function returning a vector of length
-#'  ‘p’, the variance-covariance matrix will be of size ‘p x p’.
+#'  p, the variance-covariance matrix will be of size p x p.
 #' 
 #' @references 
 #' Patrice Bertail and Anna Dudek (2020), 

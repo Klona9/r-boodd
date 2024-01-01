@@ -10,8 +10,8 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases plot.boodd
-#' @title Plot objects of class 'boodd'
-#' @description Plots histograms or density estimates for objects of class 'boodd', 
+#' @title Plot objects of class \code{boodd}
+#' @description Plots histograms or density estimates for objects of class \code{boodd}, 
 #'              which are returned by bootstrap functions such as boots, 
 #'              bootsemi, blockboot, regenboot, etc.
 #' @param x An object of class \code{boodd}.
@@ -22,7 +22,7 @@
 #' histograms by row (default is FALSE).
 #' @param ... Optional additional arguments for the \code{plot} function.
 #' @details The function \code{plot.boodd} plots histograms or density estimates of 
-#'          the output data contained in an object of class 'boodd'. When the data have 
+#'          the output data contained in an object of class \code{boodd}. When the data have 
 #'          more than one column, the function can display a matrix of histograms. 
 #'          The argument \code{which} allows the selection of specific columns to plot, 
 #'          while \code{byrow} controls the layout of the matrix display.

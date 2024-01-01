@@ -14,12 +14,12 @@ jackVarBlock(x, func, blen, ...)
 \item{blen}{An integer or a vector of integers specifying the block 
 lengths for the jackknife procedure.}
 
-\item{...}{Optional additional arguments for the ‘func’ function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether the function ‘func’ 
+Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func} 
 is univariate or multivariate. For a function returning a vector of length 
-‘p’, the variance-covariance matrix will be of size ‘p x p’.
+p, the variance-covariance matrix will be of size p x p.
 }
 \description{
 Estimates the variance of a statistic applied to a vector or a matrix 

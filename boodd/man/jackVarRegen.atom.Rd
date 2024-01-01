@@ -13,13 +13,13 @@ jackVarRegen.atom(x, func, atom, ...)
 
 \item{atom}{The atom used to segment finite state Markov chains.}
 
-\item{...}{Optional additional arguments for the ‘func’ function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
 Returns a scalar or a variance-covariance matrix depending on 
-        whether the function ‘func’ is univariate or multivariate. For a function 
-        returning a vector of length ‘p’, the variance-covariance matrix 
-        will be of size ‘p x p’.
+        whether the function \code{func} is univariate or multivariate. For a function 
+        returning a vector of length \code{p}, the variance-covariance matrix 
+        will be of size p x p.
 }
 \description{
 Provides a regenerative jackknife estimator of the variance 
@@ -28,7 +28,7 @@ Provides a regenerative jackknife estimator of the variance
 \details{
 This function uses a regenerative approach to estimate the 
          jackknife variance of a statistic for finite state Markov chains. 
-         It segments the chain at the specified 'atom' and applies the 'func' 
+         It segments the chain at the specified \code{atom} and applies the \code{func} 
          to these segments to estimate the variance.
 }
 \examples{

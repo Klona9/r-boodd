@@ -17,7 +17,7 @@
 #' @param x A numeric vector representing a Markov process.
 #' @param h The bandwidth value for the kernel estimation.
 #' @details 
-#' The `fastNadaraya` function computes the estimated transition densities 
+#' The \code{fastNadaraya} function computes the estimated transition densities 
 #' \eqn{p_n(X_i, X_{i+1})} of a Markov chain. It utilizes a Nadaraya kernel-type 
 #' estimator for the transition density, with a bandwidth \code{h} provided by the user. 
 #' This function is especially used in conjunction with \code{findBestEpsilon} 

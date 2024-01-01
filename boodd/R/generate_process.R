@@ -17,9 +17,9 @@
 #' @details The M/M/1 queue is represented by the equation 
 #' \deqn{\(X_{t+1} = \max(0, (X_t + U_t - V_t))\)},
 #' where \(U_t\) and \(V_t\) are exponentially distributed random variables with 
-#' parameters `lambda` and `mu`, respectively. 
+#' parameters \code{lambda} and \code{mu}, respectively. 
 #' 
-#' @return A numeric vector of length `n+1`, representing the number of customers 
+#' @return A numeric vector of length n+1, representing the number of customers 
 #' in the queue at each time step.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
@@ -65,9 +65,9 @@ genMM1<-function(n,lambda,mu)
 #' @details TThe ETAR-ARCH process is defined by the equation 
 #' \deqn{\(X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t\)}, 
 #' where \(Z_t\) is an i.i.d. error sequence. The parameters 
-#' `alpha1`, `alpha2`, and `beta` influence the dynamics of the process.
+#' \code{alpha1}, \code{alpha2}, and \code{beta} influence the dynamics of the process.
 #'
-#' @return  A numeric vector of length `n+1`, representing the simulated values 
+#' @return  A numeric vector of length n+1, representing the simulated values 
 #' of the ETAR-ARCH process.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).

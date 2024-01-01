@@ -22,7 +22,7 @@
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details The sieve bootstrap procedure approximates the data with an 
 #'          autoregressive process of large order. The method is particularly
-#'          effective for time series that admit a MA(∞) representation. 
+#'          effective for time series that admit a MA\eqn{(\infty)} representation. 
 #'          The default order, if not specified, is set to \eqn{4*(n^{1/4})/\log(n)^{1/2}}.
 #' @return Returns an object of class \code{boodd} containing the bootstrap results.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 

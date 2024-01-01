@@ -12,24 +12,24 @@
 #' @title Jackknife Variance Estimation for Homogeneous Markov Chains
 #' @description Estimates the jackknife variance of a function applied to
 #'  homogeneous Markov chains using a regenerative approach and a 
-#'  'smallEnsemble' object.
+#'  \code{smallEnsemble} object.
 #' @param x A vector or matrix representing the data from a homogeneous Markov 
 #' chain.
 #' @param func A function to be applied to the data. The function should take a 
 #'        vector or matrix as input and return a scalar or vector.
-#' @param small An object of class ‘smallEnsemble’, used for the regenerative 
+#' @param small An object of class \code{smallEnsemble}, used for the regenerative 
 #'        approach in jackknife variance estimation.
-#' @param ... Optional additional arguments for the ‘func’ function.
+#' @param ... Optional additional arguments for the \code{func} function.
 #' @details 	The function uses a regenerative approach to estimate the 
 #' jackknife variance for functions applied to homogeneous Markov chains. 
-#' It relies on a 'smallEnsemble'  object to define the regenerative structure 
+#' It relies on a \code{smallEnsemble}  object to define the regenerative structure 
 #' of the data. The function is particularly useful in situations where the data
 #' exhibits regenerative properties, such as certain types of Markov chains or 
 #' queueing models.
 #' @return Returns a scalar or a variance-covariance matrix, depending on whether 
-#'         the function ‘func’ is univariate or multivariate. If ‘func’ returns 
-#'         a vector of length ‘p’, the resulting variance-covariance matrix 
-#'         will have dimensions ‘p x p’.
+#'         the function \code{func} is univariate or multivariate. If \code{func} returns 
+#'         a vector of length p, the resulting variance-covariance matrix 
+#'         will have dimensions p x p.
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
