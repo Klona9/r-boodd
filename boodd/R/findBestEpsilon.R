@@ -103,4 +103,3 @@ findBestEpsilon <- function(x,s=median(x),plotIt=FALSE) {
   class(res) <- "smallEnsemble"
   return(res)
 }
-

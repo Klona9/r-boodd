@@ -77,4 +77,3 @@ pkc<- function(nul_dist,alt_dist, alpha) {
   legend("topleft", legend = c("Smoothed Bootstrap distribution under the null","Smoothed Bootstrap distribution under the alternative"),
          fill =c("blue","red"), border = NA)
 }
-

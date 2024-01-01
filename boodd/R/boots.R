@@ -148,4 +148,3 @@ boots <- function(x,func,B,smooth=FALSE,moonsize=NULL,mreplace=TRUE,...) {
   attr(obj,"func") <- func
   return(obj)
 }
-

@@ -116,4 +116,3 @@ plot.boodd <- function(x,with.density=TRUE,which,byrow=FALSE,...) {
   layout(1)
   invisible(res)
 }
-

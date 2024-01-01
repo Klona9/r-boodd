@@ -300,4 +300,3 @@ blockboot.stationary <- function(x,func,B,length.block,...) {
   }
   return(res)
 }
-

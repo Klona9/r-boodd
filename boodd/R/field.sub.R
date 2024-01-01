@@ -118,4 +118,3 @@ field.sub <- function(arr,func,blocklens,...) {
   }
   return(res)
 }
-

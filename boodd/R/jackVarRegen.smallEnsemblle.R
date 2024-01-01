@@ -129,5 +129,3 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
     print("There is no regenerative blocks, the variance is 0")
     return(0)}
 }
-
-

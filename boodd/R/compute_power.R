@@ -49,4 +49,3 @@ compute_power <- function(null_dist, alt_dist, alpha) {
   power=power1+power2
   return(power)
 }
-

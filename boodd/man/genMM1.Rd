@@ -24,8 +24,8 @@ Simulates an M/M/1 queue process for a given number of time steps.
 }
 \details{
 The M/M/1 queue is represented by the equation 
-\deqn{\(X_{t+1} = \max(0, (X_t + U_t - V_t))\)},
-where \(U_t\) and \(V_t\) are exponentially distributed random variables with 
+\eqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
+where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with 
 parameters \code{lambda} and \code{mu}, respectively.
 }
 \examples{

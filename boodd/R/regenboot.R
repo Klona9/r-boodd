@@ -260,4 +260,3 @@ regenboot.smallEnsemble <- function(x,func,B,small,...,plotIt=FALSE) {
   
   return(res)
 }
-

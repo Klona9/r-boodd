@@ -15,8 +15,8 @@
 #' @param lambda Rate parameter for the Poisson arrival process (arrival rate).
 #' @param mu Rate parameter for the exponential service times (service rate).
 #' @details The M/M/1 queue is represented by the equation 
-#' \deqn{\(X_{t+1} = \max(0, (X_t + U_t - V_t))\)},
-#' where \(U_t\) and \(V_t\) are exponentially distributed random variables with 
+#' \eqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
+#' where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with 
 #' parameters \code{lambda} and \code{mu}, respectively. 
 #' 
 #' @return A numeric vector of length n+1, representing the number of customers 
@@ -63,8 +63,8 @@ genMM1<-function(n,lambda,mu)
 #' @param alpha2 A parameter of the process, should be small.
 #' @param beta A positive parameter of the process.
 #' @details TThe ETAR-ARCH process is defined by the equation 
-#' \deqn{\(X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t\)}, 
-#' where \(Z_t\) is an i.i.d. error sequence. The parameters 
+#' \eqn{X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t}, 
+#' where \eqn{Z_t} is an i.i.d. error sequence. The parameters 
 #' \code{alpha1}, \code{alpha2}, and \code{beta} influence the dynamics of the process.
 #'
 #' @return  A numeric vector of length n+1, representing the simulated values 

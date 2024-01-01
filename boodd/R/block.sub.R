@@ -35,12 +35,10 @@
 #' # Generate a random time series of 100 elements
 #' set.seed(123) # Set seed for reproducibility
 #' data <- rnorm(100) # Generate random data
-
 #' # Define a simple function to apply - here, calculating the mean
 #' simpleFunc <- function(x) {
 #'   mean(x)
 #' }
-
 #' # Apply block.sub with block length of 5
 #' result <- block.sub(data, simpleFunc, length.block = 5)
 

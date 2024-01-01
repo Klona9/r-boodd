@@ -41,7 +41,7 @@
 #' boo2 <- boots(x,mv,B)
 #' summary(boo2)
 ##
- summary.boodd <- function(object,...) {
-   message("kind = ",paste(attr(object,"kind"),collapse=" "))
-   summary.default(object$s)
- }
+summary.boodd <- function(object,...) {
+  message("kind = ",paste(attr(object,"kind"),collapse=" "))
+  summary.default(object$s)
+}

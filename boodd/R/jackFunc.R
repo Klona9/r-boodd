@@ -68,4 +68,3 @@ jackFunc <- function(func,...) {
   }
   return(jf)
 }
-

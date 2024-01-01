@@ -81,4 +81,3 @@ tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
   if (nn==TRUE) curve(dnorm,from=-3,to=3,add=TRUE,col="green",type="l")
   return(bb)
 }
-
