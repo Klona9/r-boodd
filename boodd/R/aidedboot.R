@@ -16,12 +16,12 @@
 #' \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
 #' estimate this quantity to generate bootstrap values of the periodogram.
 #' @param x A numeric vector representing a time series.
-#' @param XI A list of functions defined on the interval \eqn{[0, π]}.
+#' @param XI A list of functions defined on the interval \eqn{[0, \pi]}.
 #' @param g A numeric function taking \code{length(XI)} arguments.
 #' @param B The number of bootstrap samples to generate.
 #' @param order The order of the autoregressive sieve process (integer). 
 #'        If not specified, it defaults to 
-#'        \deqn{floor(4 * (length(x) / log(length(x)))^(1/4)).}
+#'        \deqn{\left \lfloor  4 * (length(x) / log(length(x)))^{1/4}\right \rfloor.}
 #' @param kernel A character string specifying the smoothing kernel to use.
 #' @param bandwidth The kernel bandwidth smoothing parameter.
 #' @details 
@@ -46,17 +46,17 @@
 #' }
 #' where \eqn{g} is a third order differentiable function,\
 #' \deqn{A(\xi,f)=(  \int_{0}^{\pi}\xi_{1}(\omega)f(\omega)d\omega,\int_{0}^{\pi
-#' }\xi_{2}(\omega)f(\omega)d\omega,...,\int_{0}^{\pi}\xi_{p}(\omega
+#' }\xi_{2}(\omega)f(\omega)d\omega,\dots,\int_{0}^{\pi}\xi_{p}(\omega
 #' )f(\omega)d\omega)
 #' }
 #' and
 #' \deqn{
-#'   \xi=(\xi_{1},\dots,\xi_{p}): [0,\pi] -> R^p.
+#'   \xi=(\xi_{1},\dots,\xi_{p}): [0,\pi] \rightarrow R^p.
 #' }
 #' 
 #' 
 #' If the \code{order} argument is not specified, its default value is 
-#' \eqn{floor(4*(n/log(n))^(1/4))}.
+#' \eqn{\left \lfloor  (4*(n/log(n))^{1/4})\right \rfloor}.
 #' 
 #' The \code{kernel} argument has the same meaning as with the \code{\link{freqboot}}
 #' function.
@@ -201,4 +201,3 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
   attr(obj,"func") <- g
   return(obj)
 }
-

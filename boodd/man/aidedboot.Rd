@@ -9,7 +9,7 @@ aidedboot(x, XI, g, B, order = NULL, kernel = "normal", bandwidth)
 \arguments{
 \item{x}{A numeric vector representing a time series.}
 
-\item{XI}{A list of functions defined on the interval \eqn{[0, π]}.}
+\item{XI}{A list of functions defined on the interval \eqn{[0, \pi]}.}
 
 \item{g}{A numeric function taking \code{length(XI)} arguments.}
 
@@ -17,7 +17,7 @@ aidedboot(x, XI, g, B, order = NULL, kernel = "normal", bandwidth)
 
 \item{order}{The order of the autoregressive sieve process (integer). 
 If not specified, it defaults to 
-\deqn{floor(4 * (length(x) / log(length(x)))^(1/4)).}}
+\deqn{\left \lfloor  4 * (length(x) / log(length(x)))^{1/4}\right \rfloor.}}
 
 \item{kernel}{A character string specifying the smoothing kernel to use.}
 
@@ -57,17 +57,17 @@ We estimate functionals of the spectral density \eqn{T(f)} of the form
 }
 where \eqn{g} is a third order differentiable function,\
 \deqn{A(\xi,f)=(  \int_{0}^{\pi}\xi_{1}(\omega)f(\omega)d\omega,\int_{0}^{\pi
-}\xi_{2}(\omega)f(\omega)d\omega,...,\int_{0}^{\pi}\xi_{p}(\omega
+}\xi_{2}(\omega)f(\omega)d\omega,\dots,\int_{0}^{\pi}\xi_{p}(\omega
 )f(\omega)d\omega)
 }
 and
 \deqn{
-  \xi=(\xi_{1},\dots,\xi_{p}): [0,\pi] -> R^p.
+  \xi=(\xi_{1},\dots,\xi_{p}): [0,\pi] \rightarrow R^p.
 }
 
 
 If the \code{order} argument is not specified, its default value is 
-\eqn{floor(4*(n/log(n))^(1/4))}.
+\eqn{\left \lfloor  (4*(n/log(n))^{1/4})\right \rfloor}.
 
 The \code{kernel} argument has the same meaning as with the \code{\link{freqboot}}
 function.
