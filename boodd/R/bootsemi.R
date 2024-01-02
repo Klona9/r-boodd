@@ -13,7 +13,7 @@
 #' statistics, using a time-series model.
 #' @param x A time series.
 #' @param func The function to apply to each sample.
-#' @param B The number of bootstrap samples.
+#' @param B A positive integer; the number of bootstrap samples.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @param model The chosen model to fit the time series.
 #' @param params The model parameters (see below).

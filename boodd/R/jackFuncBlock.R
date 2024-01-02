@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------
 # 
-# "jackFuncBlock(func, blen, ...)" --
+# "jackFuncBlock(func, length.block, ...)" --
 # 
 # Create a function that calculates the statistic and the jackknife variance for blocks.
 # 
@@ -12,7 +12,7 @@
 #' Creates a vector-valued function for computing both the statistic defined by \code{func} 
 #' and the estimated jackknife variance for block data.
 #' @param func The function used to compute the statistic on each sample.
-#' @param blen An integer specifying the block length for the jackknife variance estimation. 
+#' @param length.block An integer specifying the block length for the jackknife variance estimation. 
 #' If not provided, a default value based on the data length is used.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
@@ -60,18 +60,18 @@
 #' # Create a function to compute both estimation and variance of the empirical skewness
 #' # func <- function(x) { mean((x - mean(x))^3) / (mean((x - mean(x))^2)^(3/2)) }
 #' # x <- arima.sim(list(order = c(1, 0, 4), ar = 0.5, ma = c(0.7, 0.4, -0.3, -0.1)), n = 101)
-#' # jfb <- jackFuncBlock(func, blen = 5)
+#' # jfb <- jackFuncBlock(func, length.block = 5)
 #' # boo2 <- boots(x, jfb, 299)
 ##
 
 
 
-jackFuncBlock <- function(func,blen=NULL,...) {
+jackFuncBlock <- function(func,length.block=NULL,...) {
   jfb <- function(X) {
-    if (is.null(blen)) {
-      blen <- floor(length(X)^(1/3))
+    if (is.null(length.block)) {
+      length.block <- floor(length(X)^(1/3))
     }
-    jv <- jackVarBlock(X,func,blen=blen,...)
+    jv <- jackVarBlock(X,func,length.block=length.block,...)
     # diag() expects a matrix
     if (!is.matrix(jv)) {jv <- as.matrix(jv)}
     return(c(func(X,...),diag(jv)))

@@ -8,32 +8,32 @@
 # ===========================================================================
 
 
-seasonalMean <- function(x,d,...) UseMethod("seasonalMean")
-seasonalVar <- function(x,d,...) UseMethod("seasonalVar")
-seasonalACF <- function(x,tau,d,...) UseMethod("seasonalACF")
-meanCoeff <- function(x,d,freq,...) UseMethod("meanCoeff")
-acfCoeff <- function(x,tau,d,freq,...) UseMethod("acfCoeff")
+seasonalMean <- function(x,period,...) UseMethod("seasonalMean")
+seasonalVar <- function(x,period,...) UseMethod("seasonalVar")
+seasonalACF <- function(x,tau,period,...) UseMethod("seasonalACF")
+meanCoeff <- function(x,period,freq,...) UseMethod("meanCoeff")
+acfCoeff <- function(x,tau,period,freq,...) UseMethod("acfCoeff")
 
 
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalMean.default(x,d,...)" --
+# "seasonalMean.default(x,period,...)" --
 #
 # Estimators of the seasonal means of a periodically correlated time series.
-#     \widehat{\mu}_s = \frac{1}{w_s} \sum_{i=0}^{w_s-1} X_{s+id}
+#     \widehat{\mu}_s = \frac{1}{w_s} \sum_{i=0}^{w_s-1} X_{s+iperiod}
 # Note that the seasons are always numbered from 1, i-e we do not take
 # into account the start of the series.
 #
 # ------------------------------------------------------------------------
 ##
-seasonalMean.default <- function(x,d,...) {
+seasonalMean.default <- function(x,period,...) {
   x <- as.vector(x)
   n <- length(x)
-  if (n < d) {
-    d <- n
+  if (n < period) {
+    period <- n
   }
-  FF <- factor(rep(1:d,length.out=n))
+  FF <- factor(rep(1:period,length.out=n))
   res <- tapply(x,FF,mean)
   return(as.vector(res))
 }
@@ -42,33 +42,33 @@ seasonalMean.default <- function(x,d,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalMean.ts(x,d,...)" --
+# "seasonalMean.ts(x,period,...)" --
 #
-# Estimators of the seasonal means for a time series object. Argument 'd'
+# Estimators of the seasonal means for a time series object. Argument 'period'
 # is optional and defaults to the frequency of the series.
 #
 # ------------------------------------------------------------------------
 ##
-seasonalMean.ts <- function(x,d=frequency(x),...) {
-  return(seasonalMean.default(x,d,...))
+seasonalMean.ts <- function(x,period=frequency(x),...) {
+  return(seasonalMean.default(x,period,...))
 }
 
 
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalMean.embb(x,d,...)" --
+# "seasonalMean.embb(x,period,...)" --
 #
 # Estimators of the seasonal means of a bootstrap sample obtained by EMBB.
 #     \widehat{\mu}_s^{*}=\frac{1}{v^*_s}\sum_{i\in TI_s} X_{i}^{*}
 #
 # ------------------------------------------------------------------------
 ##
-seasonalMean.embb <- function(x,d,...) {
-  if (missing(d)) {stop("period 'd' is required")}
-  res <- numeric(d)
-  S <- ((x[,2]-1)%%d) + 1
-  for (s in 1:d) {
+seasonalMean.embb <- function(x,period,...) {
+  if (missing(period)) {stop("period 'period' is required")}
+  res <- numeric(period)
+  S <- ((x[,2]-1)%%period) + 1
+  for (s in 1:period) {
     I <- which(S==s)
     if (length(I)>0) {
       res[s] <- mean(x[I])
@@ -83,27 +83,27 @@ seasonalMean.embb <- function(x,d,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalVar.default(x,d,...)" --
+# "seasonalVar.default(x,period,...)" --
 #
 # Estimators of the seasonal variances of a periodically correlated time series.
 #     \widehat{\sigma}_s^2 = \frac{1}{w_s} \sum_{i=0}^{w_s-1}
-#                                    ( X_{s+id}-\widehat{\mu}_s )^2
+#                                    ( X_{s+iperiod}-\widehat{\mu}_s )^2
 #
 # ------------------------------------------------------------------------
 ##
-seasonalVar.default <- function(x,d,...) {
-  muhat <- seasonalMean(x,d)
+seasonalVar.default <- function(x,period,...) {
+  muhat <- seasonalMean(x,period)
   x <- as.vector(x)
   n <- length(x)
-  if (n<d) {
-    d <- n
+  if (n<period) {
+    period <- n
   }
-  res <- numeric(d)
-  for (s in 1:d) {
+  res <- numeric(period)
+  for (s in 1:period) {
     # Number of periodic indices s, s+d, s+2*d, ... up to n
     # This is E((n-s)/d)
-    nd <- floor((n-s)/d)
-    res[s] <- mean( (x[s+(0:nd)*d]-muhat[s])^2 )
+    nd <- floor((n-s)/period)
+    res[s] <- mean( (x[s+(0:nd)*period]-muhat[s])^2 )
   } 
   return(res)
 }
@@ -112,22 +112,22 @@ seasonalVar.default <- function(x,d,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalVar.ts(x,d,...)" --
+# "seasonalVar.ts(x,period,...)" --
 #
-# Estimators of the seasonal variances for a time series object. Argument 'd'
+# Estimators of the seasonal variances for a time series object. Argument 'period'
 # is optional and defaults to the frequency of the series.
 #
 # ------------------------------------------------------------------------
 ##
-seasonalVar.ts <- function(x,d=frequency(x),...) {
-  return(seasonalVar.default(x,d,...))
+seasonalVar.ts <- function(x,period=frequency(x),...) {
+  return(seasonalVar.default(x,period,...))
 }
 
 
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalVar.embb(x,d,...)" --
+# "seasonalVar.embb(x,period,...)" --
 #
 # Estimators of the seasonal variances of a bootstrap sample obtained by
 # EMBB.
@@ -135,14 +135,14 @@ seasonalVar.ts <- function(x,d=frequency(x),...) {
 #
 # ------------------------------------------------------------------------
 ##
-seasonalVar.embb <- function(x,d,...) {
-  if (missing(d)) {stop("period 'd' is required")}
+seasonalVar.embb <- function(x,period,...) {
+  if (missing(period)) {stop("period 'period' is required")}
   X <- as.vector(x[,1])
-  S <- ((x[,2]-1)%%d) + 1
+  S <- ((x[,2]-1)%%period) + 1
   n <- length(X)
-  res <- numeric(d)
-  muhat <- seasonalMean(x,d)
-  for (s in 1:d) {
+  res <- numeric(period)
+  muhat <- seasonalMean(x,period)
+  for (s in 1:period) {
     I <- which(S==s)
     if (length(I)>0) {
       res[s] <- mean( (X[I]-muhat[s])^2 )
@@ -157,37 +157,37 @@ seasonalVar.embb <- function(x,d,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalACF.default(x,tau,d,...)" --
+# "seasonalACF.default(x,tau,period,...)" --
 #
 # Estimators of the seasonal autocovariances of a periodically correlated
 # time series.
 #     \widehat{B}(s,\tau) = \frac{1}{w} \sum_{k=0}^{w-1}
-#                        ( X_{s+kd}-\widehat{\mu}_s ) ( X_{s+\tau+kd}-\widehat{\mu}_{<s+\tau>} )
+#                        ( X_{s+kperiod}-\widehat{\mu}_s ) ( X_{s+\tau+kperiod}-\widehat{\mu}_{<s+\tau>} )
 #
 # ------------------------------------------------------------------------
 ##
-seasonalACF.default <- function(x,tau,d,...) {
+seasonalACF.default <- function(x,tau,period,...) {
   #if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
   #  stop("argument 'tau' must be a vector of positive integers")
   #}
-  muhat <- seasonalMean(x,d)
+  muhat <- seasonalMean(x,period)
   x <- as.vector(x)
   n <- length(x)
-  w <- n%/%d
+  w <- n%/%period
   lh <- length(tau)
-  res <- matrix(nrow=lh,ncol=d)
-  base <- (0:(w-1))*d
+  res <- matrix(nrow=lh,ncol=period)
+  base <- (0:(w-1))*period
   
   for (i in 1:lh) {
     h <- tau[i]
-    # Elements of the sum for which $s+\tau+k*d>n$ are replaced by 0
-    mxi <- w*d+h
+    # Elements of the sum for which $s+\tau+k*period>n$ are replaced by 0
+    mxi <- w*period+h
     if (mxi > n) {
       x <- c(x,rep(0,mxi-n))
     }
-    for (s in 1:d) {
+    for (s in 1:period) {
       mus <- muhat[s]
-      mush <- muhat[(s+h-1)%%d+1]
+      mush <- muhat[(s+h-1)%%period+1]
       res[i,s] <- mean( (x[base+s]-mus) * (x[base+s+h]-mush) )
     }
   }
@@ -195,7 +195,7 @@ seasonalACF.default <- function(x,tau,d,...) {
     return(as.vector(res))
   } else {
     rownames(res) <- tau
-    colnames(res) <- 1:d
+    colnames(res) <- 1:period
     return(res)
   }
 }
@@ -204,56 +204,56 @@ seasonalACF.default <- function(x,tau,d,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalACF.ts(x,tau,d,...)" --
+# "seasonalACF.ts(x,tau,period,...)" --
 #
 # Estimators of the seasonal autocovariances for a time series object.
-# Argument 'd' is optional and defaults to the frequency of the series.
+# Argument 'period' is optional and defaults to the frequency of the series.
 #
 # ------------------------------------------------------------------------
 ##
-seasonalACF.ts <- function(x,tau,d=frequency(x),...) {
-  return(seasonalACF.default(x,tau,d,...))
+seasonalACF.ts <- function(x,tau,period=frequency(x),...) {
+  return(seasonalACF.default(x,tau,period,...))
 }
 
 
 ##
 # ------------------------------------------------------------------------
 #
-# "seasonalACF.embb(x,tau,d,...)" --
+# "seasonalACF.embb(x,tau,period,...)" --
 #
 # Estimators of the seasonal autocovariances of a bootstrap sample
 # obtained by EMBB.
 #     \widehat{B}^{*}(s,\tau)=\frac{1}{v_s^*}\sum_{t\in TI_s}
-# 			          (X^{*}_{t}-\widehat{\mu}_sd)
-# 			          (X^{*}_{t+\tau}-\widehat{\mu}_{<s+\tau>}d)
+# 			          (X^{*}_{t}-\widehat{\mu}_speriod)
+# 			          (X^{*}_{t+\tau}-\widehat{\mu}_{<s+\tau>}period)
 #
 # ------------------------------------------------------------------------
 ##
-seasonalACF.embb <- function(x,tau,d,...) {
-  if (missing(d)) {stop("period 'd' is required")}
+seasonalACF.embb <- function(x,tau,period,...) {
+  if (missing(period)) {stop("period 'period' is required")}
   if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
     stop("argument 'tau' must be a vector of positive integers")
   }
   X <- as.vector(x[,1])
-  S <- ((x[,2]-1)%%d) + 1
+  S <- ((x[,2]-1)%%period) + 1
   n <- length(X)
-  w <- n%/%d
+  w <- n%/%period
   lh <- length(tau)
-  res <- matrix(nrow=lh,ncol=d)
-  muhat <- seasonalMean(x,d)
+  res <- matrix(nrow=lh,ncol=period)
+  muhat <- seasonalMean(x,period)
   
   for (i in 1:lh) {
     h <- tau[i]
-    # Elements of the sum for which $s+\tau+k*d>n$ are replaced by 0
+    # Elements of the sum for which $s+\tau+k*period>n$ are replaced by 0
     len <- length(X)
     if (len < n+h) {
       X <- c(X,rep(0,n+h-len))
     }
-    for (s in 1:d) {
+    for (s in 1:period) {
       I <- which(S==s)
       if (length(I)>0) {
         mus <- muhat[s]
-        mush <- muhat[(s+h-1)%%d+1]
+        mush <- muhat[(s+h-1)%%period+1]
         res[i,s] <- mean( (X[I]-mus) * (X[I+h]-mush) )
       } else {
         res[s] <- 0
@@ -264,7 +264,7 @@ seasonalACF.embb <- function(x,tau,d,...) {
     return(as.vector(res))
   } else {
     rownames(res) <- tau
-    colnames(res) <- 1:d
+    colnames(res) <- 1:period
     return(res)
   }
 }
@@ -273,7 +273,7 @@ seasonalACF.embb <- function(x,tau,d,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "meanCoeff.default(x,d,freq,...)" --
+# "meanCoeff.default(x,period,freq,...)" --
 #
 # Estimators of the Fourier coefficients of the mean of a periodically
 # correlated time series.
@@ -281,10 +281,10 @@ seasonalACF.embb <- function(x,tau,d,...) {
 #
 # ------------------------------------------------------------------------
 ##
-meanCoeff.default <- function(x,d,freq=NULL,...) {
-  if (missing(d)) {stop("period 'd' is required")}
+meanCoeff.default <- function(x,period,freq=NULL,...) {
+  if (missing(period)) {stop("period 'period' is required")}
   if (is.null(freq)) {
-    freq <- 2*pi*(0:(d-1))/d
+    freq <- 2*pi*(0:(period-1))/period
   }
   x <- as.vector(x)
   lf <- length(freq)
@@ -304,15 +304,15 @@ meanCoeff.default <- function(x,d,freq=NULL,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "meanCoeff.ts(x,d,freq,...)" --
+# "meanCoeff.ts(x,period,freq,...)" --
 #
 # Estimators of the Fourier coefficients of the mean for a time series object.
-# Argument 'd' is optional and defaults to the frequency of the series.
+# Argument 'period' is optional and defaults to the frequency of the series.
 #
 # ------------------------------------------------------------------------
 ##
-meanCoeff.ts <- function(x,d=frequency(x),freq=NULL,...) {
-  return(meanCoeff.default(x,d,freq,...))
+meanCoeff.ts <- function(x,period=frequency(x),freq=NULL,...) {
+  return(meanCoeff.default(x,period,freq,...))
 }
 
 
@@ -327,7 +327,7 @@ meanCoeff.ts <- function(x,d=frequency(x),freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
-meanCoeff.embb <- function(x,d=NULL, freq,...) {
+meanCoeff.embb <- function(x,period=NULL, freq,...) {
   X <- as.vector(x[,1])
   t_star <- as.vector(x[,2])
   t <- as.vector(x[,2])
@@ -345,7 +345,7 @@ meanCoeff.embb <- function(x,d=NULL, freq,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "acfCoeff.default(x,tau,d,freq,...)" --
+# "acfCoeff.default(x,tau,period,freq,...)" --
 #
 # Estimators of the Fourier coefficients of the autocovariance of a
 # periodically correlated time series.
@@ -355,12 +355,12 @@ meanCoeff.embb <- function(x,d=NULL, freq,...) {
 #
 # ------------------------------------------------------------------------
 ##
-acfCoeff.default <- function(x,tau,d,freq=NULL,...) {
+acfCoeff.default <- function(x,tau,period,freq=NULL,...) {
   if (!is.vector(tau) || !(round(tau)==tau)) {
     stop("argument 'tau' must be a vector of integers")
   }
   if (is.null(freq)) {
-    freq <- 2*pi*(0:(d-1))/d
+    freq <- 2*pi*(0:(period-1))/period
   }
   lf <- length(freq)
   n <- length(x)
@@ -369,7 +369,7 @@ acfCoeff.default <- function(x,tau,d,freq=NULL,...) {
   
   # Calculate the mean estimator
   muhat <- numeric(n)
-  bhat <- meanCoeff(x,d)
+  bhat <- meanCoeff(x,period)
   for (j in 1:n) {
     muhat[j] <- sum(bhat*complex(modulus=1,argument=-freq*j))
   }
@@ -402,16 +402,16 @@ acfCoeff.default <- function(x,tau,d,freq=NULL,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "acfCoeff.ts(x,tau,d,freq,...)" --
+# "acfCoeff.ts(x,tau,period,freq,...)" --
 #
 # Estimators of the Fourier coefficients of the autocovariance for a time
-# series object. Argument 'd' is optional and defaults to the frequency of
+# series object. Argument 'period' is optional and defaults to the frequency of
 # the series.
 #
 # ------------------------------------------------------------------------
 ##
-acfCoeff.ts <- function(x,tau,d=frequency(x),freq=NULL,...) {
-  return(acfCoeff.default(x,tau,d,freq,...))
+acfCoeff.ts <- function(x,tau,period=frequency(x),freq=NULL,...) {
+  return(acfCoeff.default(x,tau,period,freq,...))
 }
 
 
@@ -427,7 +427,7 @@ acfCoeff.ts <- function(x,tau,d=frequency(x),freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
-acfCoeff.embb <- function(x,tau,d=NULL,freq,...) {
+acfCoeff.embb <- function(x,tau,period=NULL,freq,...) {
   if (!is.vector(tau) || !(round(tau)==tau)) {
     stop("argument 'tau' must be a vector of integers")
   }

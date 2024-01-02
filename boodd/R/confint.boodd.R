@@ -20,7 +20,7 @@
 #'        \code{aboot} (asymptotic bootstrap), \code{tboot} (bootstrap-t), 
 #'        \code{tsymboot} (symmetric bootstrap-t), and \code{all} 
 #'        (all the previous methods). Default is \code{perc}.
-#' @param recenter Logical; if TRUE, indicates whether to center the intervals 
+#' @param recenter (logical) TRUE if indicates whether to center the intervals 
 #'        on the mean value of the bootstrap samples. Relevant only for 
 #'        \code{tboot} or \code{tsymboot} methods.
 #' @param ... Optional additional arguments.

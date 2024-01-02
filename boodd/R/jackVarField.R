@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------
 # 
-# "jackVarField(arr,func,blocklens,...)" --
+# "jackVarField(arr,func,length.block,...)" --
 # 
 # Jackknife estimator of the variance of function 'func' for random fields.
 # 
@@ -11,11 +11,11 @@
 #'  using multidimensional blocks.
 #' @param arr A data array representing the random field.
 #' @param func The function to apply to each subsample of the array.
-#' @param blocklens A vector specifying the block lengths in each dimension of the array.
+#' @param length.block A vector specifying the block lengths in each dimension of the array.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details The \code{jackVarField} function computes the jackknife variance 
 #' estimator for random fields. It involves dividing the array into blocks 
-#' specified by \code{blocklens} and applying the \code{func} to these blocks.
+#' specified by \code{length.block} and applying the \code{func} to these blocks.
 #'  This method is particularly useful for data with spatial or multidimensional
 #'   structure.
 #' @return Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
@@ -36,10 +36,10 @@
 #' @examples
 #' # arr <- array(rnorm(1000), dim = c(10, 10, 10))
 #' # func <- function(x) { mean(x) }
-#' # blocklens <- c(2, 2, 2)
-#' # result <- jackVarField(arr, func, blocklens) 
+#' # length.block <- c(2, 2, 2)
+#' # result <- jackVarField(arr, func, length.block) 
 ##
-jackVarField <- function(arr,func,blocklens,...) {
+jackVarField <- function(arr,func,length.block,...) {
   if (any(is.nan(arr))) {
     stop("array contains NaNs")
   }
@@ -56,19 +56,19 @@ jackVarField <- function(arr,func,blocklens,...) {
   if (ndims < 2) {
     stop("expected at least 2-dimensional array")
   }
-  if (length(blocklens) == 1) {
-    blocklens = rep(blocklens,ndims)
+  if (length(length.block) == 1) {
+    length.block = rep(length.block,ndims)
   }
-  if (length(blocklens) != ndims) {
+  if (length(length.block) != ndims) {
     stop("wrong number of block lengths")
   }
-  if (any(blocklens > dlens)) {
+  if (any(length.block > dlens)) {
     stop("block lengths must be less than data lengths in all dimensions")
   }
-  if (any(blocklens <= 0)) {
+  if (any(length.block <= 0)) {
     stop("block lengths must be positive")
   }
-  blens <- blocklens
+  blens <- length.block
   bsize <- prod(blens)
   
   # Build the tile indices as strings defining the covering

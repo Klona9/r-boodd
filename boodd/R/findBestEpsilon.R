@@ -18,7 +18,7 @@
 #' @param x A numeric vector representing a Markov process.
 #' @param s A real number specifying the center of the small ensemble. 
 #' Default is the median of x.
-#' @param plotIt Logical; if TRUE, plots the number of regenerations as a 
+#' @param plotIt (logical) TRUE if plots the number of regenerations as a 
 #' function of the small ensemble radius.
 #' @details The \code{findBestEpsilon} calculates the optimal radius epsilon and its 
 #' corresponding lower bound delta for small ensembles in a Markov process. 

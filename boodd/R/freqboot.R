@@ -14,7 +14,7 @@
 #' @param XI A list of functions defined on the interval \eqn{[0, \pi]}.
 #' @param g A numeric function accepting \code{length(XI)} arguments, used to compute 
 #' the statistic of interest.
-#' @param B The number of bootstrap samples to generate.
+#' @param B A positive integer; the number of bootstrap samples.
 #' @param kernel A character string specifying the smoothing kernel. The valid values 
 #' are normal (default), epanechnikov, and box.
 #' @param bandwidth The kernel bandwidth smoothing parameter. If unspecified, an optimal 

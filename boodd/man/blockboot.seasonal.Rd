@@ -19,9 +19,9 @@ blockboot.seasonal(
 
 \item{func}{A function to apply to each sample.}
 
-\item{B}{The number of bootstrap samples to generate.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{length.block}{The length of the blocks to use in the bootstrap; 
+\item{length.block}{The length of the blocks ; 
 if NULL, a default value is used based on the time series period.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}

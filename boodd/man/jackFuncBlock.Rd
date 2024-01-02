@@ -4,12 +4,12 @@
 \alias{jackFuncBlock}
 \title{Jackknife Function Constructor for Blocks}
 \usage{
-jackFuncBlock(func, blen = NULL, ...)
+jackFuncBlock(func, length.block = NULL, ...)
 }
 \arguments{
 \item{func}{The function used to compute the statistic on each sample.}
 
-\item{blen}{An integer specifying the block length for the jackknife variance estimation. 
+\item{length.block}{An integer specifying the block length for the jackknife variance estimation. 
 If not provided, a default value based on the data length is used.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
@@ -39,7 +39,7 @@ the bias and variance of a statistical estimate in the presence of dependent dat
 # Create a function to compute both estimation and variance of the empirical skewness
 # func <- function(x) { mean((x - mean(x))^3) / (mean((x - mean(x))^2)^(3/2)) }
 # x <- arima.sim(list(order = c(1, 0, 4), ar = 0.5, ma = c(0.7, 0.4, -0.3, -0.1)), n = 101)
-# jfb <- jackFuncBlock(func, blen = 5)
+# jfb <- jackFuncBlock(func, length.block = 5)
 # boo2 <- boots(x, jfb, 299)
 }
 \references{

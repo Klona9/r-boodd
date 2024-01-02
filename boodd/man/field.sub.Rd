@@ -4,7 +4,7 @@
 \alias{field.sub}
 \title{Field subsampling}
 \usage{
-field.sub(arr, func, blocklens, ...)
+field.sub(arr, func, length.block, ...)
 }
 \arguments{
 \item{arr}{A multidimensional array representing the discrete random field.}
@@ -12,10 +12,10 @@ field.sub(arr, func, blocklens, ...)
 \item{func}{A function to apply to each subsample. 
 The function should accept the subsample as input and return a vector.}
 
-\item{blocklens}{A scalar or vector specifying the block lengths for subsampling.
+\item{length.block}{A scalar or vector specifying the block lengths for subsampling.
 If a scalar is provided, the same block length is used for all dimensions}
 
-\item{...}{optional additional arguments for the \code{func} function.}
+\item{...}{An optional additional arguments for the \code{func} function.}
 }
 \value{
 Returns a matrix or vector, depending on the output of the \code{func} 
@@ -30,7 +30,7 @@ defined by the block lengths.
 }
 \details{
 The \code{field.sub} function is designed for subsampling in multidimensional arrays. 
-The \code{blocklens} argument defines the size of each subsample. If \code{blocklens} 
+The \code{length.block} argument defines the size of each subsample. If \code{length.block} 
 is a scalar, 
 it applies uniformly across all dimensions of the array. Otherwise, it must 
 be a vector with a length equal to the number of dimensions in \code{arr}. 

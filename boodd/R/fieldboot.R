@@ -2,7 +2,7 @@
 ##
 # ------------------------------------------------------------------------
 #
-# "fieldboot(arr,func,B,blocklens,method,...)" --
+# "fieldboot(arr,func,B,length.block,method,...)" --
 #
 # Bootstrap of discrete multidimensional random fields.
 #
@@ -17,14 +17,14 @@
 #' @param arr The data array, a multidimensional array representing the discrete 
 #' random field.
 #' @param func The function to apply to each bootstrap sample.
-#' @param B The number of bootstrap samples to generate.
-#' @param blocklens A scalar or a vector of block lengths for the bootstrap.
+#' @param B A positive integer; the number of bootstrap samples.
+#' @param length.block A scalar or a vector of block lengths for the bootstrap.
 #' @param method he method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
 #' or \code{circular}. Default is \code{movingblock}.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
 #' The \code{fieldboot} function applies the specified \code{func} to bootstrap samples of the 
-#' provided data array. The \code{blocklens} parameter determines the size of the blocks 
+#' provided data array. The \code{length.block} parameter determines the size of the blocks 
 #' used in the bootstrap method. The \code{method} parameter specifies the type of block 
 #' bootstrap to use. This function is useful for assessing the variability and distribution 
 #' properties of a statistic in the context of random fields.
@@ -54,12 +54,12 @@
 #' \dontrun{
 #' set.seed(123)
 #' arr <- array(rnorm(1000), dim = c(10, 10, 10))
-#' res <- fieldboot(arr, mean, B = 100, blocklens = c(2, 2, 2))
+#' res <- fieldboot(arr, mean, B = 100, length.block = c(2, 2, 2))
 #' print(res)
 #' }
 #' @export
 #' ##
-fieldboot <- function(arr,func,B,blocklens,...,method=c("movingblock","nonoverlapping","circular")) {
+fieldboot <- function(arr,func,B,length.block,...,method=c("movingblock","nonoverlapping","circular")) {
   # Test the value returned by func
   y <- func(arr,...)
   if (!is.vector(y)) {
@@ -75,21 +75,21 @@ fieldboot <- function(arr,func,B,blocklens,...,method=c("movingblock","nonoverla
   if (ndims < 2) {
     stop("expected at least 2-dimensional array")
   }
-  if (length(blocklens) == 1) {
-    blocklens = rep(blocklens,ndims)
+  if (length(length.block) == 1) {
+    length.block = rep(length.block,ndims)
   }
-  if (length(blocklens) != ndims) {
+  if (length(length.block) != ndims) {
     stop("wrong number of block lengths")
   }
-  if (any(blocklens > dlens)) {
+  if (any(length.block > dlens)) {
     stop("block lengths must be less than data lengths in all dimensions")
   }
-  if (any(blocklens <= 0)) {
+  if (any(length.block <= 0)) {
     stop("block lengths must be positive")
   }
   method <- match.arg(method)
   # Block lengths b_1, b_2, ..., b_d
-  blens <- blocklens
+  blens <- length.block
   last <- dlens-blens+1
   fulldims <- ((dlens-1)%/%blens +1)*blens
   

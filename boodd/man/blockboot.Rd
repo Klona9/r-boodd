@@ -10,16 +10,16 @@ blockboot(
   B,
   length.block = NULL,
   ...,
-  method = c("movingblock", "nonoverlapping", "circular", "stationary", "seasonal"),
+  method = c("movingblock", "nonoverlapping", "circular", "stationary"),
   period
 )
 }
 \arguments{
-\item{x}{A time series.}
+\item{x}{A time series data.}
 
 \item{func}{The function to apply to each sample.}
 
-\item{B}{A positive integer: the number of bootstrap samples.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{length.block}{A length of blocks.}
 
@@ -45,7 +45,7 @@ Block Bootstrap (\cite{PolRom92}), the Stationary Bootstrap
 \details{
 The possible values of the \code{method} argument are: 
 \emph{"movingblock"}, \emph{"nonoverlapping"},
-\emph{"circular"}, \emph{"stationary"} or \emph{"seasonal"}.
+\emph{"circular"} or \emph{"stationary"}.
 If it is not specified, the default method is \emph{"movingblock"}.
 Method names may be abbreviated.
 }

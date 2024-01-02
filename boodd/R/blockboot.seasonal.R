@@ -16,8 +16,8 @@
 #' periodically correlated (PC) processes in time series analysis.
 #' @param x A time series vector.
 #' @param func A function to apply to each sample.
-#' @param B The number of bootstrap samples to generate.
-#' @param length.block The length of the blocks to use in the bootstrap; 
+#' @param B A positive integer; the number of bootstrap samples.
+#' @param length.block The length of the blocks ; 
 #'        if NULL, a default value is used based on the time series period.
 #' @param method The bootstrap method to use; can be "GSBB" for Generalized Seasonal 
 #'        Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.

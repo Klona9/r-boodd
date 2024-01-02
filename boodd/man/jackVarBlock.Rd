@@ -4,14 +4,14 @@
 \alias{jackVarBlock}
 \title{Block Jackknife Variance Estimator}
 \usage{
-jackVarBlock(x, func, blen, ...)
+jackVarBlock(x, func, length.block, ...)
 }
 \arguments{
 \item{x}{A vector or a matrix representing the data.}
 
 \item{func}{The function to apply to each sample for calculating the statistic.}
 
-\item{blen}{An integer or a vector of integers specifying the block 
+\item{length.block}{An integer or a vector of integers specifying the block 
 lengths for the jackknife procedure.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
@@ -27,19 +27,19 @@ using a block jackknife procedure.
 }
 \details{
 The \code{jackVarBlock} function extends the jackknife variance estimation to block data. 
-The data \code{x} is divided into blocks of length \code{blen}, and the function \code{func} 
+The data \code{x} is divided into blocks of length \code{length.block}, and the function \code{func} 
 is applied to the data with each block removed in turn. This approach is particularly useful 
 for dependent data, where traditional jackknife methods may not be appropriate.
 
 The variance-covariance matrix is calculated based on these recalculated statistics and the 
-original statistic \deqn{T_n = func(x)}, using the block jackknife formula.
+original statistic \deqn{T_n = func(x),} using the block jackknife formula.
 }
 \examples{
 # set.seed(1)
 # x <- arima.sim(list(order = c(1, 0, 4), ar = 0.5, ma = c(0.7, 0.4, -0.3, -0.1)), n = 101)
-## Jackknife variance estimator of 'func' with blocks of length blen
-# blen <- 10
-# V1 <- jackVarBlock(x, mean, blen)
+## Jackknife variance estimator of 'func' with blocks of length length.block
+# length.block <- 10
+# V1 <- jackVarBlock(x, mean, length.block)
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), 

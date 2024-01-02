@@ -4,14 +4,14 @@
 \alias{bopt_circy}
 \title{Optimal Bootstrap Block Length for Periodically Correlated Time Series.}
 \usage{
-bopt_circy(ts, d, PLT = FALSE)
+bopt_circy(x, period, PLT = FALSE)
 }
 \arguments{
-\item{ts}{A time series data vector.}
+\item{x}{A time series data vector.}
 
-\item{d}{A period of the time series.}
+\item{period}{A period of the time series.}
 
-\item{PLT}{A boolean; if TRUE, the function plots the Mean Square Error (MSE) 
+\item{PLT}{(logical) TRUE if the function plots the Mean Square Error (MSE) 
 of the overall mean for various block lengths.}
 }
 \value{
@@ -60,8 +60,6 @@ length for periodically correlated time series}. 2022. hal-03472199v2
 \keyword{bopt_circy(ts,}
 \keyword{c(0.5,}
 \keyword{correlated}
-\keyword{d}
-\keyword{d)}
 \keyword{for}
 \keyword{length}
 \keyword{list(ar}
@@ -71,9 +69,10 @@ length for periodically correlated time series}. 2022. hal-03472199v2
 \keyword{optimal}
 \keyword{optimal_choice}
 \keyword{period}
+\keyword{period)}
 \keyword{periodically}
 \keyword{print(optimal_choice)}
 \keyword{series}
 \keyword{the}
 \keyword{time}
-\keyword{ts}
+\keyword{x}

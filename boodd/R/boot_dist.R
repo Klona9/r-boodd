@@ -14,11 +14,11 @@
 #'  distribution and superimposes a normal approximation for comparison.
 #' @param boot_obj A bootstrap object containing the bootstrap samples.
 #' @param comp The index of the component of the vector to be plotted or analyzed.
-#' @param PLT A boolean value; if TRUE, the function plots the distribution, 
+#' @param PLT (logical) TRUE if the function plots the distribution, 
 #'        otherwise it returns only the computed distribution.
-#' @param nn A boolean value; if TRUE, a normal approximation is superimposed 
+#' @param nn (logical) TRUE if a normal approximation is superimposed 
 #'        on the histogram.
-#' @param recenter A boolean value; if TRUE, the data is recentered.
+#' @param recenter (logical) TRUE if  the data is recentered.
 #' @details The function adjusts the bootstrap samples based on the \code{recenter} 
 #' parameter and computes a standardized version of the selected component of 
 #' the bootstrap samples. If \code{PLT} is \code{TRUE}, it generates a histogram of the 

@@ -17,16 +17,16 @@
 #' Block Bootstrap (\cite{PolRom92}), the Stationary Bootstrap
 #' (\cite{PolRom94}) and the Generalized Seasonal Block Bootstrap
 #' (\cite{DLPP2014}).
-#' @param x A time series.
+#' @param x A time series data.
 #' @param func The function to apply to each sample.
-#' @param B A positive integer: the number of bootstrap samples.
+#' @param B A positive integer; the number of bootstrap samples.
 #' @param length.block A length of blocks.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @param method The block bootstrap method.
 #' @param period An integer specifying the length of the period.
 #' @details The possible values of the \code{method} argument are: 
 #' \emph{"movingblock"}, \emph{"nonoverlapping"},
-#' \emph{"circular"}, \emph{"stationary"} or \emph{"seasonal"}.
+#' \emph{"circular"} or \emph{"stationary"}.
 #' If it is not specified, the default method is \emph{"movingblock"}.
 #' Method names may be abbreviated.
 #' @return \code{blockboot} returns an object of class \code{boodd}. 
@@ -75,13 +75,10 @@
 #' boo1 <- blockboot(x,mean,B,b,method="moving")
 #' plot(boo1,main="MBB")
 ##
-blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","nonoverlapping","circular","stationary","seasonal"),period) {
+blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","nonoverlapping","circular","stationary"),period) {
   method <- match.arg(method)
   if (is.null(length.block)) {
     defaultlen <- length(x)^(1/3)
-    if (method[1] == "seasonal") {
-      length.block <- ceiling(defaultlen)
-    } else {
       if (method[1] == "circular") {
         # BstarCB
         blstar <- b.star(x)[2]
@@ -91,7 +88,6 @@ blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","non
       }
       length.block <- ceiling(max(c(blstar,defaultlen)))
     }
-  }
   
   if (length.block >= length(x)) {
     stop("the block length must be less than the size of the time series")
@@ -112,18 +108,7 @@ blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","non
     res <- blockboot.circular(x,func,B,length.block,...)
   } else if (method[1] == "stationary") {
     res <- blockboot.stationary(x,func,B,length.block,...)
-  } else if (method[1] == "seasonal") {
-    if (missing(period)) {
-      if (is.ts(x)) {
-        warning("Missing 'period' argument, using the frequency of the series (",frequency(x),").")
-        period <- round(frequency(x))+1
-      } else {
-        stop("missing 'period' argument")
-      }
-    }
-    res <- blockboot.seasonal(x,func,B,length.block,period= round(frequency(x))+1,method="GSBB",...)
-  }
-  
+  } 
   if (len == 1) {
     res <- as.vector(res)
   } else if (!is.null(cnames)) {

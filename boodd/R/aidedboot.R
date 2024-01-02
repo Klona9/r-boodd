@@ -18,7 +18,7 @@
 #' @param x A numeric vector representing a time series.
 #' @param XI A list of functions defined on the interval \eqn{[0, \pi]}.
 #' @param g A numeric function taking \code{length(XI)} arguments.
-#' @param B The number of bootstrap samples to generate.
+#' @param B A positive integer; the number of bootstrap samples.
 #' @param order The order of the autoregressive sieve process (integer). 
 #'        If not specified, it defaults to 
 #'        \deqn{\left \lfloor  4 * (length(x) / log(length(x)))^{1/4}\right \rfloor.}

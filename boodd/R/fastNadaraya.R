@@ -1,7 +1,7 @@
 ## 
 # ------------------------------------------------------------------------
 # 
-# "fastNadaraya(x,h)" --
+# "fastNadaraya(x,bandwidth)" --
 # 
 # Compute the Nadaraya-Watson estimator p_n(X_i,X_{i+1}) of the transition
 # density p(x,y).
@@ -15,11 +15,11 @@
 #' of a Markov chain. This function is particularly useful for approximating 
 #' transition kernels in Markov chain analysis.
 #' @param x A numeric vector representing a Markov process.
-#' @param h The bandwidth value for the kernel estimation.
+#' @param bandwidth The kernel bandwidth smoothing parameter
 #' @details 
 #' The \code{fastNadaraya} function computes the estimated transition densities 
 #' \eqn{p_n(X_i, X_{i+1})} of a Markov chain. It utilizes a Nadaraya kernel-type 
-#' estimator for the transition density, with a bandwidth \code{h} provided by the user. 
+#' estimator for the transition density, with a bandwidth \code{bandwidth} provided by the user. 
 #' This function is especially used in conjunction with \code{findBestEpsilon} 
 #' to determine optimal bandwidths. The function employs kernel smoothing techniques 
 #' to estimate the probability density function of the transitions in the Markov process.
@@ -42,13 +42,13 @@
 #' \code{\link{confint.boodd}}.
 #' @keywords regenerative, bootstrap, Markov chains
 #' @export
-fastNadaraya <- function(x,h) {
+fastNadaraya <- function(x,bandwidth) {
   n <- length(x)-1
   Xi <- x[1:n]
   Xip1 <- x[2:(n+1)]
   f <- numeric(n)
   for (i in 1:n) {
-    f[i] <- mean(dnorm((x[i]-Xi)/h)*dnorm((x[i+1]-Xip1)/h))/mean(dnorm((x[i]-x)/h))/h
+    f[i] <- mean(dnorm((x[i]-Xi)/bandwidth)*dnorm((x[i+1]-Xip1)/bandwidth))/mean(dnorm((x[i]-x)/bandwidth))/bandwidth
   }
   return(f)
 }

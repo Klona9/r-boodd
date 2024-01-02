@@ -20,7 +20,7 @@ bootsemi(
 
 \item{func}{The function to apply to each sample.}
 
-\item{B}{The number of bootstrap samples.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 

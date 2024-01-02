@@ -11,7 +11,7 @@ boots(x, func, B, smooth = FALSE, moonsize = NULL, mreplace = TRUE, ...)
 
 \item{func}{The function to apply to each sample.}
 
-\item{B}{The number of bootstrap samples.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{smooth}{(logical) specify smooth bootstrap.}
 

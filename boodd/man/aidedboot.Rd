@@ -13,7 +13,7 @@ aidedboot(x, XI, g, B, order = NULL, kernel = "normal", bandwidth)
 
 \item{g}{A numeric function taking \code{length(XI)} arguments.}
 
-\item{B}{The number of bootstrap samples to generate.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{order}{The order of the autoregressive sieve process (integer). 
 If not specified, it defaults to 

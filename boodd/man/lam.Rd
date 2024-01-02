@@ -7,10 +7,10 @@
 lam(s)
 }
 \arguments{
-\item{s}{a time series}
+\item{s}{a time series.}
 }
 \value{
-something
+A lag window for spectral estimation.
 }
 \description{
 The function lam() is used to construct a "flat-top" lag window 
@@ -19,15 +19,21 @@ for spectral estimation based on Politis, D.N. and J.P. Romano (1995),
 Analysis, vol. 16, No. 1.
 }
 \details{
-more details
+This function constructs a lag window used in spectral estimation.
+More details about the lag window and its usage can be found in the referenced papers.
+}
+\examples{
+# Generate a sequence for testing
+s <- seq(-1, 1, by = 0.1)
+# Calculate the lag window using the lam function
+lag_window <- lam(s)
+# Display the generated lag window
+print(lag_window)
 }
 \references{
 A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
 "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap' 
 by D.N. Politis and H. White".
-
-Politis, D.N., and H. White (2004), "Automatic block-length 
-selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 }
 \seealso{
 \code{\link{blockboot}}, \code{\link{b.star}}
@@ -38,8 +44,4 @@ Original code in Matlab by A. Patton, R translation and modifications
   Politis for their assistance and feedback. Kindly report features, 
   deficiencies, and improvements to \email{racinej@mcmaster.ca}.
 }
-\keyword{Optimal}
-\keyword{block}
 \keyword{blocks}
-\keyword{bootstrap}
-\keyword{lengths}

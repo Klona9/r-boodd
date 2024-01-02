@@ -2,7 +2,7 @@
 ##
 # ------------------------------------------------------------------------
 #
-# "field.sub(arr,func,blocklens,...)" --
+# "field.sub(arr,func,length.block,...)" --
 #
 # subsampling of discrete multidimensional random fields.
 #
@@ -17,12 +17,12 @@
 #' @param arr A multidimensional array representing the discrete random field.
 #' @param func A function to apply to each subsample. 
 #' The function should accept the subsample as input and return a vector.
-#' @param blocklens A scalar or vector specifying the block lengths for subsampling.
+#' @param length.block A scalar or vector specifying the block lengths for subsampling.
 #'  If a scalar is provided, the same block length is used for all dimensions
-#' @param ... optional additional arguments for the \code{func} function.
+#' @param ... An optional additional arguments for the \code{func} function.
 #' @details 
 #' The \code{field.sub} function is designed for subsampling in multidimensional arrays. 
-#' The \code{blocklens} argument defines the size of each subsample. If \code{blocklens} 
+#' The \code{length.block} argument defines the size of each subsample. If \code{length.block} 
 #' is a scalar, 
 #' it applies uniformly across all dimensions of the array. Otherwise, it must 
 #' be a vector with a length equal to the number of dimensions in \code{arr}. 
@@ -52,7 +52,7 @@
 #' #resb=fieldboot(arr,mean,B=1000,blens)
 #' #}
 ##
-field.sub <- function(arr,func,blocklens,...) {
+field.sub <- function(arr,func,length.block,...) {
   # Test the value returned by func
   y <- func(arr,...)
   if (!is.vector(y)) {
@@ -67,21 +67,21 @@ field.sub <- function(arr,func,blocklens,...) {
   if (ndims < 2) {
     stop("expected at least 2-dimensional array")
   }
-  if (length(blocklens) == 1) {
-    blocklens = rep(blocklens,ndims)
+  if (length(length.block) == 1) {
+    length.block = rep(length.block,ndims)
   }
-  if (length(blocklens) != ndims) {
+  if (length(length.block) != ndims) {
     stop("wrong number of block lengths")
   }
-  if (any(blocklens > dlens)) {
+  if (any(length.block > dlens)) {
     stop("block lengths must be less than data lengths in all dimensions")
   }
-  if (any(blocklens <= 0)) {
+  if (any(length.block <= 0)) {
     stop("block lengths must be positive")
   }
   
   # Block lengths b_1, b_2, ..., b_d
-  blens <- blocklens
+  blens <- length.block
   last <- dlens-blens+1
   fulldims <- ((dlens-1)%/%blens +1)*blens
   

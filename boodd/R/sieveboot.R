@@ -16,7 +16,7 @@
 #'              bootstrap time series to compute a given statistic.
 #' @param x A vector of observations representing the time series.
 #' @param func The function to apply to each bootstrap sample.
-#' @param B A positive integer indicating the number of bootstrap samples.
+#' @param B A pA positive integer; the number of bootstrap samples.
 #' @param order A positive integer specifying the order of the autoregressive process.
 #'              If not provided, it is automatically determined.
 #' @param ... Optional additional arguments for the \code{func} function.

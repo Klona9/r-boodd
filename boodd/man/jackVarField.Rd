@@ -4,14 +4,14 @@
 \alias{jackVarField}
 \title{Jackknife Variance for Random Fields}
 \usage{
-jackVarField(arr, func, blocklens, ...)
+jackVarField(arr, func, length.block, ...)
 }
 \arguments{
 \item{arr}{A data array representing the random field.}
 
 \item{func}{The function to apply to each subsample of the array.}
 
-\item{blocklens}{A vector specifying the block lengths in each dimension of the array.}
+\item{length.block}{A vector specifying the block lengths in each dimension of the array.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
@@ -27,15 +27,15 @@ Estimates the variance of a statistic applied to random fields
 \details{
 The \code{jackVarField} function computes the jackknife variance 
 estimator for random fields. It involves dividing the array into blocks 
-specified by \code{blocklens} and applying the \code{func} to these blocks.
+specified by \code{length.block} and applying the \code{func} to these blocks.
  This method is particularly useful for data with spatial or multidimensional
   structure.
 }
 \examples{
 # arr <- array(rnorm(1000), dim = c(10, 10, 10))
 # func <- function(x) { mean(x) }
-# blocklens <- c(2, 2, 2)
-# result <- jackVarField(arr, func, blocklens) 
+# length.block <- c(2, 2, 2)
+# result <- jackVarField(arr, func, length.block) 
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), 
