@@ -8,7 +8,7 @@ fieldboot(
   arr,
   func,
   B,
-  blocklens,
+  length.block,
   ...,
   method = c("movingblock", "nonoverlapping", "circular")
 )
@@ -19,9 +19,9 @@ random field.}
 
 \item{func}{The function to apply to each bootstrap sample.}
 
-\item{B}{The number of bootstrap samples to generate.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{blocklens}{A scalar or a vector of block lengths for the bootstrap.}
+\item{length.block}{A scalar or a vector of block lengths for the bootstrap.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
@@ -38,7 +38,7 @@ Nonoverlapping Block Bootstrap.
 }
 \details{
 The \code{fieldboot} function applies the specified \code{func} to bootstrap samples of the 
-provided data array. The \code{blocklens} parameter determines the size of the blocks 
+provided data array. The \code{length.block} parameter determines the size of the blocks 
 used in the bootstrap method. The \code{method} parameter specifies the type of block 
 bootstrap to use. This function is useful for assessing the variability and distribution 
 properties of a statistic in the context of random fields.
@@ -47,7 +47,7 @@ properties of a statistic in the context of random fields.
 \dontrun{
 set.seed(123)
 arr <- array(rnorm(1000), dim = c(10, 10, 10))
-res <- fieldboot(arr, mean, B = 100, blocklens = c(2, 2, 2))
+res <- fieldboot(arr, mean, B = 100, length.block = c(2, 2, 2))
 print(res)
 }
 }

@@ -11,7 +11,7 @@ sieveboot(x, func, B, order = NULL, ...)
 
 \item{func}{The function to apply to each bootstrap sample.}
 
-\item{B}{A positive integer indicating the number of bootstrap samples.}
+\item{B}{A pA positive integer; the number of bootstrap samples.}
 
 \item{order}{A positive integer specifying the order of the autoregressive process.
 If not provided, it is automatically determined.}

@@ -13,13 +13,13 @@
 #'              or an approximate regenerative bootstrap in the general Harris case.
 #' @param x A vector representing a Markov chain.
 #' @param func The function to apply to each sample.
-#' @param B The number of bootstrap samples.
+#' @param B A positive integer; the number of bootstrap samples.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @param atom Either a real number or a string denoting the atom used to cut 
 #'        finite state Markov chains.
 #' @param s A real number representing the center of the small ensemble.
 #' @param small Optional, an object of class \code{smallEnsemble}.
-#' @param plotIt Logical, if TRUE, the function returns a plot of the optimal 
+#' @param plotIt (logical) TRUE if the function returns a plot of the optimal 
 #'        value of epsilon.
 #' @details This function \code{regenboot} implements two different kinds of 
 #' regenerative bootstrap:

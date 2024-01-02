@@ -15,11 +15,11 @@
 #' bootstrap estimates, particularly when comparing them to a normal approximation.
 #' @param boot_obj A bootstrap object containing the bootstrap samples.
 #' @param comp The index of the component of the vector to be plotted or analyzed.
-#' @param PLT A boolean value; if TRUE, the function plots the t-bootstrap 
+#' @param PLT (logical) TRUE if the function plots the t-bootstrap 
 #'        distribution, otherwise it only returns the computed distribution.
-#' @param nn A boolean value; if TRUE, a normal approximation is superimposed 
+#' @param nn (logical) TRUE if a normal approximation is superimposed 
 #'        on the histogram.
-#' @param recenter A boolean value; if TRUE, the data is recentered.
+#' @param recenter (logical) TRUE if the data is recentered.
 #'
 #' @details
 #' The \code{tboot_dist} function is designed to work with bootstrap samples that 

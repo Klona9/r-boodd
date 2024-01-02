@@ -48,7 +48,8 @@ export(
     "field.sub",
     "block.sub", 
     "fastNadaraya", 
-    "blockboot.seasonal"
+    "blockboot.seasonal",
+    "qVar"
 )
 
 S3method(plot,boodd)

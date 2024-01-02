@@ -17,22 +17,22 @@
 }
 
 \usage{
-	seasonalMean(x,d,\dots)
-	seasonalVar(x,d,\dots)
-	seasonalACF(x,tau,d,\dots)
+	seasonalMean(x,period,\dots)
+	seasonalVar(x,period,\dots)
+	seasonalACF(x,tau,period,\dots)
 
-\method{seasonalMean}{default}(x,d,\dots)
-\method{seasonalVar}{default}(x,d,\dots)
-\method{seasonalACF}{default}(x,tau,d,\dots)
+\method{seasonalMean}{default}(x,period,\dots)
+\method{seasonalVar}{default}(x,period,\dots)
+\method{seasonalACF}{default}(x,tau,period,\dots)
 
-\method{seasonalMean}{ts}(x,d=frequency(x),\dots)
-\method{seasonalVar}{ts}(x,d=frequency(x),\dots)
-\method{seasonalACF}{ts}(x,tau,d=frequency(x),\dots)
+\method{seasonalMean}{ts}(x,period=frequency(x),\dots)
+\method{seasonalVar}{ts}(x,period=frequency(x),\dots)
+\method{seasonalACF}{ts}(x,tau,period=frequency(x),\dots)
 }
 
 \arguments{
 	\item{x}{A periodically correlated time series or a vector.}
-	\item{d}{a positive integer representing period length.}
+	\item{period}{A positive integer representing period length.}
 	\item{tau}{An integer or a vector of integers representing a single lag or a vector of lags (positive integers).}
 	\item{\dots}{Additional arguments.}
 }
@@ -46,21 +46,16 @@ lags. Lags should be positive integers.
 }
 
 \value{
-The \code{seasonalMean} and  \code{seasonalVar} functions return a vector of length \code{d}.
+The \code{seasonalMean} and  \code{seasonalVar} functions return a vector of length \code{period}.
 
-\code{seasonalACF} returns either a vector of length \code{d} if a single
-lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{d}
+\code{seasonalACF} returns either a vector of length \code{period} if a single
+lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{period}
 columns if \code{tau} is a vector.
 }
 
-\author{
-	Bernard Desgraupes \cr
-	\email{bernard.desgraupes@parisnanterre.fr}\cr
-	University of Paris Ouest - Nanterre - Lab Modal'X \cr \cr
-}
 
 \references{
-P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Data with "R package"}, Springer, N-Y.
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Hurd, H.L., Miamee, A.G. (2007). \emph{Periodically Correlated Random Sequences: Spectral. Theory and Practice}. Wiley.
 }

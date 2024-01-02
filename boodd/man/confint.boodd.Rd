@@ -23,7 +23,7 @@ Choices include \code{perc} (percentile), \code{bperc} (basic percentile),
 \code{tsymboot} (symmetric bootstrap-t), and \code{all} 
 (all the previous methods). Default is \code{perc}.}
 
-\item{recenter}{Logical; if TRUE, indicates whether to center the intervals 
+\item{recenter}{(logical) TRUE if indicates whether to center the intervals 
 on the mean value of the bootstrap samples. Relevant only for 
 \code{tboot} or \code{tsymboot} methods.}
 

@@ -12,7 +12,7 @@ findBestEpsilon(x, s = median(x), plotIt = FALSE)
 \item{s}{A real number specifying the center of the small ensemble. 
 Default is the median of x.}
 
-\item{plotIt}{Logical; if TRUE, plots the number of regenerations as a 
+\item{plotIt}{(logical) TRUE if plots the number of regenerations as a 
 function of the small ensemble radius.}
 }
 \value{

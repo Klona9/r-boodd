@@ -19,17 +19,17 @@ the mean and autocovariance functions.
 
 \usage{
 
-\method{seasonalMean}{embb}(x,d,\dots)
-\method{seasonalVar}{embb}(x,d,\dots)
-\method{seasonalACF}{embb}(x,tau,d,\dots)
-\method{meanCoeff}{embb}(x,d,freq,\dots)
-\method{acfCoeff}{embb}(x,tau,d,freq,\dots)
+\method{seasonalMean}{embb}(x,period,\dots)
+\method{seasonalVar}{embb}(x,period,\dots)
+\method{seasonalACF}{embb}(x,tau,period,\dots)
+\method{meanCoeff}{embb}(x,period,freq,\dots)
+\method{acfCoeff}{embb}(x,tau,period,freq,\dots)
 
 }
 
 \arguments{
 	\item{x}{An object of class \code{embb}.}
-	\item{d}{A positive integer which is the period length.}
+	\item{period}{A positive integer which is the period length.}
 	\item{tau}{Single lag or vector of lags (integers).}
 	\item{freq}{Vector of frequencies.}
 	\item{\dots}{Additional arguments.}
@@ -41,10 +41,10 @@ These methods apply to objects of class \code{embb} typically obtained with the
 }
 
 \value{
-The \code{seasonalMean} and  \code{seasonalVar} functions return a vector of length \code{d}.
+The \code{seasonalMean} and  \code{seasonalVar} functions return a vector of length \code{period}.
 
-\code{seasonalACF} returns either a vector of length \code{d} if a single
-lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{d}
+\code{seasonalACF} returns either a vector of length \code{period} if a single
+lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{period}
 columns if \code{tau} is a vector.
 
 \code{meanCoeff} returns a vector of the same length as \code{freq}.

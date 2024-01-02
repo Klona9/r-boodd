@@ -17,19 +17,19 @@ samples obtained with the EMBB, CEMBB, GSBB, CGSBB.
 }
 
 \usage{
-	meanCoeff(x,d,freq,\dots)
-	acfCoeff(x,tau,d,freq,\dots)
+	meanCoeff(x,period,freq,\dots)
+	acfCoeff(x,tau,period,freq,\dots)
 
-\method{meanCoeff}{default}(x,d,freq,\dots)
-\method{acfCoeff}{default}(x,tau,d,freq,\dots)
+\method{meanCoeff}{default}(x,period,freq,\dots)
+\method{acfCoeff}{default}(x,tau,period,freq,\dots)
 
-\method{meanCoeff}{ts}(x,d=frequency(x),freq,\dots)
-\method{acfCoeff}{ts}(x,tau,d=frequency(x),freq,\dots)
+\method{meanCoeff}{ts}(x,period=frequency(x),freq,\dots)
+\method{acfCoeff}{ts}(x,tau,period=frequency(x),freq,\dots)
 }
 
 \arguments{
 	\item{x}{Periodically or almost periodically correlated time series.}
-	\item{d}{(Integer) Period length. By default, \code{frequency(x)}.}
+	\item{period}{(Integer) Period length. By default, \code{frequency(x)}.}
 	\item{tau}{Single lag or vector of lags (integers).}
 	\item{freq}{Vector of frequencies.}
 	\item{\dots}{Additional arguments.}
@@ -37,7 +37,7 @@ samples obtained with the EMBB, CEMBB, GSBB, CGSBB.
 
 \details{
 If the \code{freq} argument is not specified, the Fourier frequencies are used:
-\eqn{2*k*pi/d} for \emph{k=0,1,\dots,d} where \emph{d} is the frequency of the time series.
+\eqn{2*k*pi/period} for \emph{k=0,1,\dots,period} where \code{period} is the frequency of the time series.
 
 The \code{meanCoeff} function implements the estimator of the Fourier coefficient of the mean
 at frequency \eqn{\gamma}:
@@ -60,17 +60,12 @@ lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{
 columns if \code{tau} is a vector.
 }
 
-\author{
-	Bernard Desgraupes \cr
-	\email{bernard.desgraupes@parisnanterre.fr}\cr
-	University of Paris Ouest - Nanterre - Lab Modal'X \cr \cr
-}
 
 
 \references{
 A.E. Dudek (2015). Circular block bootstrap for coefficients of autocovariance function of almost periodically correlated time series, \emph{Metrika}, 78(3),  313-335.
 
-P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Data with "R package"}, Springer, N-Y.}
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).}
 
 \seealso{Methods for class \code{embb}: \code{\link{meanCoeff.embb}},
 \code{\link{acfCoeff.embb}}.

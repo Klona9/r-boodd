@@ -11,7 +11,7 @@ regenboot(x, func, B, ..., atom, small = NULL, s = median(x), plotIt = FALSE)
 
 \item{func}{The function to apply to each sample.}
 
-\item{B}{The number of bootstrap samples.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
@@ -22,7 +22,7 @@ finite state Markov chains.}
 
 \item{s}{A real number representing the center of the small ensemble.}
 
-\item{plotIt}{Logical, if TRUE, the function returns a plot of the optimal 
+\item{plotIt}{(logical) TRUE if the function returns a plot of the optimal 
 value of epsilon.}
 }
 \value{

@@ -11,13 +11,13 @@ tboot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
 
 \item{comp}{The index of the component of the vector to be plotted or analyzed.}
 
-\item{PLT}{A boolean value; if TRUE, the function plots the t-bootstrap 
+\item{PLT}{(logical) TRUE if the function plots the t-bootstrap 
 distribution, otherwise it only returns the computed distribution.}
 
-\item{nn}{A boolean value; if TRUE, a normal approximation is superimposed 
+\item{nn}{(logical) TRUE if a normal approximation is superimposed 
 on the histogram.}
 
-\item{recenter}{A boolean value; if TRUE, the data is recentered.}
+\item{recenter}{(logical) TRUE if the data is recentered.}
 }
 \value{
 Returns a numeric vector representing the t-bootstrap distribution of 

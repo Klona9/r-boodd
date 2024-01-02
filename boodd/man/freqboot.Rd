@@ -14,7 +14,7 @@ freqboot(x, XI, g, B, kernel = "normal", bandwidth)
 \item{g}{A numeric function accepting \code{length(XI)} arguments, used to compute 
 the statistic of interest.}
 
-\item{B}{The number of bootstrap samples to generate.}
+\item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{kernel}{A character string specifying the smoothing kernel. The valid values 
 are normal (default), epanechnikov, and box.}

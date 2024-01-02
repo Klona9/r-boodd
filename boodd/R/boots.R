@@ -13,7 +13,7 @@
 #' See also [1] and [2] for details.
 #' @param x A vector or a matrix.
 #' @param func The function to apply to each sample.
-#' @param B The number of bootstrap samples.
+#' @param B A positive integer; the number of bootstrap samples.
 #' @param smooth (logical) specify smooth bootstrap.
 #' @param moonsize A size for 'm out of n' bootstrap.
 #' @param mreplace (logical) TRUE if bootstrap is done with replacement in 

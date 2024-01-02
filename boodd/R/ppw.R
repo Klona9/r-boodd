@@ -26,10 +26,10 @@
 #' for spectral estimation based on Politis, D.N. and J.P. Romano (1995),
 #' "Bias-Corrected Nonparametric Spectral Estimation", Journal of Time Series 
 #' Analysis, vol. 16, No. 1.
-#' @param s a time series
-#' @keywords Optimal bootstrap block lengths
-#' @details more details
-#' @return something
+#' @param s a time series. 
+#' @details This function constructs a lag window used in spectral estimation.
+#' More details about the lag window and its usage can be found in the referenced papers.
+#' @return  A lag window for spectral estimation.
 #' @author Original code in Matlab by A. Patton, R translation and modifications
 #'  by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris
 #'   Politis for their assistance and feedback. Kindly report features, 
@@ -37,11 +37,16 @@
 #' @references A. Patton, D.N. Politis, and H. White (2008, forthcoming), 
 #' "CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap' 
 #' by D.N. Politis and H. White".
-#' @references Politis, D.N., and H. White (2004), "Automatic block-length 
-#' selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 #' @seealso \code{\link{blockboot}}, \code{\link{b.star}}
 #' @keywords blocks
 #' @export
+#' @examples 
+#' # Generate a sequence for testing
+#' s <- seq(-1, 1, by = 0.1)
+#' # Calculate the lag window using the lam function
+#' lag_window <- lam(s)
+#' # Display the generated lag window
+#' print(lag_window)
 
 lam <- function(s){
   return((abs(s)>=0)*(abs(s)<0.5)+2*(1-abs(s))*(abs(s)>=0.5)*(abs(s)<=1))
@@ -254,10 +259,10 @@ b.star <- function(data,
 
 # ------------------------------------------------------------------------
 # 
-# "bopt_circy(ts, d, PLT=FALSE)" --
+# "bopt_circy(x, period, PLT=FALSE)" --
 # 
-# Optimal choice of bootstrap block length for 
-# periodically correlated time series
+# Optimal choice of booxtrap block length for 
+# perioperiodically correlated time series
 # 
 # ------------------------------------------------------------------------
 #' @aliases bopt_circy
@@ -266,9 +271,9 @@ b.star <- function(data,
 #' Block Bootstrap (GSBB) 
 #' and Empirical Moving Block Bootstrap (EMBB) algorithms for periodically 
 #' correlated time series.
-#' @param ts A time series data vector.
-#' @param d A period of the time series.
-#' @param PLT A boolean; if TRUE, the function plots the Mean Square Error (MSE) 
+#' @param x A time series data vector.
+#' @param period A period of the time series.
+#' @param PLT (logical) TRUE if the function plots the Mean Square Error (MSE) 
 #'        of the overall mean for various block lengths.
 #' @details The function \code{bopt_circy} computes the optimal block length for bootstrap 
 #' algorithms suitable for handling periodically correlated (PC) time series. 
@@ -288,27 +293,27 @@ b.star <- function(data,
 #' @seealso \code{\link{blockboot.seasonal}}
 #' @keywords Bootstrap
 #' # Generate a periodically correlated time series
-#' ts <- arima.sim(n = 200, model = list(ar = c(0.5, 0.4), na = 0.5))
-#' d <- 12 # Assuming a monthly period for the time series
+#' x <- arima.sim(n = 200, model = list(ar = c(0.5, 0.4), na = 0.5))
+#' period <- 12 # Assuming a monthly period for the time series
 #' # Calculate the optimal block length
-#' optimal_choice <- bopt_circy(ts, d)
+#' optimal_choice <- bopt_circy(ts, period)
 #' print(optimal_choice)
 #'
 #' @export
 ##
 
 
-bopt_circy <- function(ts,d,PLT=FALSE) {
+bopt_circy <- function(x,period,PLT=FALSE) {
   
-  n <- length(ts) #length of the time series
+  n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
   bm <- floor(n^(3/4))   # maximum block size
   taille <- ceiling(n^(2/3))
   
   # Automatic choice of the block length for the overall mean.
   
-  ll <- floor(n^(1/4))+2*d
-  lld <- floor(n^(2/3))+2*d
+  ll <- floor(n^(1/4))+2*period
+  lld <- floor(n^(2/3))+2*period
   nld <- lld-ll+1 # number of estimation of the "truncated sums"
   
   #initialize G1
@@ -322,14 +327,14 @@ bopt_circy <- function(ts,d,PLT=FALSE) {
   
   for (KK in ll:lld){
     # computation of the seasonal ACF
-    SACF1 <- seasonalACF(ts,1:KK,d)
+    SACF1 <- seasonalACF(x,1:KK,period)
     #positive part of the sum
-    scal1 <- sum(t(SACF1)%*%as.vector(floor(1:KK/d)))
+    scal1 <- sum(t(SACF1)%*%as.vector(floor(1:KK/period)))
     
     # negative part of the sum
     
-    SACF2 <- seasonalACF(ts,KK-1:KK,d)
-    scal2 <- sum(t(SACF2)%*%as.vector(floor(1:KK/d)))
+    SACF2 <- seasonalACF(x,KK-1:KK,period)
+    scal2 <- sum(t(SACF2)%*%as.vector(floor(1:KK/period)))
     
     G1 <- G1+scal1+scal2
     sumstab[KK-ll+1,] <- c(KK,scal1,scal2,G1/(KK-ll+1))
@@ -341,17 +346,17 @@ bopt_circy <- function(ts,d,PLT=FALSE) {
   G <- mean(sumstab[aa:bb,4]) #average over the last values to stabilize the sum.
   
   #  Computation of the term D in Bertail and Dudek's Bernoulli paper
-  res <- vector(length=d)*0
+  res <- vector(length=period)*0
   KK <- ceiling(n^(2/3))
   KK1 <- KK-1
   for (i in 0:KK1) {
-    res <- res + acfCoeff(ts,i,12)/pi }
+    res <- res + acfCoeff(x,i,12)/pi }
   
   # computation of D
-  D <- sum(abs(res)^2)*4*((2*pi*d)^2)/3
+  D <- sum(abs(res)^2)*4*((2*pi*period)^2)/3
   
   if (PLT) {
-    MSE <- function(k,t=ceiling(n^(2/3)),d1=d,D1=D,G1=G)
+    MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=D,G1=G)
     { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
     
     plot(1:10,MSE(1:10))
@@ -360,7 +365,7 @@ bopt_circy <- function(ts,d,PLT=FALSE) {
   
   nopt <- floor((2*G^2/D)^(1/3)*taille^(1/3))+1
   
-  if (nopt%%d<d/2) nopt = (nopt%/%d)*d+1 else nopt = (nopt%/%d+1)*d+1
+  if (nopt%%period<period/2) nopt = (nopt%/%period)*period+1 else nopt = (nopt%/%period+1)*period+1
   
   return(nopt)
 }

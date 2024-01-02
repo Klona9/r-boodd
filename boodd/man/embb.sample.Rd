@@ -14,9 +14,10 @@ correlated and almost periodically correlated time series.
 }
 
 \arguments{
-	\item{x}{almost periodically correlated time series.}
-	\item{length.block}{length of blocks.}
-	\item{method}{bootstrap method.}
+	\item{x}{An almost periodically correlated time series.}
+	\item{length.block}{A positive integer; the number of bootstrap samples.}
+	\item{method}{The bootstrap method to use; can be "GSBB" for Generalized Seasonal Block
+Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.}
 }
 
 \details{
@@ -27,16 +28,11 @@ Method names may be abbreviated.
 }
 
 \value{
-\code{embb.sample} returns a matrix whose first column is the bootstrapped
+The \code{embb.sample} returns a matrix whose first column is the bootstrapped
 sample and second column contains the original time indices of the
 chosen observations.
 }
 
-\author{
-	Bernard Desgraupes \cr
-	\email{bernard.desgraupes@parisnanterre.fr}\cr
-	University of Paris Ouest - Nanterre - Lab Modal'X \cr \cr
-}
 
 \references{
 A.E. Dudek (2015). Circular block bootstrap for coefficients of autocovariance function of almost periodically correlated time series, \emph{Metrika}, 78(3),  313-335.
@@ -44,7 +40,7 @@ A.E. Dudek (2015). Circular block bootstrap for coefficients of autocovariance f
 A.E. Dudek (2018).   Block bootstrap for periodic characteristics of periodically correlated
 time series. \emph{Journal of Nonparametric Statistics}, 30(1),  87-124.
 
-P. Bertail, B. Desgraupes and A. Dudek (2023), \emph{Bootstrap for Dependent Data with "R package"}, Springer, N-Y.
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 
 \seealso{\code{\link{embb}},
