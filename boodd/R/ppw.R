@@ -275,7 +275,11 @@ b.star <- function(data,
 #' @param period A period of the time series.
 #' @param PLT (logical) TRUE if the function plots the Mean Square Error (MSE) 
 #'        of the overall mean for various block lengths.
-#' @details The function \code{bopt_circy} computes the optimal block length for bootstrap 
+#' @param method The bopt_circy method.
+#' @details The possible values of the \code{method} argument are: 
+#' \emph{"mean"}, \emph{"seasonal mean"}. 
+#' Using \code{method= "mean"} we choose the option that we compute  
+#' The function \code{bopt_circy} computes the optimal block length for bootstrap 
 #' algorithms suitable for handling periodically correlated (PC) time series. 
 #' The calculation is based on minimizing the mean square error of the overall 
 #' mean estimation. The function utilizes the seasonal autocorrelation function (ACF) 
@@ -302,8 +306,18 @@ b.star <- function(data,
 #' @export
 ##
 
+bopt_circy <- function(x,period,PLT=FALSE, method=c('mean', 'seasonal mean')) {
+  if (method[1] == "mean") {
+    res <- bopt_circy_mean(x,period,PLT=FALSE)
+  } else if (method[1] == "seasonal mean") {
+    res <- bopt_circy_seasonal_mean(x,period,PLT=FALSE)
+  }
+  return(res)
+}
 
-bopt_circy <- function(x,period,PLT=FALSE) {
+
+
+bopt_circy_mean <- function(x,period,PLT=FALSE) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
@@ -368,4 +382,75 @@ bopt_circy <- function(x,period,PLT=FALSE) {
   if (nopt%%period<period/2) nopt = (nopt%/%period)*period+1 else nopt = (nopt%/%period+1)*period+1
   
   return(nopt)
+}
+
+bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE) {
+  
+  n <- length(x) #length of the time series
+  b <- floor(n^(1/3)) # prior size of the blocks
+  bm <- floor(n^(3/4))   # maximum block size
+  taille <- ceiling(n^(2/3))
+  
+  # Automatic choice of the block length for the overall mean.
+  
+  ll <- floor(n^(1/4))+2*period
+  lld <- floor(n^(2/3))+2*period
+  nld <- lld-ll+1 # number of estimation of the "truncated sums"
+  
+  #initialize G1
+  G1 <- 0
+  
+  # Computation of G_d in Bertail and Dudek's Bernoulli paper
+  # the value G is computed for different trucation levels nld
+  # then averaged for different levels between nld and lld
+  
+  sumstab <- matrix(0,nld,4)
+  
+  for (KK in ll:lld){
+    # computation of the seasonal ACF
+    SACF1 <- seasonalACF(x,1:KK,period)
+    #positive part of the sum
+    scal1 <- sum(t(SACF1)%*%as.vector(floor(1:KK/period)))
+    
+    # negative part of the sum
+    
+    SACF2 <- seasonalACF(x,KK-1:KK,period)
+    scal2 <- sum(t(SACF2)%*%as.vector(floor(1:KK/period)))
+    
+    G1 <- G1+scal1+scal2
+    sumstab[KK-ll+1,] <- c(KK,scal1,scal2,G1/(KK-ll+1))
+    
+  }
+  
+  aa <- length(sumstab[,4])
+  bb <- floor(aa/2)
+  G <- mean(sumstab[aa:bb,4]) #average over the last values to stabilize the sum.
+  
+  #  Computation of the term D in Bertail and Dudek's Bernoulli paper
+  
+  
+  KK=taille^(2/3)
+  
+  KK=floor(KK/period)
+  SACF1=seasonalACF(x,(1:KK)*period,period)
+  Gs1=t(SACF1)%*%as.vector(1:KK)*period # Calculous of the Gs positive part (for each season)
+  
+  indd=(KK-1:KK)*period
+  SACF2=seasonalACF(x,indd,period)
+  Gs2=t(SACF2)%*%as.vector(floor(1:KK))*period # bez podłogi?
+  
+  GsSQ=sum((Gs1+Gs2)^2)
+  
+  Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 ## for what purpose is it?
+  
+  nopts=(2*G/Ds)^(1/3)*n^(1/3)
+  
+  if (nopts%%period<period/2) nopts=(nopts%/%period)*period+1 else nopts=(nopts%/%period+1)*period+1
+  
+  if (PLT) {
+    MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=Ds,G1=G)
+    { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
+    plot(1:10,MSE(1:10))
+  }
+  return(nopts)
 }
