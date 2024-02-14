@@ -73,8 +73,9 @@ lam <- function(s){
 #'  is the 97.5 quantile of the normal distribution).
 #' @param round A boolean indicating whether the resulting block lengths should be rounded.
 #' @return A 2 x k matrix, where each column represents a time series and each row 
-#'         provides the optimal block length for the stationary bootstrap (first row)
-#'         and circular bootstrap (second row).
+#'         provides the optimal block length for the moving block bootstrap or 
+#'         circular block bootstrap (first row) and non-overlapping block bootstrap or 
+#'         stationary bootstrap (second row).
 #' @details 
 #' A \code{b.star} computes optimal block lengths for bootstrapping time series data, 
 #' utilizing autocorrelation and autocovariance measures. The function incorporates 
@@ -269,16 +270,16 @@ b.star <- function(data,
 #' @title Optimal Bootstrap Block Length for Periodically Correlated Time Series.
 #' @description Calculates the optimal block length for Generalized Seasonal 
 #' Block Bootstrap (GSBB) 
-#' and Empirical Moving Block Bootstrap (EMBB) algorithms for periodically 
+#' and Extension of Moving Block Bootstrap (EMBB) algorithms for periodically 
 #' correlated time series.
 #' @param x A time series data vector.
 #' @param period A period of the time series.
 #' @param PLT (logical) TRUE if the function plots the Mean Square Error (MSE) 
 #'        of the overall mean for various block lengths.
-#' @param method The bopt_circy method.
-#' @details The possible values of the \code{method} argument are: 
+#' @param parameter The bopt_circy parameter.
+#' @details The possible values of the \code{parameter} argument are: 
 #' \emph{"mean"}, \emph{"seasonal mean"}. 
-#' Using \code{method= "mean"} we choose the option that we compute  
+#' Using \code{parameter= "mean"} we choose the option that we compute  
 #' The function \code{bopt_circy} computes the optimal block length for bootstrap 
 #' algorithms suitable for handling periodically correlated (PC) time series. 
 #' The calculation is based on minimizing the mean square error of the overall 
@@ -306,11 +307,11 @@ b.star <- function(data,
 #' @export
 ##
 
-bopt_circy <- function(x,period,PLT=FALSE, method=c('mean', 'seasonal mean')) {
-  if (method[1] == "mean") {
-    res <- bopt_circy_mean(x,period,PLT=FALSE)
-  } else if (method[1] == "seasonal mean") {
-    res <- bopt_circy_seasonal_mean(x,period,PLT=FALSE)
+bopt_circy <- function(x,period,PLT=FALSE, parameter = c('mean', 'seasonal mean')) {
+  if (parameter[1] == "mean") {
+    res <- bopt_circy_mean(x,period,PLT)
+  } else if (parameter[1] == "seasonal mean") {
+    res <- bopt_circy_seasonal_mean(x,period,PLT)
   }
   return(res)
 }
@@ -369,18 +370,17 @@ bopt_circy_mean <- function(x,period,PLT=FALSE) {
   # computation of D
   D <- sum(abs(res)^2)*4*((2*pi*period)^2)/3
   
-  if (PLT) {
-    MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=D,G1=G)
-    { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
-    
-    plot(1:10,MSE(1:10))
-  }
-  
-  
-  nopt <- floor((2*G^2/D)^(1/3)*taille^(1/3))+1
+    nopt <- floor((2*G^2/D)^(1/3)*taille^(1/3))+1
   
   if (nopt%%period<period/2) nopt = (nopt%/%period)*period+1 else nopt = (nopt%/%period+1)*period+1
   
+  
+  if (PLT) {
+    MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=D,G1=G)
+    { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
+    #plot(1:10,MSE(1:10))
+    plot(1:(nopt+3),MSE(1:(nopt+3)))
+  }
   return(nopt)
 }
 
@@ -437,11 +437,11 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE) {
   
   indd=(KK-1:KK)*period
   SACF2=seasonalACF(x,indd,period)
-  Gs2=t(SACF2)%*%as.vector(floor(1:KK))*period # bez podłogi?
+  Gs2=t(SACF2)%*%as.vector(floor(1:KK))*period
   
   GsSQ=sum((Gs1+Gs2)^2)
   
-  Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 ## for what purpose is it?
+  Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 
   
   nopts=(2*G/Ds)^(1/3)*n^(1/3)
   
@@ -450,7 +450,7 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE) {
   if (PLT) {
     MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=Ds,G1=G)
     { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
-    plot(1:10,MSE(1:10))
+    plot(1:(nopts+3),MSE(1:(nopts+3)))
   }
   return(nopts)
 }

@@ -170,6 +170,7 @@ seasonalACF.default <- function(x,tau,period,...) {
   #if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
   #  stop("argument 'tau' must be a vector of positive integers")
   #}
+
   muhat <- seasonalMean(x,period)
   x <- as.vector(x)
   n <- length(x)
@@ -177,6 +178,7 @@ seasonalACF.default <- function(x,tau,period,...) {
   lh <- length(tau)
   res <- matrix(nrow=lh,ncol=period)
   base <- (0:(w-1))*period
+  
   
   for (i in 1:lh) {
     h <- tau[i]
@@ -284,7 +286,7 @@ seasonalACF.embb <- function(x,tau,period,...) {
 meanCoeff.default <- function(x,period,freq=NULL,...) {
   if (missing(period)) {stop("period 'period' is required")}
   if (is.null(freq)) {
-    freq <- 2*pi*(0:(period-1))/period
+    freq <- (2*pi*(0:(period-1)))/period
   }
   x <- as.vector(x)
   lf <- length(freq)
@@ -371,7 +373,7 @@ acfCoeff.default <- function(x,tau,period,freq=NULL,...) {
   muhat <- numeric(n)
   bhat <- meanCoeff(x,period)
   for (j in 1:n) {
-    muhat[j] <- sum(bhat*complex(modulus=1,argument=-freq*j))
+    muhat[j] <- sum(bhat*complex(modulus=1,argument=freq*j))
   }
   
   for (i in 1:lh) {
@@ -462,6 +464,7 @@ acfCoeff.embb <- function(x,tau,period=NULL,freq,...) {
     return(res)
   }
 }
+
 
 
 ##

@@ -1,8 +1,8 @@
 ##
 # ------------------------------------------------------------------------
 #
-# "blockboot.seasonal <- function(x,func,B,length.block,period,...,
-#    method=c("movingblock","circular"),period )" --
+# "blockboot.seasonal <- function(x,func,B,length.block,d,...,
+#    method=c("movingblock","circular"),d )" --
 #
 # Generalized seasonal block bootstrap (GSBB) for time series.
 #
@@ -21,7 +21,7 @@
 #'        if NULL, a default value is used based on the time series period.
 #' @param method The bootstrap method to use; can be "GSBB" for Generalized Seasonal 
 #'        Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.
-#' @param period The length of the seasonal period in the time series.
+#' @param d The length of the seasonal period in the time series.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
 #' This function is designed to handle the bootstrapping of time series data 
@@ -48,13 +48,13 @@
 #' block_length <- 50
 #' period_length <- 12
 #' result <- blockboot.seasonal(ts_data, mean, B = 100, length.block = block_length,
-#'  period = period_length, method = "GSBB")
+#'  d = period_length, method = "GSBB")
 #' @export
 ##
-blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("GSBB","CGSBB"),period) {
+blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("GSBB","CGSBB"),d) {
   method <- match.arg(method)
   if (is.null(length.block)) {
-    defaultlen <- period+1
+    defaultlen <- d+1
   }
   
   if (length.block >= length(x)) {
@@ -69,9 +69,9 @@ blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("GSBB","C
   cnames <- names(y)
   
   if (method[1] == "GSBB") {
-    res <- blockboot.seasonal.gsbb(x,func,B,length.block,period,...)
+    res <- blockboot.seasonal.gsbb(x,func,B,length.block,d,...)
   } else {
-    res <- blockboot.seasonal.cgsbb(x,func,B,length.block,period,...)
+    res <- blockboot.seasonal.cgsbb(x,func,B,length.block,d,...)
   }
   obj <- list(s=res,Tn=y)
   class(obj) <- "boodd"
@@ -81,13 +81,12 @@ blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("GSBB","C
 }
 
 
-blockboot.seasonal.gsbb <- function(x,func,B,length.block,period,...) { 
+blockboot.seasonal.gsbb <- function(x,func,B,length.block,d,...) { 
   n <- length(x)
   y <- func(x,...)
   b <- length.block
   limit <- n-b+1
-  # Trim the series to an entire number of periods
-  w <- n%/%period
+  w <- n%/%d
   # Allocate the result object
   len <- length(y)
   res <- matrix(nrow=B,ncol=len)
@@ -95,19 +94,24 @@ blockboot.seasonal.gsbb <- function(x,func,B,length.block,period,...) {
   s <- ((n-1) %/% b)+1
   # Bootstrapped series
   nx <- numeric(s*b)
+  cat("nx: ", nx)
+  lp<-limit %/% d
+  lr<-limit %% d
+  base<-rep(lp,d)
+  for(i in 1:lr){
+    base[i] <- base[i]+1 # base[i] contains number of possible blocks of length b that start with an observation from season i
+    } 
   
   for (i in 1:B) {
     c <- 1
     pos <- 1
-    # The number of periodic indices c, c+d, c+2*d, ... up to n is w
-    base <- (0:(w-1))*period
-    base <- subset(base, base <= limit) 
     while (pos <= n) {
-      # Draw an index
-      idx <- sample(c+base,1)
+      # Draw a number of period in which block will start
+      sp <-sample.int(base[c],1)
+      idx<-c+(sp-1)*d # index of the first observation in the selected block
       nx[pos:(pos+b-1)] <- x[idx:(idx+b-1)]
       pos <- pos+b
-      c <- (c+b-1)%%period+1
+      c <- (c+b-1)%%d+1
     }
     res[i,] <- func(nx[1:n],...)
   }
@@ -115,13 +119,12 @@ blockboot.seasonal.gsbb <- function(x,func,B,length.block,period,...) {
 }
 
 
-blockboot.seasonal.cgsbb <- function(x,func,B,length.block,period,...) { 
+blockboot.seasonal.cgsbb <- function(x,func,B,length.block,d,...) { 
   n <- length(x)
   y <- func(x,...)
   b <- length.block
-  # Trim the series to an entire number of periods
-  w <- n%/%period
-  x <- x[1:(w*period)]
+  w <- n%/%d
+  x <- x[1:(w*d)]
   # Ensure circularity
   x <- c(x,x[1:b])
   # Allocate the result object
@@ -136,13 +139,13 @@ blockboot.seasonal.cgsbb <- function(x,func,B,length.block,period,...) {
     c <- 1
     pos <- 1
     # The number of periodic indices c, c+d, c+2*d, ... up to n is w
-    base <- (0:(w-1))*period
+    base <- (0:(w-1))*d
     while (pos <= n) {
       # Draw an index
       idx <- sample(c+base,1)
       nx[pos:(pos+b-1)] <- x[idx:(idx+b-1)]
       pos <- pos+b
-      c <- (c+b-1)%%period+1
+      c <- (c+b-1)%%d+1
     }
     res[i,] <- func(nx[1:n],...)
   }

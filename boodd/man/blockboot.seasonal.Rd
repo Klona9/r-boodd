@@ -11,7 +11,7 @@ blockboot.seasonal(
   length.block = NULL,
   ...,
   method = c("GSBB", "CGSBB"),
-  period
+  d
 )
 }
 \arguments{
@@ -29,7 +29,7 @@ if NULL, a default value is used based on the time series period.}
 \item{method}{The bootstrap method to use; can be "GSBB" for Generalized Seasonal 
 Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.}
 
-\item{period}{The length of the seasonal period in the time series.}
+\item{d}{The length of the seasonal period in the time series.}
 }
 \value{
 An object of class \code{boodd} containing the results of the bootstrap 
@@ -56,7 +56,7 @@ ts_data <- arima.sim(list(order = c(4, 0, 0), ar = c(0.7, 0.4, -0.3, -0.1)), n =
 block_length <- 50
 period_length <- 12
 result <- blockboot.seasonal(ts_data, mean, B = 100, length.block = block_length,
- period = period_length, method = "GSBB")
+ d = period_length, method = "GSBB")
 }
 \references{
 Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
