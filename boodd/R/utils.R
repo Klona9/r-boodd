@@ -70,6 +70,7 @@ smallEnsemble <- function(s,eps,delta,trans) {
  # 
  # ------------------------------------------------------------------------
  ##
+
 naradamar <- function(Sx,Sy,x,h) {
 	n <- length(x)-1
 	Xi <- x[1:n]

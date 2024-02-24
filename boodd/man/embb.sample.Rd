@@ -4,8 +4,8 @@
 \title{EMBB method}
 
 \description{
-The function constructs the bootstrap sample using the Extension of
-Moving Block Bootstrap (EMBB) method, which is valid for periodically
+The function constructs a bootstrap sample using the Extension of
+Moving Block Bootstrap (EMBB) method or its circular version (CEMBB). The EMBB and  CEMBB are suitable for periodically
 correlated and almost periodically correlated time series.
 }
 
@@ -14,16 +14,17 @@ correlated and almost periodically correlated time series.
 }
 
 \arguments{
-	\item{x}{An almost periodically correlated time series.}
+	\item{x}{An (almost) periodically correlated time series.}
 	\item{length.block}{A positive integer; the number of bootstrap samples.}
-	\item{method}{The bootstrap method to use; can be "GSBB" for Generalized Seasonal Block
-Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.}
+	\item{method}{The bootstrap method to be used; can be \code{movingblock} for Extension of Moving 
+            Block Bootstrap (EMBB) or \code{circular} for Circular Extension of 
+            Moving Block Bootstrap (CEMBB).}
 }
 
 \details{
 The argument \code{method} can be set to \emph{"movingblock"} (in the case
 of the \emph{EMBB}) or to \emph{"circular"} (in the case of the circular
-version of the \emph{EMBB}).
+version of the \emph{CEMBB}).
 Method names may be abbreviated.
 }
 
@@ -45,5 +46,4 @@ Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with 
 
 \seealso{\code{\link{embb}},
 \code{\link{blockboot}}.}
-
 

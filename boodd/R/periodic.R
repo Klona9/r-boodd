@@ -358,7 +358,7 @@ meanCoeff.embb <- function(x,period=NULL, freq,...) {
 # ------------------------------------------------------------------------
 ##
 acfCoeff.default <- function(x,tau,period,freq=NULL,...) {
-  if (!is.vector(tau) || !(round(tau)==tau)) {
+  if (!is.vector(tau) || !all(round(tau)==tau)) {
     stop("argument 'tau' must be a vector of integers")
   }
   if (is.null(freq)) {
@@ -395,7 +395,7 @@ acfCoeff.default <- function(x,tau,period,freq=NULL,...) {
     return(as.vector(res))
   } else {
     rownames(res) <- tau
-    colnames(res) <- paste("f",1:lf,sep="")
+    colnames(res) <- paste("f",0:(lf-1),sep="")
     return(res)
   }
 }
@@ -435,6 +435,7 @@ acfCoeff.embb <- function(x,tau,period=NULL,freq,...) {
   }
   X <- as.vector(x[,1])
   t_star <- as.vector(x[,2])
+  #t_star <- as.vector(t_star[1:(n-tau)])
   t <- as.vector(x[,2])
   n <- length(X)
   lf <- length(freq)
@@ -448,6 +449,7 @@ acfCoeff.embb <- function(x,tau,period=NULL,freq,...) {
     } else {
       t <- (1-h):n
     }
+    t_star <- as.vector(t_star[t])
     # Calculate the Fourier coefficients estimator of the acf for lag h
     for (j in 1:lf) {
       f <- freq[j]

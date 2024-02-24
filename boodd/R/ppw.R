@@ -276,7 +276,9 @@ b.star <- function(data,
 #' @param period A period of the time series.
 #' @param PLT (logical) TRUE if the function plots the Mean Square Error (MSE) 
 #'        of the overall mean for various block lengths.
-#' @param parameter The bopt_circy parameter.
+#' @param parameter A bopt_circy parameter (look for details).
+#' @param plot_range A parameter changing the size of the x-axis range in the 
+#' plotting. By default plot_range = 10.
 #' @details The possible values of the \code{parameter} argument are: 
 #' \emph{"mean"}, \emph{"seasonal mean"}. 
 #' Using \code{parameter= "mean"} we choose the option that we compute  
@@ -307,18 +309,18 @@ b.star <- function(data,
 #' @export
 ##
 
-bopt_circy <- function(x,period,PLT=FALSE, parameter = c('mean', 'seasonal mean')) {
+bopt_circy <- function(x,period,PLT=FALSE, parameter = c('mean', 'seasonal mean'), plot_range=10) {
   if (parameter[1] == "mean") {
-    res <- bopt_circy_mean(x,period,PLT)
+    res <- bopt_circy_mean(x,period,PLT, plot_range)
   } else if (parameter[1] == "seasonal mean") {
-    res <- bopt_circy_seasonal_mean(x,period,PLT)
+    res <- bopt_circy_seasonal_mean(x,period,PLT, plot_range)
   }
   return(res)
 }
 
 
 
-bopt_circy_mean <- function(x,period,PLT=FALSE) {
+bopt_circy_mean <- function(x,period,PLT=FALSE,plot_range) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
@@ -379,12 +381,12 @@ bopt_circy_mean <- function(x,period,PLT=FALSE) {
     MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=D,G1=G)
     { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
     #plot(1:10,MSE(1:10))
-    plot(1:(nopt+3),MSE(1:(nopt+3)))
+    plot(1:plot_range,MSE(1:plot_range))
   }
   return(nopt)
 }
 
-bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE) {
+bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE,plot_range) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
@@ -450,7 +452,7 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE) {
   if (PLT) {
     MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=Ds,G1=G)
     { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
-    plot(1:(nopts+3),MSE(1:(nopts+3)))
+    plot(1:plot_range,MSE(1:plot_range))
   }
   return(nopts)
 }

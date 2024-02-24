@@ -9,10 +9,10 @@
 \title{Characteristics for Extended Moving Block Bootstrap class}
 
 \description{
-The class of functions that uses the sample obtained with the Extension of
+The class of functions that uses a sample obtained using the Extension of
 Moving Block Bootstrap (EMBB) method or its circular version (CEMBB). The
-functions calculate the seasonal means, seasonal variances and seasonal
-autocovariances when a PC time series with period length \emph{d} is considered. For both
+functions calculate seasonal means, seasonal variances and seasonal
+autocovariances when a PC time series with a period length \emph{d} is considered. For both
 PC and APC time series, the functions calculate the Fourier coefficients of
 the mean and autocovariance functions.
 }

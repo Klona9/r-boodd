@@ -61,10 +61,10 @@ blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("GSBB","C
     stop("the block length must be less than the size of the time series")
   }
   # Test the value returned by func
-  y <- func(x,...)
-  if (!is.vector(y)) {
-    stop("Function 'func' must return a vector")
-  }
+  y <- as.vector(func(x,...))
+  #if (!is.vector(y)) {
+  #  stop("Function 'func' must return a vector")
+  #}
   len <- length(y)
   cnames <- names(y)
   
@@ -78,6 +78,7 @@ blockboot.seasonal <- function(x,func,B,length.block=NULL,...,method=c("GSBB","C
   attr(obj,"kind") <- c("block",method[1])
   attr(obj,"func") <- func
   return(obj)
+  return(res)
 }
 
 
@@ -94,13 +95,13 @@ blockboot.seasonal.gsbb <- function(x,func,B,length.block,d,...) {
   s <- ((n-1) %/% b)+1
   # Bootstrapped series
   nx <- numeric(s*b)
-  cat("nx: ", nx)
   lp<-limit %/% d
   lr<-limit %% d
   base<-rep(lp,d)
-  for(i in 1:lr){
+  if (lr!= 0) {
+    for(i in 1:lr){
     base[i] <- base[i]+1 # base[i] contains number of possible blocks of length b that start with an observation from season i
-    } 
+  }} 
   
   for (i in 1:B) {
     c <- 1
