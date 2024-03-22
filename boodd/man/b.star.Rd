@@ -25,8 +25,9 @@ is the 97.5 quantile of the normal distribution).}
 }
 \value{
 A 2 x k matrix, where each column represents a time series and each row 
-        provides the optimal block length for the stationary bootstrap (first row)
-        and circular bootstrap (second row).
+        provides the optimal block length for the moving block bootstrap or 
+        circular block bootstrap (first row) and non-overlapping block bootstrap or 
+        stationary bootstrap (second row).
 }
 \description{
 This function calculates the optimal bootstrap block lengths for both the 

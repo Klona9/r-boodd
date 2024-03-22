@@ -24,7 +24,7 @@ Simulates an Exponential TAR (ETAR)-ARCH process for a given
  number of time steps.
 }
 \details{
-TThe ETAR-ARCH process is defined by the equation 
+The ETAR-ARCH process is defined by the equation 
 \eqn{X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t}, 
 where \eqn{Z_t} is an i.i.d. error sequence. The parameters 
 \code{alpha1}, \code{alpha2}, and \code{beta} influence the dynamics of the process.

@@ -47,7 +47,7 @@
 #' estimator of the transition density, with a bandwith \emph{h} provided by the
 #' user. The optimal \emph{h} is automatically computed inside the function
 #' \code{findBestEpsilon}.
-#' @return returns an object of class \code{boodd} (see \link{class.boodd})
+#' @return returns an object of class \code{boodd} (see \link{class.boodd}).
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 

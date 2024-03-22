@@ -4,7 +4,13 @@
 \alias{bopt_circy}
 \title{Optimal Bootstrap Block Length for Periodically Correlated Time Series.}
 \usage{
-bopt_circy(x, period, PLT = FALSE, method = c("mean", "seasonal mean"))
+bopt_circy(
+  x,
+  period,
+  PLT = FALSE,
+  parameter = c("mean", "seasonal mean"),
+  plot_range = 10
+)
 }
 \arguments{
 \item{x}{A time series data vector.}
@@ -14,7 +20,10 @@ bopt_circy(x, period, PLT = FALSE, method = c("mean", "seasonal mean"))
 \item{PLT}{(logical) TRUE if the function plots the Mean Square Error (MSE) 
 of the overall mean for various block lengths.}
 
-\item{method}{The bopt_circy method.}
+\item{parameter}{A bopt_circy parameter (look for details).}
+
+\item{plot_range}{A parameter changing the size of the x-axis range in the 
+plotting. By default plot_range = 10.}
 }
 \value{
 Returns the optimal block length as a numeric value, calculated for the 
@@ -23,13 +32,13 @@ given periodically correlated time series.
 \description{
 Calculates the optimal block length for Generalized Seasonal 
 Block Bootstrap (GSBB) 
-and Empirical Moving Block Bootstrap (EMBB) algorithms for periodically 
+and Extension of Moving Block Bootstrap (EMBB) algorithms for periodically 
 correlated time series.
 }
 \details{
-The possible values of the \code{method} argument are: 
+The possible values of the \code{parameter} argument are: 
 \emph{"mean"}, \emph{"seasonal mean"}. 
-Using \code{method= "mean"} we choose the option that we compute  
+Using \code{parameter= "mean"} we choose the option that we compute  
 The function \code{bopt_circy} computes the optimal block length for bootstrap 
 algorithms suitable for handling periodically correlated (PC) time series. 
 The calculation is based on minimizing the mean square error of the overall 

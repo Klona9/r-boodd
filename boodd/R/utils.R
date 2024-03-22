@@ -299,3 +299,39 @@ completeLastDim <- function(arr,bl) {
 	return(narr)
 }
 
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "f_hat(x,X_1)" 
+# 
+# Estimator of the marginal distribution density of the tarnsition kernel
+#
+# ------------------------------------------------------------------------
+##
+f_hat=function(x,X1){
+  n=length(X1)
+  h=n^{-1/5}
+  mean(dnorm((x-X1)/h))/h 
+}
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "f2_hat(x,y,X_1)" 
+# 
+# Compute the density of the transition Kernel starting from x
+#
+# ------------------------------------------------------------------------
+##
+f2_hat <- function(x,y,X) {
+  n <- length(X)-1
+  Xi <- X[1:n]
+  Xip1 <- X[2:(n+1)]
+  h=n^(-1/5)
+  f <- numeric(n)
+  for (i in 1:n) {
+    f<- mean(dnorm((x-Xi)/h)*dnorm((y-Xip1)/h))/mean(dnorm((x-X)/h))/h
+  }
+  return(f)
+}

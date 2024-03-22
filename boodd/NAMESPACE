@@ -49,7 +49,9 @@ export(
     "block.sub", 
     "fastNadaraya", 
     "blockboot.seasonal",
-    "qVar"
+    "qVar", 
+    "mark_boot", 
+    "zi_inar_process"
 )
 
 S3method(plot,boodd)
@@ -78,4 +80,5 @@ importFrom("graphics","abline","hist","layout","lines","plot",
              "text", "curve", "legend", "polygon")
 importFrom("stats","IQR","arima","coef","density","dnorm",
              "frequency","is.ts","median","qnorm","quantile",
-             "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var")
+             "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var", 
+             "rbinom", "rpois")

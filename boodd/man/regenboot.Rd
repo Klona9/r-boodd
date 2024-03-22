@@ -26,7 +26,7 @@ finite state Markov chains.}
 value of epsilon.}
 }
 \value{
-returns an object of class \code{boodd} (see \link{class.boodd})
+returns an object of class \code{boodd} (see \link{class.boodd}).
 }
 \description{
 Performs regenerative bootstrap on a Markov chain, either in the atomic case 
