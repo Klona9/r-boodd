@@ -82,7 +82,7 @@ findBestEpsilon <- function(x,s=median(x),plotIt=FALSE) {
   # epsilon
   for (j in 1:leps) {
     e <- eps[j]
-    l_eps <- sum(S >= s-e)
+    l_eps <- sum(S <= s-e)
     u_eps <- sum(S <= s+e)
     delta[j] <- min(f[l_eps:u_eps,l_eps:u_eps])
     # Indicator if pairs (X_i,X_{i+1}) located inside the interval [s-epsilon,s+epsilon]

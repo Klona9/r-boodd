@@ -104,11 +104,11 @@ genETARCH<-function(n,alpha1,alpha2,beta)
 #' @title Generate a ZI-INAR Process
 #' @description Simulates a zero-inflated Poisson distributed (ZI)-INAR(p) process. 
 #' @param n Length of the process to simulate.
-#' @param p An order of the process.
-#' @param alpha A parameter of the process (for details, see below).
-#' @param Y A non-negative integer.
-#' @param pi A parameter of the process (for details, see below).
-#' @param lamb A parameter of the process (for details, see below).
+#' @param p A possitive integer, the order of the process.
+#' @param alpha A parameter in thinning operator (for details, see below).
+#' @param Y A non-negative integer, the initial value of the process.
+#' @param pi A parameter of the Bernoulli distribution (for details, see below).
+#' @param lamb A parameter of the Poisson distribution (for details, see below).
 #' @details The ZI-INAR process is defined by the equation 
 #' \deqn{Y_t=\sum_{i=1}^p \alpha_i\circ Y_{t-i} +V_t, \qquad t\in \mathbb{Z},}, 
 #' where the so colled thinning operator is defined as \deqn{\alpha\circ Y=\sum_{i=1}^Y Z_i,}
