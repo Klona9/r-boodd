@@ -25,7 +25,7 @@ random field.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{method}{he method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
+\item{method}{The method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
 or \code{circular}. Default is \code{movingblock}.}
 }
 \value{

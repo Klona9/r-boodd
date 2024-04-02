@@ -51,7 +51,8 @@ export(
     "blockboot.seasonal",
     "qVar", 
     "mark_boot", 
-    "zi_inar_process"
+    "zi_inar_process", 
+    "fieldbootP"
 )
 
 S3method(plot,boodd)

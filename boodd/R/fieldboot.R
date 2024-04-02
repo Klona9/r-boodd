@@ -19,7 +19,7 @@
 #' @param func The function to apply to each bootstrap sample.
 #' @param B A positive integer; the number of bootstrap samples.
 #' @param length.block A scalar or a vector of block lengths for the bootstrap.
-#' @param method he method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
+#' @param method The method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
 #' or \code{circular}. Default is \code{movingblock}.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 

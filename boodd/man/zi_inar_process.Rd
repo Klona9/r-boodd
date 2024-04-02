@@ -9,15 +9,15 @@ zi_inar_process(n, p, alpha, Y = 1, pi, lamb)
 \arguments{
 \item{n}{Length of the process to simulate.}
 
-\item{p}{An order of the process.}
+\item{p}{A possitive integer, the order of the process.}
 
-\item{alpha}{A parameter of the process (for details, see below).}
+\item{alpha}{A parameter in thinning operator (for details, see below).}
 
-\item{Y}{A non-negative integer.}
+\item{Y}{A non-negative integer, the initial value of the process.}
 
-\item{pi}{A parameter of the process (for details, see below).}
+\item{pi}{A parameter of the Bernoulli distribution (for details, see below).}
 
-\item{lamb}{A parameter of the process (for details, see below).}
+\item{lamb}{A parameter of the Poisson distribution (for details, see below).}
 }
 \value{
 A numeric vector of length n.
