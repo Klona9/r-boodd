@@ -1,11 +1,12 @@
-##
+## 
 # ------------------------------------------------------------------------
-#
-# "bootsemi(x,func,B,...,model,params,model.fit,model.sim)" --
-#
+# 
+# "bootsemi(x,func,B,...,model,params,model.fit,model.sim,H0,PAR0)" --
+# 
 # Bootstrap for time series.
-#
+# 
 # ------------------------------------------------------------------------
+##
 ##
 #' @aliases bootsemi
 #' @title Semiparametric Bootstrap
@@ -17,8 +18,14 @@
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @param model The chosen model to fit the time series.
 #' @param params The model parameters (see below).
-#' @param model.fit A fitting function for generic model (see below).
-#' @param model.sim A simulation function for generic model(see below).
+#' @param model.fit A fitting function for generic model (see below). By default
+#' NULL.
+#' @param model.sim A simulation function for generic model(see below). By default
+#' NULL.
+#' @param H0 A parameter to simulate under the null hypothesis. By default
+#' NULL.
+#' @param PAR0 The parameter that we want to test under the null hypothesis. By default
+#' FALSE.
 #' @details The default basic models currently supported are : \emph{ARIMA} and \emph{GARCH}.
 #' 
 #' The argument \code{params} specifies the parameters of the chosen model. In
@@ -97,7 +104,8 @@
 #'   #print(boo3)
 #' }
 
-bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL) {
+
+bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL,H0=FALSE,PAR0=NULL) {
   # Test the value returned by func
   y <- func(x,...)
   if (!is.vector(y)) {
@@ -115,9 +123,9 @@ bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL
   } else {
     model <- match.arg(model)
     if (model[1] == "ARIMA") {
-      res <- bootsemi.arima(x,func,B,params,...)
+      res <- bootsemi.arima(x,func,B,params,H0,PAR0,...)
     } else if (model[1] == "GARCH") {
-      res <- bootsemi.garch(x,func,B,params,...)
+      res <- bootsemi.garch(x,func,B,params,H0,PAR0,...)
     } else {
       stop("unknown model ",model[1])
     }
@@ -128,7 +136,8 @@ bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL
   } else if (!is.null(cnames)) {
     colnames(res) <- cnames
   }
-  obj <- list(s=res,Tn=y)
+  res=as.matrix(res)
+  if (H0==FALSE) obj <- list(s=res,Tn=y) else obj <- list(s=res,Tn=colMeans(res))
   class(obj) <- "boodd"
   attr(obj,"kind") <- "semi"
   attr(obj,"func") <- func
@@ -136,13 +145,13 @@ bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL
 }
 
 
-##
+## 
 # ------------------------------------------------------------------------
-#
+# 
 # "bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...)" --
-#
+# 
 # Bootstrap for generically modelled time series.
-#
+# 
 # ------------------------------------------------------------------------
 ##
 bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...) {
@@ -167,20 +176,22 @@ bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...) {
 }
 
 
-##
+## 
 # ------------------------------------------------------------------------
-#
-# "bootsemi.arima <- function(x,func,B,params,...)" --
-#
-# Bootstrap for arima modelled time series. The arima() function from the
+# 
+# "bootsemi.arima <- function(x,func,B,params,H0=FALSE,PAR0=NULL,...)" --
+# 
+# Bootstrap for arima modelled time series. The arima() function from the 
 # stats package uses the following definition of the ARMA model:
 #     X[t] = a[1]X[t-1] + … + a[p]X[t-p] + e[t] + b[1]e[t-1] + … + b[q]e[t-q]
-#
+# If H0=TRUE, then PAR0, the values of the parameters under H0 should be specified 
+# and in conformity with the values in params
 # ------------------------------------------------------------------------
 ##
-bootsemi.arima <- function(x,func,B,params,...) {
+bootsemi.arima <- function(x,func,B,params,H0=FALSE,PAR0=NULL,...) {
   n <- length(x)
-  y <- func(x,...)
+  #y <- func(x,...)
+  y <- func(x)
   len <- length(y)
   res <- matrix(nrow=B,ncol=len)
   lor <- length(params)
@@ -198,15 +209,19 @@ bootsemi.arima <- function(x,func,B,params,...) {
   phi <- 0
   theta <- 0
   # Fit the ARIMA model
-  fit <- arima(x,params)
+  fit <- arima(x,params,include.mean=FALSE,method="CSS",transform.pars=FALSE)
   # Estimated coefficients
   coeffs <- coef(fit)
+  if (H0==TRUE) {
+    if (length(coeffs)==length(PAR0)) coeffs=PAR0
+    else {stop("Parameters under the null do not have the correct size!")} 
+  }
   if (p > 0) {
-    phi <- coeffs[1:p]
+    phi <- coeffs[1:p] #   
   }
   if (q > 0) {
     theta <- coeffs[(p+1):(p+q)]
-  }
+  }	
   
   # Centered residuals epsilon-tilde
   eps_hat <- residuals(fit)
@@ -233,18 +248,19 @@ bootsemi.arima <- function(x,func,B,params,...) {
   return(res)
 }
 
+
 # tools::assertError
 
-##
+## 
 # ------------------------------------------------------------------------
-#
+# 
 # "bootsemi.garch <- function(x,func,B,params,...)" --
-#
-# Residual bootstrap for GARCH modelled variance. See Shimizu p.69sq.
-#
+# 
+# Residual bootstrap for GARCH modelled variance.
+# 
 # epsilon_t = sqrt(h_t) * eta_t = sigma_t * eta_t
 # h_t = sigma_t^2 = omega + \sum _{i=1}^{q} alpha_{i} epsilon_{t-i}^{2} + \sum_{i=1}^{p} beta_{i} sigma_{t-i}^{2}
-#
+# 
 # ------------------------------------------------------------------------
 ##
 bootsemi.garch <- function(x,func,B,params,...) {

@@ -12,7 +12,9 @@ bootsemi(
   model = c("ARIMA", "GARCH"),
   params,
   model.fit = NULL,
-  model.sim = NULL
+  model.sim = NULL,
+  H0 = FALSE,
+  PAR0 = NULL
 )
 }
 \arguments{
@@ -28,9 +30,17 @@ bootsemi(
 
 \item{params}{The model parameters (see below).}
 
-\item{model.fit}{A fitting function for generic model (see below).}
+\item{model.fit}{A fitting function for generic model (see below). By default
+NULL.}
 
-\item{model.sim}{A simulation function for generic model(see below).}
+\item{model.sim}{A simulation function for generic model(see below). By default
+NULL.}
+
+\item{H0}{A parameter to simulate under the null hypothesis. By default
+NULL.}
+
+\item{PAR0}{The parameter that we want to test under the null hypothesis. By default
+FALSE.}
 }
 \value{
 \code{bootsemi} returns an object of class \code{boodd} 
