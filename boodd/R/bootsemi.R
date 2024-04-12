@@ -287,10 +287,11 @@ bootsemi.garch <- function(x,func,B,params=c(1,1),...) {
   
   # Step 1: fit the GARCH model
   fit <- garchFit(formula=mod,data=x,include.mean=FALSE, trace = FALSE)
-  coeffs <- coef(fit)
+  coeffs <- fit@fit$coeff # Modification
   omega <- coeffs[1]
   alpha <- coeffs[2:(q+1)]
   beta <- coeffs[(q+2):(p+q+1)]
+  
   # Changed condition here
   if (sum(alpha) + sum(beta) >= 1) {
     warning("the fitted series does not verify the stationarity condition (the sum of the coefficients is greater than 1)")
@@ -298,7 +299,6 @@ bootsemi.garch <- function(x,func,B,params=c(1,1),...) {
   
   
   # Step 2: compute the estimated heteroscedasticity. It is returned in fit@sigma.t .  
-  
   sigt=fit@sigma.t
   etahat <- as.vector(x)/sigt
   etatil <- scale(etahat)
