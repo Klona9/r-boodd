@@ -263,7 +263,7 @@ bootsemi.arima <- function(x,func,B,params,H0=FALSE,PAR0=NULL,...) {
 # 
 # ------------------------------------------------------------------------
 ##
-bootsemi.garch <- function(x,func,B,params,...) {
+bootsemi.garch <- function(x,func,B,params=c(1,1),...) {
   n <- length(x)
   y <- func(x,...)
   len <- length(y)
@@ -281,28 +281,25 @@ bootsemi.garch <- function(x,func,B,params,...) {
   q <- params[2]
   if (q < 1) {stop("One must have q>0.")}
   
+  aa=c("~garch(",q,",",p,")")
+  mod=as.formula(paste(aa,collapse=""))
+  
+  
   # Step 1: fit the GARCH model
-  fit <- garch(x,params)
+  fit <- garchFit(formula=mod,data=x,include.mean=FALSE, trace = FALSE)
   coeffs <- coef(fit)
   omega <- coeffs[1]
   alpha <- coeffs[2:(q+1)]
   beta <- coeffs[(q+2):(p+q+1)]
-  if (alpha+beta >= 1) {
+  # Changed condition here
+  if (sum(alpha) + sum(beta) >= 1) {
     warning("the fitted series does not verify the stationarity condition (the sum of the coefficients is greater than 1)")
   }
   
-  # Step 2: compute the estimated heteroscedasticity. It is returned in
-  # the first column of fit$fitted.values. NB: the garch function puts
-  # NAs in the first maxpq values. We restore them to the unconditional
-  # variance (which is the value they receive in the tseries_pred_garch
-  # function. See source code of the tseries package).
   
-  # Unconditional variance
-  uv <- omega/(1-alpha-beta)
-  sigt <- fit$fitted.values[,1]
-  sigt[is.na(sigt)] <- sqrt(uv)
+  # Step 2: compute the estimated heteroscedasticity. It is returned in fit@sigma.t .  
   
-  # Step 3: the residuals are not yet standardised
+  sigt=fit@sigma.t
   etahat <- as.vector(x)/sigt
   etatil <- scale(etahat)
   
