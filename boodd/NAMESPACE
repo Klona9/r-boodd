@@ -52,7 +52,9 @@ export(
     "qVar", 
     "mark_boot", 
     "zi_inar_process", 
-    "fieldbootP"
+    "fieldbootP",
+    "GetPseudoBlocks", 
+    "bandw1"
 )
 
 S3method(plot,boodd)

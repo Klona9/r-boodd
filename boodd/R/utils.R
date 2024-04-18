@@ -87,24 +87,6 @@ naradamar <- function(Sx,Sy,x,h) {
 }
 
 
-## 
- # ------------------------------------------------------------------------
- # 
- # "bandw1(y)" --
- # 
- # Compute the bandwith for the Nadaraya-Watson and the Naradamar estimators.
- # 
- # ------------------------------------------------------------------------
- ##
-bandw1 <- function(y,C=(2*pi*sqrt(2))^(-0.2)) {
-	# IQR with type 4 corresponds to the linear interpolation
-	# of the empirical cdf
-	iqr <- IQR(y,type=4)
-	n <- length(y)
-	s <- sd(y)
-	return(C*min(s,(iqr/1.34)/n^0.2))
-}
-
 
 ## 
  # ------------------------------------------------------------------------
@@ -336,41 +318,3 @@ f2_hat <- function(x,y,X) {
   return(f)
 }
 
-## 
-# ------------------------------------------------------------------------
-# 
-# "GetPseudoBlocks(X,s,eps_opt, delta_opt, p_XiXip1)" 
-# 
-# Compute the division into the blocks for the general Markov chains.
-#
-# ------------------------------------------------------------------------
-##
-GetPseudoBlocks<-function(X, s, eps_opt, delta_opt,p_XiXip1)
-{
-  n=NROW(X)-1
-  pregen_opt=delta_opt*(X[1:n]>=s-eps_opt)*(X[1:n]<=s+eps_opt)*(X[2:(n+1)]>=s-eps_opt)*(X[2:(n+1)]<=s+eps_opt)/p_XiXip1
-  regen=c((pregen_opt>runif(n)),0)
-  Bnumber=cumsum(c(0,regen[1:n]))
-  if (regen[n]==1)
-  {NN=max(Bnumber)}
-  else
-  {NN=max(Bnumber)-1}
-  
-  l_n=max(Bnumber)
-  
-  dataset=cbind(1:(n+1),X,Bnumber,regen)
-  
-  Submax=matrix(0,NN,1)
-  lB=matrix(0,NN,1)
-  Submax_1=matrix(0,NN,1)
-  First=matrix(0,NN,1)
-  for (i in 1:NN)
-  {aux=matrix(dataset[dataset[,3]==i,1:2], ncol=2)
-  First[i]=aux[1,2]
-  Submax[i]=max(aux[,2])
-  lB[i]=nrow(aux)
-  if (nrow(aux)>1) {Submax_1[i]=max(aux[2:nrow(aux),2])}
-  }
-  Block=cbind(1:NN,lB,Submax,First,Submax_1)
-  return(list(dataset, Block, l_n))
-}
