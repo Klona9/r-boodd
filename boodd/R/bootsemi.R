@@ -107,7 +107,12 @@
 
 bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL,H0=FALSE,PAR0=NULL) {
   # Test the value returned by func
-  y <- func(x,...)
+  func_args <- names(formals(func))
+  if ("params" %in% func_args) {
+    y <- func(x, params, ...)
+  } else {
+    y <- func(x, ...)
+  }
   if (!is.vector(y)) {
     stop("Function 'func' must return a vector")
   }
@@ -156,7 +161,12 @@ bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL
 ##
 bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...) {
   n <- length(x)
-  y <- func(x,...)
+  func_args <- names(formals(func))
+  if ("params" %in% func_args) {
+    y <- func(x, params, ...)
+  } else {
+    y <- func(x, ...)
+  }
   len <- length(y)
   res <- matrix(nrow=B,ncol=len)
   
@@ -170,7 +180,12 @@ bootsemi.generic <- function(x,func,B,model.fit,model.sim,params,...) {
     # Bootstrap the centered residuals
     eps_star <- sample(eps_tilde,size=n,replace=TRUE)
     xstar <- model.sim(fit,eps_star,params)
-    res[i,] <- func(xstar,...)
+    # Use conditional parameter passing based on whether 'func' expects 'params'
+    if ("params" %in% func_args) {
+      res[i,] <- func(xstar, params, ...)
+    } else {
+      res[i,] <- func(xstar, ...)
+    }
   }
   return(res)
 }

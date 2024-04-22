@@ -20,6 +20,7 @@
 #' @param nn (logical) TRUE if a normal approximation is superimposed 
 #'        on the histogram.
 #' @param recenter (logical) TRUE if the data is recentered.
+#' @param ... A additional arguments which can be used to obtain betterr plot.
 #'
 #' @details
 #' The \code{tboot_dist} function is designed to work with bootstrap samples that 
@@ -66,18 +67,28 @@
 #' #plot(ecdf(tboot_dist(resb,1)),do.points=FALSE)
 #' #}
 
-tboot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
-  boot_obj$s=as.matrix(boot_obj$s)
-  d=dim(boot_obj$s)
-  dhalf=d[2]/2
-  
-  if (comp > dhalf) { print("Impossible to compute the bootstrap-t distribution for these components")
+tboot_dist=function(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE,...) 
+{
+  boot_obj$s = as.matrix(boot_obj$s)
+  d = dim(boot_obj$s)
+  dhalf = d[2]/2
+  if (comp > dhalf) {
+    print("Impossible to compute the bootstrap-t distribution for these components")
   }
-  if (recenter){ bb=(boot_obj$s[,comp]-mean(boot_obj$s[,comp]))/sqrt(boot_obj$s[,comp+dhalf])}
-  else {bb=(boot_obj$s[,comp]-boot_obj$Tn[comp])/sqrt(boot_obj$s[,comp+dhalf])}
-  if (PLT==TRUE){
-    hist(bb,nclass=35,freq=FALSE,main="Bootstrap-t distribution")
-    lines(density(bb),col="red",type="l")}
-  if (nn==TRUE) curve(dnorm,from=-3,to=3,add=TRUE,col="green",type="l")
+  if (recenter) {
+    bb = (boot_obj$s[, comp] - mean(boot_obj$s[, comp]))/sqrt(boot_obj$s[, 
+                                                                         comp + dhalf])
+  }
+  else {
+    bb = (boot_obj$s[, comp] - boot_obj$Tn[comp])/sqrt(boot_obj$s[, 
+                                                                  comp + dhalf])
+  }
+  if (PLT == TRUE) {
+    hist(bb, freq = FALSE, nclass = 35, main = "Bootstrap-t distribution",...)
+    lines(density(bb), col = "red", type = "l")
+  }
+  if (nn == TRUE) 
+    curve(dnorm, from = -3, to = 3, add = TRUE, col = "green", 
+          type = "l")
   return(bb)
 }
