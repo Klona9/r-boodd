@@ -4,7 +4,14 @@
 \alias{boot_dist}
 \title{Bootstrap distribution}
 \usage{
-boot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
+boot_dist(
+  boot_obj,
+  comp = 1,
+  PLT = TRUE,
+  nn = TRUE,
+  recenter = FALSE,
+  return_values = FALSE
+)
 }
 \arguments{
 \item{boot_obj}{A bootstrap object containing the bootstrap samples.}
@@ -18,6 +25,9 @@ otherwise it returns only the computed distribution.}
 on the histogram.}
 
 \item{recenter}{(logical) TRUE if  the data is recentered.}
+
+\item{return_values}{(logical) TRUE if we want, that function return the vales 
+obtained using \code{boot_dist}.}
 }
 \value{
 A numeric vector representing the rescaled and optionally recentered 

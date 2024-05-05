@@ -79,7 +79,7 @@ A circular block-resampling procedure for stationary data.
 Wiley Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 263-270.
 
 [DLPP2014] 
-Dudek, A.E., Le\'{s}kow, J., Paparoditis, E. and Politis, D. (2014a). A
+Dudek, A.E., Leśkow, J., Paparoditis, E. and Politis, D. (2014a). A
 generalized block bootstrap for seasonal time series. \emph{J. Time Ser.
 Anal.}, 35, 89-114.
 

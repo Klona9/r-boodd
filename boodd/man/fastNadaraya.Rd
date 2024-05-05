@@ -39,7 +39,7 @@ P. Bertail and S. Clémençon.
   Markov chains}, pages 1--54.
 Number 187 in Lecture notes in Statistics. Springer.
 
-Radulovi\'{c}, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
+Radulović, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
 }
 \seealso{
 \code{\link{boots}},

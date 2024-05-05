@@ -27,6 +27,7 @@ acfCoeff <- function(x,tau,period,freq,...) UseMethod("acfCoeff")
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalMean.default <- function(x,period,...) {
   x <- as.vector(x)
   n <- length(x)
@@ -49,6 +50,7 @@ seasonalMean.default <- function(x,period,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalMean.ts <- function(x,period=frequency(x),...) {
   return(seasonalMean.default(x,period,...))
 }
@@ -64,6 +66,7 @@ seasonalMean.ts <- function(x,period=frequency(x),...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalMean.embb <- function(x,period,...) {
   if (missing(period)) {stop("period 'period' is required")}
   res <- numeric(period)
@@ -91,6 +94,7 @@ seasonalMean.embb <- function(x,period,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalVar.default <- function(x,period,...) {
   muhat <- seasonalMean(x,period)
   x <- as.vector(x)
@@ -119,6 +123,7 @@ seasonalVar.default <- function(x,period,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalVar.ts <- function(x,period=frequency(x),...) {
   return(seasonalVar.default(x,period,...))
 }
@@ -135,6 +140,7 @@ seasonalVar.ts <- function(x,period=frequency(x),...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalVar.embb <- function(x,period,...) {
   if (missing(period)) {stop("period 'period' is required")}
   X <- as.vector(x[,1])
@@ -166,6 +172,7 @@ seasonalVar.embb <- function(x,period,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalACF.default <- function(x,tau,period,...) {
   #if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
   #  stop("argument 'tau' must be a vector of positive integers")
@@ -213,6 +220,7 @@ seasonalACF.default <- function(x,tau,period,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalACF.ts <- function(x,tau,period=frequency(x),...) {
   return(seasonalACF.default(x,tau,period,...))
 }
@@ -231,6 +239,7 @@ seasonalACF.ts <- function(x,tau,period=frequency(x),...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 seasonalACF.embb <- function(x,tau,period,...) {
   if (missing(period)) {stop("period 'period' is required")}
   if (!is.vector(tau) || !(round(tau)==tau) || any(tau<0)) {
@@ -283,6 +292,7 @@ seasonalACF.embb <- function(x,tau,period,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 meanCoeff.default <- function(x,period,freq=NULL,...) {
   if (missing(period)) {stop("period 'period' is required")}
   if (is.null(freq)) {
@@ -313,6 +323,7 @@ meanCoeff.default <- function(x,period,freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 meanCoeff.ts <- function(x,period=frequency(x),freq=NULL,...) {
   return(meanCoeff.default(x,period,freq,...))
 }
@@ -329,6 +340,7 @@ meanCoeff.ts <- function(x,period=frequency(x),freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 meanCoeff.embb <- function(x,period=NULL, freq,...) {
   X <- as.vector(x[,1])
   t_star <- as.vector(x[,2])
@@ -357,6 +369,7 @@ meanCoeff.embb <- function(x,period=NULL, freq,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 acfCoeff.default <- function(x,tau,period,freq=NULL,...) {
   if (!is.vector(tau) || !all(round(tau)==tau)) {
     stop("argument 'tau' must be a vector of integers")
@@ -412,6 +425,7 @@ acfCoeff.default <- function(x,tau,period,freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 acfCoeff.ts <- function(x,tau,period=frequency(x),freq=NULL,...) {
   return(acfCoeff.default(x,tau,period,freq,...))
 }
@@ -429,6 +443,7 @@ acfCoeff.ts <- function(x,tau,period=frequency(x),freq=NULL,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 acfCoeff.embb <- function(x,tau,period=NULL,freq,...) {
   if (!is.vector(tau) || !(round(tau)==tau)) {
     stop("argument 'tau' must be a vector of integers")
@@ -484,6 +499,7 @@ acfCoeff.embb <- function(x,tau,period=NULL,freq,...) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 embb.sample <- function(x,length.block,method=c("movingblock","circular")) {
   if (!is.ts(x)) {
     x <- ts(x)
@@ -514,6 +530,7 @@ embb.sample <- function(x,length.block,method=c("movingblock","circular")) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 moving.embb <- function(x,length.block) {
   n <- length(x)
   b <- length.block
@@ -549,6 +566,7 @@ moving.embb <- function(x,length.block) {
 #
 # ------------------------------------------------------------------------
 ##
+#' @export
 circular.embb <- function(x,length.block) {
   n <- length(x)
   b <- length.block

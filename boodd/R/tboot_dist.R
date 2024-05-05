@@ -20,7 +20,9 @@
 #' @param nn (logical) TRUE if a normal approximation is superimposed 
 #'        on the histogram.
 #' @param recenter (logical) TRUE if the data is recentered.
-#' @param ... A additional arguments which can be used to obtain betterr plot.
+#' @param return_values (logical) TRUE if we want, that function return the vales 
+#' obtained using \code{tboot_dist}.
+#' @param ... A additional arguments which can be used to obtain better plot.
 #'
 #' @details
 #' The \code{tboot_dist} function is designed to work with bootstrap samples that 
@@ -67,7 +69,7 @@
 #' #plot(ecdf(tboot_dist(resb,1)),do.points=FALSE)
 #' #}
 
-tboot_dist=function(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE,...) 
+tboot_dist=function(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE, return_values=FALSE,...) 
 {
   boot_obj$s = as.matrix(boot_obj$s)
   d = dim(boot_obj$s)
@@ -90,5 +92,6 @@ tboot_dist=function(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE,
   if (nn == TRUE) 
     curve(dnorm, from = -3, to = 3, add = TRUE, col = "green", 
           type = "l")
-  return(bb)
+  if(return_values==TRUE)
+    return(bb)
 }

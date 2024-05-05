@@ -4,7 +4,15 @@
 \alias{tboot_dist}
 \title{t-Bootstrap Distribution Estimation}
 \usage{
-tboot_dist(boot_obj, comp = 1, PLT = TRUE, nn = TRUE, recenter = FALSE)
+tboot_dist(
+  boot_obj,
+  comp = 1,
+  PLT = TRUE,
+  nn = TRUE,
+  recenter = FALSE,
+  return_values = FALSE,
+  ...
+)
 }
 \arguments{
 \item{boot_obj}{A bootstrap object containing the bootstrap samples.}
@@ -18,6 +26,11 @@ distribution, otherwise it only returns the computed distribution.}
 on the histogram.}
 
 \item{recenter}{(logical) TRUE if the data is recentered.}
+
+\item{return_values}{(logical) TRUE if we want, that function return the vales 
+obtained using \code{tboot_dist}.}
+
+\item{...}{A additional arguments which can be used to obtain better plot.}
 }
 \value{
 Returns a numeric vector representing the t-bootstrap distribution of 

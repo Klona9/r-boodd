@@ -19,6 +19,8 @@
 #' @param nn (logical) TRUE if a normal approximation is superimposed 
 #'        on the histogram.
 #' @param recenter (logical) TRUE if  the data is recentered.
+#' @param return_values (logical) TRUE if we want, that function return the vales 
+#' obtained using \code{boot_dist}.
 #' @details The function adjusts the bootstrap samples based on the \code{recenter} 
 #' parameter and computes a standardized version of the selected component of 
 #' the bootstrap samples. If \code{PLT} is \code{TRUE}, it generates a histogram of the 
@@ -61,7 +63,7 @@
 #' #}
 
 
-boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
+boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE, return_values=FALSE){
   boot_obj$s=as.matrix(boot_obj$s)
   d=dim(boot_obj$s)
   var_star=var(boot_obj$s[,comp])
@@ -72,5 +74,6 @@ boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE){
     hist(bb,nclass=35,freq=FALSE,main="Standardized bootstrap distribution")
     lines(density(bb),col="red",type="l")}
   if (nn==TRUE) curve(dnorm,from=-3,to=3,add=TRUE,col="green",type="l")
-  return(bb)
+  if (return_values==TRUE)
+    return(bb)
 }
