@@ -61,13 +61,14 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   if (class(small)[1] != "smallEnsemble") {
     stop("expecting an object of class 'smallEnsemble'.")
   }
-  
+  # Ensure func is a function
+  #func <- match.fun(func)
+
   Tn <- func(x,...)
   if (!is.vector(Tn)) {
     stop("Function 'func' must return a vector")
   }
   n <- length(x)
-  nTn <- n*Tn
   p <- length(Tn)
   Tnames <- names(Tn)	
   
@@ -92,6 +93,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   } else {
     nb <- max(blocknums)-1
   }
+  nbTn <- nb*Tn
   if (nb>0){
     data <- cbind(1:n,blocknums)
     # S: start index of block - L: block length
@@ -110,7 +112,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
       # Indices of the block to remove
       bidx <- start:(start+len-1)
       Tni <- func(x[-bidx],...)
-      J[i,] <- (nTn - (n-len)*Tni)/(n/nb)
+      J[i,] <- (nbTn - (nb-1)*Tni)
     }
     muJ <- colMeans(J)
     V <- matrix(0,nrow=p,ncol=p)
@@ -118,7 +120,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
       L <- J[i,]-muJ
       V <- V + L%*%t(L)
     }
-    V <- V/nb^2
+    V <- V/(nb*(nb-1))
     if (!is.null(Tnames)) {
       rownames(V) <- Tnames
       colnames(V) <- Tnames

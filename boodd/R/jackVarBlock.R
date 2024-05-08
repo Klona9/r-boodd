@@ -63,6 +63,7 @@
 
 jackVarBlock <- function(x,func,length.block,...) {
   # Test the value returned by func
+  
   Tn <- func(x,...)
   if (!is.vector(Tn)) {
     stop("Function 'func' must return a vector")

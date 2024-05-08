@@ -49,6 +49,9 @@
 #' # mean(cc) # mean of the variance estimators over the Monte-Carlo simulations
 
 jackVarRegen.atom <- function(x,func,atom,...) {
+  # Ensure func is a function
+  func <- match.fun(func)
+  
   if (length(atom) != 1) {
     stop("atom must be a single value")
   }
@@ -60,7 +63,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
     stop("Function 'func' must return a vector")
   }
   n <- length(x)
-  nTn <- n*Tn
+
   p <- length(Tn)
   Tnames <- names(Tn)	
   
@@ -71,6 +74,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
   # Drop the last block, either because it is incomplete or because it is
   # past the last position
   nb <- li - 1
+  nbTn <- nb*Tn
   if(nb>0){
     
     J <- matrix(nrow=nb,ncol=p)
@@ -80,7 +84,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
       # Indices of the block to remove
       bidx <- start:(start+len-1)
       Tni <- func(x[-bidx],...)
-      J[i,] <- (nTn - (n-len)*Tni)/(n/nb)
+      J[i,] <- (nbTn - (nb-1)*Tni)
     }
     muJ <- colMeans(J)
     V <- matrix(0,nrow=p,ncol=p)
@@ -88,7 +92,7 @@ jackVarRegen.atom <- function(x,func,atom,...) {
       L <- J[i,]-muJ
       V <- V + L%*%t(L)
     }
-    V <- V/nb^2
+    V <- V/(nb*(nb-1))
     if (!is.null(Tnames)) {
       rownames(V) <- Tnames
       colnames(V) <- Tnames

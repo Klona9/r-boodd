@@ -54,7 +54,8 @@ export(
     "zi_inar_process", 
     "fieldbootP",
     "GetPseudoBlocks", 
-    "bandw1"
+    "bandw1", 
+    "GetBlocks"
 )
 
 S3method(plot,boodd)

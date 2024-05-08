@@ -105,7 +105,7 @@
 #' }
 
 
-bootsemi <- function(x,func,B,...,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL,H0=FALSE,PAR0=NULL) {
+bootsemi <- function(x,func,B,model=c("ARIMA","GARCH"),params,model.fit=NULL,model.sim=NULL,H0=FALSE,PAR0=NULL,...) {
   # Test the value returned by func
   func_args <- names(formals(func))
   if ("params" %in% func_args) {
