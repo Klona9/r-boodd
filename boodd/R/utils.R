@@ -99,7 +99,8 @@ naradamar <- function(Sx,Sy,x,h) {
  # 
  # ------------------------------------------------------------------------
  ##
-smoothingCoefficients <- function(n,h,kernel="normal") {
+smoothingCoefficients <- function(n,bandwidth,kernel="normal") {
+  h=bandwidth
 	N <- 2*(n%/%2)
 	# Adjust the kernel name
 	kernel <- match.arg(kernel,c("normal","box","epanechnikov"))
@@ -318,3 +319,21 @@ f2_hat <- function(x,y,X) {
   return(f)
 }
 
+## 
+# ------------------------------------------------------------------------
+# 
+# "qd(f,cdf,p)" 
+# 
+# Compute the quantile of order p for 
+#
+# ------------------------------------------------------------------------
+##
+qd=function(f, cdf, p){
+  lp=length(p)
+  result_ind=rep(0,lp)
+  for (i in 1:lp){
+    result_ind[i]=which(cdf==min(cdf[cdf>p[i]]))
+    result_ind[i]=f[result_ind[i]]
+  }
+  return(result_ind)
+}

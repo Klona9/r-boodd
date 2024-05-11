@@ -70,7 +70,7 @@ freqboot <- function(x,XI,g,B,kernel="normal",bandwidth) {
     stop("Function 'g' must return a vector")
   }
   # 	if (missing(bandwidth)) {h <- bandw1(x)}
-  if (missing(bandwidth)) {h <- sd(x)*n^(-1/3)}
+  if (missing(bandwidth)) {bandwidth <- sd(x)*n^(-1/3)}
   
   # Periodograms
   x <- ts(x,frequency=1)
@@ -90,7 +90,7 @@ freqboot <- function(x,XI,g,B,kernel="normal",bandwidth) {
   }
   
   # Precompute the smoothing coefficients
-  smc <- smoothingCoefficients(n,h,kernel)
+  smc <- smoothingCoefficients(n,bandwidth,kernel)
   
   # Initial statistic
   V <- numeric(p)
@@ -111,7 +111,7 @@ freqboot <- function(x,XI,g,B,kernel="normal",bandwidth) {
   fnhat <- numeric(n0)
   for (i in 1:n0) {
     K <- smc[(n0-i+1):(3*n0-i+1)]
-    fnhat[i] <- 2*pi*mean(K*In)/h
+    fnhat[i] <- 2*pi*mean(K*In)/bandwidth
   }
   
   # Compute \hat{\epsilon_jn}

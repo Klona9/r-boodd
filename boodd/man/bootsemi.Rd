@@ -8,13 +8,13 @@ bootsemi(
   x,
   func,
   B,
-  ...,
   model = c("ARIMA", "GARCH"),
   params,
   model.fit = NULL,
   model.sim = NULL,
   H0 = FALSE,
-  PAR0 = NULL
+  PAR0 = NULL,
+  ...
 )
 }
 \arguments{
@@ -23,8 +23,6 @@ bootsemi(
 \item{func}{The function to apply to each sample.}
 
 \item{B}{A positive integer; the number of bootstrap samples.}
-
-\item{...}{Optional additional arguments for the \code{func} function.}
 
 \item{model}{The chosen model to fit the time series.}
 
@@ -41,6 +39,8 @@ NULL.}
 
 \item{PAR0}{The parameter that we want to test under the null hypothesis. By default
 FALSE.}
+
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
 \code{bootsemi} returns an object of class \code{boodd} 

@@ -55,7 +55,8 @@ export(
     "fieldbootP",
     "GetPseudoBlocks", 
     "bandw1", 
-    "GetBlocks"
+    "GetBlocks", 
+    "func_fdb"
 )
 
 S3method(plot,boodd)

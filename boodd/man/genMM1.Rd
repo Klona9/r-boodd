@@ -4,7 +4,7 @@
 \alias{genMM1}
 \title{Generate an M/M/1 Queue Process}
 \usage{
-genMM1(n, lambda, mu)
+genMM1(n, lambda, mu, out = NULL)
 }
 \arguments{
 \item{n}{Length of the process to simulate.}
@@ -12,6 +12,10 @@ genMM1(n, lambda, mu)
 \item{lambda}{Rate parameter for the Poisson arrival process (arrival rate).}
 
 \item{mu}{Rate parameter for the exponential service times (service rate).}
+
+\item{out}{The value of the outlier which appears in the middle of the process.
+By default equal NULL value, what means that the process is generated without 
+outlier value.}
 }
 \value{
 A numeric vector of length n+1, representing the number of customers 

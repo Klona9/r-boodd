@@ -79,7 +79,7 @@ B <- 299
 one <- function(x) {1}
 XI <- list(cos,one)
 g <- function(x,y) {return(x/y)}
-ord <- floor(4*n^0.25/log(n)^0.5)
+ord <- 2*floor(n^(1/3))
 boo <- aidedboot(x,XI,g,B,order=ord) 
 }
 \references{

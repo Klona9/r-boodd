@@ -440,7 +440,7 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE,plot_range) {
   indd=(KK-1:KK)*period
   SACF2=seasonalACF(x,indd,period)
   Gs2=t(SACF2)%*%as.vector(floor(1:KK))*period
-  
+    
   GsSQ=sum((Gs1+Gs2)^2)
   
   Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 

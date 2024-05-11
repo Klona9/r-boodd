@@ -14,6 +14,9 @@
 #' @param n Length of the process to simulate.
 #' @param lambda Rate parameter for the Poisson arrival process (arrival rate).
 #' @param mu Rate parameter for the exponential service times (service rate).
+#' @param out The value of the outlier which appears in the middle of the process.
+#' By default equal NULL value, what means that the process is generated without 
+#' outlier value.
 #' @details The M/M/1 queue is represented by the equation 
 #' \eqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
 #' where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with 
@@ -32,15 +35,17 @@
 #' #regenboot(queue, mean, 100)
 #' #}
 ##
-genMM1<-function(n,lambda,mu)
+genMM1<-function(n,lambda,mu,out=NULL)
 {
   X=matrix(0,n+1,1)
+  n2=floor(n/2)+1
   X[1]=0;
   U=-log(runif(n))/mu
   DT=-log(runif(n))/lambda
   for (i in 1:n)
   {
     X[i+1]=max(0,(X[i]+U[i]-DT[i]))
+    if (is.null(out)==FALSE) {if (i==n2) X[n2+1]=out}
   }
   return(X)
 }
