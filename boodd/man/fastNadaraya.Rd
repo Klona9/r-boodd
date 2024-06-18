@@ -2,7 +2,7 @@
 % Please edit documentation in R/fastNadaraya.R
 \name{fastNadaraya}
 \alias{fastNadaraya}
-\title{Nadaraya-Watson Estimator for Transition Densities.}
+\title{Nadaraya-Watson Estimator for Transition Densities for Markov chains.}
 \usage{
 fastNadaraya(x, bandwidth)
 }

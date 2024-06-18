@@ -277,6 +277,10 @@ b.star <- function(data,
 #' @param PLT (logical) TRUE if the function plots the Mean Square Error (MSE) 
 #'        of the overall mean for various block lengths.
 #' @param parameter A bopt_circy parameter (look for details).
+#' @param method A parametor to chose for what kind of bootstrap we whant to compute
+#' the optimal length of block. If \code{method} = EMBB it will return optimal length 
+#' for EMBB and CEMBB, if \code{method} = GSBB, it will return the otimal length for 
+#' GSBB and CGSBB
 #' @param plot_range A parameter changing the size of the x-axis range in the 
 #' plotting. By default plot_range = 10.
 #' @details The possible values of the \code{parameter} argument are: 
@@ -309,28 +313,33 @@ b.star <- function(data,
 #' @export
 ##
 
-bopt_circy <- function(x,period,PLT=FALSE, parameter = c('mean', 'seasonal mean'), plot_range=10) {
+bopt_circy <- function(x,period,PLT=FALSE, parameter = c('mean', 'seasonal mean'),method = c("EMBB", "CEMBB","GSBB", "CGSBB"), plot_range=NULL) {
+  if (is.null(plot_range)){
+    plot_range=2*period
+  }
+  
+  
   if (parameter[1] == "mean") {
-    res <- bopt_circy_mean(x,period,PLT, plot_range)
+    res <- bopt_circy_mean(x,period,PLT,method, plot_range)
   } else if (parameter[1] == "seasonal mean") {
-    res <- bopt_circy_seasonal_mean(x,period,PLT, plot_range)
+    res <- bopt_circy_seasonal_mean(x,period,PLT, method, plot_range)
   }
   return(res)
 }
 
 
 
-bopt_circy_mean <- function(x,period,PLT=FALSE,plot_range) {
+bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
-  bm <- floor(n^(3/4))   # maximum block size
-  taille <- ceiling(n^(2/3))
+  bm <- floor(n^(2/3))   # maximum block size
+
   
   # Automatic choice of the block length for the overall mean.
   
-  ll <- floor(n^(1/4))+2*period
-  lld <- floor(n^(2/3))+2*period
+  ll <- floor(n^(1/3))+2*period
+  lld <- floor(n^(1/2))+2*period
   nld <- lld-ll+1 # number of estimation of the "truncated sums"
   
   #initialize G1
@@ -346,12 +355,12 @@ bopt_circy_mean <- function(x,period,PLT=FALSE,plot_range) {
     # computation of the seasonal ACF
     SACF1 <- seasonalACF(x,1:KK,period)
     #positive part of the sum
-    scal1 <- sum(t(SACF1)%*%as.vector(floor(1:KK/period)))
+    scal1 <- sum(t(SACF1)%*%as.vector(1:KK/period))
     
     # negative part of the sum
     
     SACF2 <- seasonalACF(x,KK-1:KK,period)
-    scal2 <- sum(t(SACF2)%*%as.vector(floor(1:KK/period)))
+    scal2 <- sum(t(SACF2)%*%as.vector(1:KK/period))
     
     G1 <- G1+scal1+scal2
     sumstab[KK-ll+1,] <- c(KK,scal1,scal2,G1/(KK-ll+1))
@@ -372,87 +381,123 @@ bopt_circy_mean <- function(x,period,PLT=FALSE,plot_range) {
   # computation of D
   D <- sum(abs(res)^2)*4*((2*pi*period)^2)/3
   
-    nopt <- floor((2*G^2/D)^(1/3)*taille^(1/3))+1
-  
-  if (nopt%%period<period/2) nopt = (nopt%/%period)*period+1 else nopt = (nopt%/%period+1)*period+1
-  
-  
+  if ((method == "EMBB") | (method == "CEMBB")){ # nopt for EMBB and CEMBB
+    nopt <- ceiling((2*G^2/D)^(1/3)*n^(1/3))
+  }
+  else { # nopt for GSBB and CGSBB
+  nopt <- ceiling((2*G^2/D)^(1/3)*n^(1/3))
+    if (nopt%%period<period/2) {
+      nopt <- (nopt%/%period)*period+1
+    }
+    else {
+      nopt <- (nopt%/%period+1)*period-1
+    }
+  }
+  # MSE function for EMBB
+  MSE <- function(b,t=n,D1=D,G1=G){ 
+    MSeval=b/t*D1+G1^2/b^2
+    MSeval
+  }
+
   if (PLT) {
-    MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=D,G1=G)
-    { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
-    #plot(1:10,MSE(1:10))
-    plot(1:plot_range,MSE(1:plot_range))
+    if ((method == "EMBB") | (method == "CEMBB")){
+      y_min=MSE(nopt)
+      x_min <- nopt
+      plot(2:plot_range,MSE(2:plot_range))
+      points(x_min, y_min, pch = 16, col = "red")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+    }
+    else{
+      kd1 <- seq(period+1,plot_range,by=period) 
+      kdd1 <- seq(period-1,plot_range,by=period)
+      domain=sort(c(kd1, kdd1)) # the subset of the points kd+1 and kd+d-1
+      y_min=MSE(nopt)
+      x_min <- nopt
+      plot(domain,MSE(domain))
+      points(x_min, y_min, pch = 16, col = "red")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+    }
   }
   return(nopt)
 }
 
-bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE,plot_range) {
+bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE, method, plot_range) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
-  bm <- floor(n^(3/4))   # maximum block size
-  taille <- ceiling(n^(2/3))
+  bm <- floor(n^(2/3))   # maximum block size
   
   # Automatic choice of the block length for the overall mean.
-  
+
   ll <- floor(n^(1/4))+2*period
   lld <- floor(n^(2/3))+2*period
   nld <- lld-ll+1 # number of estimation of the "truncated sums"
-  
+
   #initialize G1
   G1 <- 0
-  
+
   # Computation of G_d in Bertail and Dudek's Bernoulli paper
   # the value G is computed for different trucation levels nld
   # then averaged for different levels between nld and lld
-  
+
   sumstab <- matrix(0,nld,4)
-  
+  G1 <- matrix(0,period, 1)
   for (KK in ll:lld){
     # computation of the seasonal ACF
-    SACF1 <- seasonalACF(x,1:KK,period)
+    SACF1 <- seasonalACF(x,(1:KK),period)
     #positive part of the sum
-    scal1 <- sum(t(SACF1)%*%as.vector(floor(1:KK/period)))
-    
+    scal1 <- t(SACF1)%*%as.vector(1:KK)
+  
     # negative part of the sum
-    
-    SACF2 <- seasonalACF(x,KK-1:KK,period)
-    scal2 <- sum(t(SACF2)%*%as.vector(floor(1:KK/period)))
-    
-    G1 <- G1+scal1+scal2
-    sumstab[KK-ll+1,] <- c(KK,scal1,scal2,G1/(KK-ll+1))
-    
+  
+    SACF2 <- seasonalACF(x,(KK-1:KK),period)
+    scal2 <- t(SACF2)%*%as.vector(floor(1:KK))
+    G2 <- as.matrix(scal1+scal2)
+    G1 <- cbind(G1,G2)
   }
-  
-  aa <- length(sumstab[,4])
+  aa <- dim(G1)[2]
   bb <- floor(aa/2)
-  G <- mean(sumstab[aa:bb,4]) #average over the last values to stabilize the sum.
-  
-  #  Computation of the term D in Bertail and Dudek's Bernoulli paper
-  
-  
-  KK=taille^(2/3)
-  
-  KK=floor(KK/period)
-  SACF1=seasonalACF(x,(1:KK)*period,period)
-  Gs1=t(SACF1)%*%as.vector(1:KK)*period # Calculous of the Gs positive part (for each season)
-  
-  indd=(KK-1:KK)*period
-  SACF2=seasonalACF(x,indd,period)
-  Gs2=t(SACF2)%*%as.vector(floor(1:KK))*period
-    
-  GsSQ=sum((Gs1+Gs2)^2)
-  
+  G1 <- G1[,bb:aa] 
+  G <- apply(G1, 1, mean)
+
+  GsSQ <- sum(G^2)
+#  Computation of the term D in Bertail and Dudek's Bernoulli paper
   Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 
   
-  nopts=(2*G/Ds)^(1/3)*n^(1/3)
-  
-  if (nopts%%period<period/2) nopts=(nopts%/%period)*period+1 else nopts=(nopts%/%period+1)*period+1
-  
-  if (PLT) {
-    MSE <- function(k,t=ceiling(n^(2/3)),d1=period,D1=Ds,G1=G)
-    { MSeval=(k*d1+1)/t*D1+G1^2/(k*d1+1)^2;MSeval}
-    plot(1:plot_range,MSE(1:plot_range))
+  if (method == "EMBB"){ # nopt for EMBB and CEMBB
+    nopt <- ceiling((2*GsSQ/Ds)^(1/3)*n^(1/3))
   }
-  return(nopts)
+  else { # nopt for GSBB and CGSBB
+    nopt <- ceiling((2*GsSQ/Ds)^(1/3)*n^(1/3))
+    if (nopt%%period<period/2) {
+      nopt <- (nopt%/%period)*period+1
+    }
+    else {
+      nopt <- (nopt%/%period+1)*period-1
+    }
+  }
+  MSE <- function(b,t=n,d1=period,D1=Ds,G1=GsSQ){ 
+    MSeval=b/t*D1+G1/b^2
+    MSeval
+  } 
+  if (PLT) {
+    if ((method == "EMBB") | (method == "CEMBB")){
+      y_min=MSE(nopt)
+      x_min <- nopt
+      plot(2:plot_range,MSE(2:plot_range))
+      points(x_min, y_min, pch = 16, col = "red")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+    }
+    else{
+      kd1 <- seq(period+1,plot_range,by=period) 
+      kdd1 <- seq(period-1,plot_range,by=period)
+      domain=sort(c(kd1, kdd1)) # the subset of the points kd+1 and kd+d-1
+      y_min=MSE(nopt)
+      x_min <- nopt
+      plot(domain,MSE(domain))
+      points(x_min, y_min, pch = 16, col = "red")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+    }
+  }
+  return(nopt)
 }

@@ -61,30 +61,6 @@ smallEnsemble <- function(s,eps,delta,trans) {
 # #         n.points = max(100L, length(x)), x.points)
 
 
-## 
- # ------------------------------------------------------------------------
- # 
- # "naradamar(Sx,Sy,x,h)" --
- # 
- # Compute the Naradamar kernel on a grid given by subdivisions Sx and Sy.
- # 
- # ------------------------------------------------------------------------
- ##
-
-naradamar <- function(Sx,Sy,x,h) {
-	n <- length(x)-1
-	Xi <- x[1:n]
-	Xip1 <- x[2:(n+1)]
-	lx <- length(Sx)
-	ly <- length(Sy)
-	f <- matrix(0,lx,ly)
-	for (k in 1:lx) {
-		for (l in 1:ly) {
-			f[k,l] <- mean(dnorm((Sx[k]-Xi)/h)*dnorm((Sy[l]-Xip1)/h))/mean(dnorm((Sx[k]-Xi)/h))/h
-		}
-	}
-	return(f)
-}
 
 
 

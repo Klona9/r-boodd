@@ -9,7 +9,7 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases fastNadaraya
-#' @title Nadaraya-Watson Estimator for Transition Densities.
+#' @title Nadaraya-Watson Estimator for Transition Densities for Markov chains.
 #' @description 
 #' Calculates the Nadaraya-Watson estimator for estimating the transition densities 
 #' of a Markov chain. This function is particularly useful for approximating 

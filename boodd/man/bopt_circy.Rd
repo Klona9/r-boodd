@@ -9,7 +9,8 @@ bopt_circy(
   period,
   PLT = FALSE,
   parameter = c("mean", "seasonal mean"),
-  plot_range = 10
+  method = c("EMBB", "CEMBB", "GSBB", "CGSBB"),
+  plot_range = NULL
 )
 }
 \arguments{
@@ -21,6 +22,11 @@ bopt_circy(
 of the overall mean for various block lengths.}
 
 \item{parameter}{A bopt_circy parameter (look for details).}
+
+\item{method}{A parametor to chose for what kind of bootstrap we whant to compute
+the optimal length of block. If \code{method} = EMBB it will return optimal length 
+for EMBB and CEMBB, if \code{method} = GSBB, it will return the otimal length for 
+GSBB and CGSBB}
 
 \item{plot_range}{A parameter changing the size of the x-axis range in the 
 plotting. By default plot_range = 10.}

@@ -56,7 +56,8 @@ export(
     "GetPseudoBlocks", 
     "bandw1", 
     "GetBlocks", 
-    "func_fdb"
+    "func_fdb", 
+    "naradamar"
 )
 
 S3method(plot,boodd)
@@ -82,9 +83,9 @@ importFrom("methods", "formalArgs")
 importFrom("tseries", "adf.test", "arma", "garch")
 importFrom("grDevices", "rgb")
 importFrom("graphics","abline","hist","layout","lines","plot",
-             "text", "curve", "legend", "polygon")
+             "text", "curve", "legend", "polygon", "points")
 importFrom("stats","IQR","arima","coef","density","dnorm",
              "frequency","is.ts","median","qnorm","quantile",
              "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var", 
              "rbinom", "rpois", "as.formula")
-importFrom("fGarch", "garchFit")
+importFrom("fGarch", "garchFit", "timeSeries")
