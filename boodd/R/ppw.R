@@ -313,7 +313,7 @@ b.star <- function(data,
 #' @export
 ##
 
-bopt_circy <- function(x,period,PLT=FALSE, parameter = c('mean', 'seasonal mean'),method = c("EMBB", "CEMBB","GSBB", "CGSBB"), plot_range=NULL) {
+bopt_circy <- function(x,period,PLT=FALSE, parameter = c("mean", "seasonal mean"),method = c("EMBB", "CEMBB","GSBB", "CGSBB"), plot_range=NULL) {
   if (is.null(plot_range)){
     plot_range=2*period
   }
@@ -464,7 +464,7 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE, method, plot_range) {
 #  Computation of the term D in Bertail and Dudek's Bernoulli paper
   Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 
   
-  if (method == "EMBB"){ # nopt for EMBB and CEMBB
+  if ((method == "EMBB") | (method == "CEMBB")){ # nopt for EMBB and CEMBB
     nopt <- ceiling((2*GsSQ/Ds)^(1/3)*n^(1/3))
   }
   else { # nopt for GSBB and CGSBB
