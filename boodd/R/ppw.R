@@ -338,8 +338,8 @@ bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range) {
   
   # Automatic choice of the block length for the overall mean.
   
-  ll <- floor(n^(1/3))+2*period
-  lld <- floor(n^(1/2))+2*period
+  ll <- floor(n^(1/4))+2*period # it was floor(n^(1/3))+2*period
+  lld <- floor(n^(1/3))+2*period # it was floor(n^(1/2))+2*period
   nld <- lld-ll+1 # number of estimation of the "truncated sums"
   
   #initialize G1
@@ -373,7 +373,7 @@ bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range) {
   
   #  Computation of the term D in Bertail and Dudek's Bernoulli paper
   res <- vector(length=period)*0
-  KK <- ceiling(n^(2/3))
+  KK <- ceiling(4*n^(2/3)) # it was ceiling(n^(2/3))
   KK1 <- KK-1
   for (i in 0:KK1) {
     res <- res + acfCoeff(x,i,12)/pi }

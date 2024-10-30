@@ -5,7 +5,7 @@
 # Compute the division into the blocks for the atomic Markov chains.
 #
 # ------------------------------------------------------------------------
-##'
+##
 
 #' @aliases GetBlocks
 #' @title Compute Block Splitting for Atomic Markov Chains

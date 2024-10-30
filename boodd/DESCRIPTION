@@ -14,7 +14,7 @@ Description: Companion package, functions, data sets, examples for the book
         Patrice Bertail and Anna Dudek (2023), Bootstrap for Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek).
 License: GPL (>= 2)
 URL: http://www.r-project.org
-Collate: block.sub.R periodic.R utils.R jackVarField.R ppw.R boots.R plot.boodd.R summary.boodd.R confint.boodd.R generate_process.R bootsemi.R sieveboot.R blockboot.R blockboot.seasonal.R regenboot.R freqboot.R aidedboot.R bootglm.R fieldboot.R tboot_dist.R boot_dist.R pkc.R compute_power.R field.sub.R findBestEpsilon.R fastNadaraya.R smallEnsemble.R jackVar.R jackVarBlock.R jackVarRegen.R jackVarRegen.atom.R jackVarRegen.smallEnsemblle.R jackFunc.R jackFuncBlock.R jackFuncRegen.R qVar.R mark_boot.R fieldbootP.R GetPseudoBlocks.R bandw1.R GetBlocks.R func_fdb.R naradamar.R
+Collate: block.sub.R periodic.R utils.R jackVarField.R ppw.R boots.R plot.boodd.R summary.boodd.R confint.boodd.R generate_process.R bootsemi.R sieveboot.R blockboot.R blockboot.seasonal.R regenboot.R freqboot.R aidedboot.R bootglm.R fieldboot.R tboot_dist.R boot_dist.R pkc.R compute_power.R field.sub.R findBestEpsilon.R fastNadaraya.R smallEnsemble.R jackVar.R jackVarBlock.R jackVarRegen.R jackVarRegen.atom.R jackVarRegen.smallEnsemblle.R jackFunc.R jackFuncBlock.R jackFuncRegen.R qVar.R mark_boot.R fieldbootP.R GetPseudoBlocks.R bandw1.R GetBlocks.R func_fdb.R naradamar.R ftrunc.R thetaRB.R boot_wild.R boot_local.R boot_res.R per_boo.R tft_boot.R para.boot.R
 Depends: stats, tseries, grDevices, graphics, methods, fGarch, timeSeries, timeDate, fBasics
 NeedsCompilation: yes
 Packaged: 2023-10-20 14:20:18 UTC; karolina

@@ -38,10 +38,8 @@ export(
     "jackVarRegen.atom",
     "jackVarRegen.smallEnsemble",
     "jackFunc",
-    "jackFuncBlock",
     "jackFuncRegen",
     "jackVarField", 
-    "findBestEpsilon", 
     "bopt_circy", 
     "genMM1",
     "genETARCH",
@@ -57,7 +55,15 @@ export(
     "bandw1", 
     "GetBlocks", 
     "func_fdb", 
-    "naradamar"
+    "naradamar", 
+    "ftrunc", 
+    "thetaRB", 
+    "boot_wild", 
+    "boot_local",
+    "boot_res", 
+    "per_boo", 
+    "tft_boot", 
+    "para.boot"
 )
 
 S3method(plot,boodd)
@@ -87,9 +93,10 @@ importFrom("graphics","abline","hist","layout","lines","plot",
 importFrom("stats","IQR","arima","coef","density","dnorm",
              "frequency","is.ts","median","qnorm","quantile",
              "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var", 
-             "rbinom", "rpois", "as.formula")
+             "rbinom", "rpois", "as.formula", "fft", "weighted.mean")
 importFrom("fGarch", "garchFit")
 importFrom("timeSeries", "timeSeries", "as.timeSeries")
 importFrom("timeDate", "timeDate")
 importFrom("fBasics", "basicStats")
+
 

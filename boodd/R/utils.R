@@ -313,3 +313,56 @@ qd=function(f, cdf, p){
   }
   return(result_ind)
 }
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "sdens_est(per_norm,kernel,n,h)" 
+# 
+# Spectral Density Estimation from Normalized Periodogram
+#
+# ------------------------------------------------------------------------
+##
+sdens_est<-function(per_norm,kernel,n,h){
+  #per_norm is the normalised periodogram such that its expectation is equal to the spectral density
+  prob<-get_prob(n,h,kernel)
+  N<-n/2-1  #n even
+  wind<-trunc(n*h)
+  prob2<-c(prob[(wind+1):2],prob)
+  per<-c(per_norm[(N-wind+2):N],0,per_norm,0,per_norm[1:(wind-1)])
+  ## attention: middle term set equal to 0
+  sdens<-rep(0,times=N)
+  
+  for(j in 1:N){
+    sdens[j]<-weighted.mean(per[j:(j+2*wind)],prob2)
+  }
+  return(sdens)
+}
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "get_prob(n,h,kernel)" 
+# 
+# Probability Weights for Spectral Density Estimation
+#
+# ------------------------------------------------------------------------
+##
+
+get_prob<-function(n,h,kernel){
+  #kernel=0: daniell; else: bartlett-priestley (epanechnikov)
+  wind<-trunc(n*h)
+  prob<-rep(0,times=wind+1)
+  if(kernel==0){
+    prob<-rep(1/(2*wind+1),times=wind+1)
+  }
+  else{
+    for(j in 1:(wind+1)){
+      prob[j]<-1-((j-1)/wind)^2
+    }
+    prob<-prob/(1+2*sum(prob[2:(wind+1)]))
+  }
+  return(prob)
+}
+
+
