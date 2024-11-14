@@ -16,17 +16,17 @@ genETARCH(n, alpha1, alpha2, beta)
 \item{beta}{A positive parameter of the process.}
 }
 \value{
-A numeric vector of length n+1, representing the simulated values 
+A numeric vector of length n+1, representing the simulated values
 of the ETAR-ARCH process.
 }
 \description{
 Simulates an Exponential TAR (ETAR)-ARCH process for a given
- number of time steps.
+number of time steps.
 }
 \details{
-The ETAR-ARCH process is defined by the equation 
-\eqn{X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t}, 
-where \eqn{Z_t} is an i.i.d. error sequence. The parameters 
+The ETAR-ARCH process is defined by the equation
+\eqn{X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t},
+where \eqn{Z_t} is an i.i.d. error sequence. The parameters
 \code{alpha1}, \code{alpha2}, and \code{beta} influence the dynamics of the process.
 }
 \examples{
@@ -36,7 +36,7 @@ where \eqn{Z_t} is an i.i.d. error sequence. The parameters
 #}
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

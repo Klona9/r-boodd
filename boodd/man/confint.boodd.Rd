@@ -17,14 +17,14 @@
 
 \item{alpha}{Error level for the confidence interval (default is 0.05).}
 
-\item{method}{Method used to build the confidence interval. 
-Choices include \code{perc} (percentile), \code{bperc} (basic percentile), 
-\code{aboot} (asymptotic bootstrap), \code{tboot} (bootstrap-t), 
-\code{tsymboot} (symmetric bootstrap-t), and \code{all} 
+\item{method}{Method used to build the confidence interval.
+Choices include \code{perc} (percentile), \code{bperc} (basic percentile),
+\code{aboot} (asymptotic bootstrap), \code{tboot} (bootstrap-t),
+\code{tsymboot} (symmetric bootstrap-t), and \code{all}
 (all the previous methods). Default is \code{perc}.}
 
-\item{recenter}{(logical) TRUE if indicates whether to center the intervals 
-on the mean value of the bootstrap samples. Relevant only for 
+\item{recenter}{(logical) TRUE if indicates whether to center the intervals
+on the mean value of the bootstrap samples. Relevant only for
 \code{tboot} or \code{tsymboot} methods.}
 
 \item{...}{Optional additional arguments.}
@@ -39,19 +39,19 @@ the function \code{confint.boodd} returns a list with the confidence
 intervals for all supported methods.
 }
 \description{
-#' Calculates confidence intervals for an object of class \code{boodd} returned 
-by bootstrap functions such as \code{boots}, \code{bootsemi}, \code{blockboot}, 
+#' Calculates confidence intervals for an object of class \code{boodd} returned
+by bootstrap functions such as \code{boots}, \code{bootsemi}, \code{blockboot},
 or \code{regenboot}.
 }
 \details{
-This function provides confidence intervals using several methods, 
-offering flexibility depending on the desired approach. The \code{tboot} 
-and \code{tsymboot} methods require the function to which the bootstrap 
-method is applied to return an even number of values corresponding to 
+This function provides confidence intervals using several methods,
+offering flexibility depending on the desired approach. The \code{tboot}
+and \code{tsymboot} methods require the function to which the bootstrap
+method is applied to return an even number of values corresponding to
 parameter estimates and their variances.
 
 The \code{recenter} argument is used only by the \code{tboot} and
-\code{tsymboot} methods and defaults to TRUE for block bootstrap methods 
+\code{tsymboot} methods and defaults to TRUE for block bootstrap methods
 and FALSE otherwise.
 }
 \examples{
@@ -68,11 +68,11 @@ boo2 <- boots(x,mv,B)
 confint(boo2,method="all")
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
- Bootstrap}, Chapman and Hall.
+Bootstrap}, Chapman and Hall.
 }
 \seealso{
 \code{\link{plot.boodd}},\code{\link{summary.boodd}}.

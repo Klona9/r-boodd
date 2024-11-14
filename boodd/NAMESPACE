@@ -63,7 +63,9 @@ export(
     "boot_res", 
     "per_boo", 
     "tft_boot", 
-    "para.boot"
+    "para.boot", 
+    "rate.sub", 
+    "rate.block.sub"
 )
 
 S3method(plot,boodd)
@@ -89,11 +91,11 @@ importFrom("methods", "formalArgs")
 importFrom("tseries", "adf.test", "arma", "garch")
 importFrom("grDevices", "rgb")
 importFrom("graphics","abline","hist","layout","lines","plot",
-             "text", "curve", "legend", "polygon", "points")
+             "text", "curve", "legend", "polygon", "points", "matlines")
 importFrom("stats","IQR","arima","coef","density","dnorm",
              "frequency","is.ts","median","qnorm","quantile",
              "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var", 
-             "rbinom", "rpois", "as.formula", "fft", "weighted.mean")
+             "rbinom", "rpois", "as.formula", "fft", "weighted.mean", "lm", "predict", "uniroot")
 importFrom("fGarch", "garchFit")
 importFrom("timeSeries", "timeSeries", "as.timeSeries")
 importFrom("timeDate", "timeDate")

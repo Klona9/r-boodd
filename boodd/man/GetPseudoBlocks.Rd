@@ -20,37 +20,37 @@ GetPseudoBlocks(x, s, eps_opt, delta_opt, p_XiXip1)
 \value{
 Returns a list containing:
 \enumerate{
-  \item A matrix with columns:
-  \itemize{
-    \item \code{x}: The values of the process \code{x}.
-    \item \code{Bnumber}: A cumulative sum that effectively assigns a block number to each point in \code{x}.
-    \item \code{regen}: If 1, it denotes the regeneration times.
-  }
-  \item A matrix with columns:
-  \itemize{
-    \item Number of regenerations.
-    \item Number of observations in each regenerative block.
-    \item Maximum value of \code{x} in each regenerative block.
-    \item First value of the process \code{x} in each regenerative block.
-    \item Maximum value of \code{x} for each regenerative block, excluding the first element of the block. This is computed only if the block contains more than one element.
-  }
-  \item Total number of regeneration times.
+\item A matrix with columns:
+\itemize{
+\item \code{x}: The values of the process \code{x}.
+\item \code{Bnumber}: A cumulative sum that effectively assigns a block number to each point in \code{x}.
+\item \code{regen}: If 1, it denotes the regeneration times.
+}
+\item A matrix with columns:
+\itemize{
+\item Number of regenerations.
+\item Number of observations in each regenerative block.
+\item Maximum value of \code{x} in each regenerative block.
+\item First value of the process \code{x} in each regenerative block.
+\item Maximum value of \code{x} for each regenerative block, excluding the first element of the block. This is computed only if the block contains more than one element.
+}
+\item Total number of regeneration times.
 }
 }
 \description{
-The function compute the splitting into the pseudo-regenerative 
-blocks for general Markov chains. Also, this function derive a information 
-about the regeneration times, regeneration blocks for a given parameters for 
+The function compute the splitting into the pseudo-regenerative
+blocks for general Markov chains. Also, this function derive a information
+about the regeneration times, regeneration blocks for a given parameters for
 thew small set.
 }
 \details{
 The function begins by determining which elements of \code{x} are
- within an interval \eqn{[s-esp,s+eps]}. For each point meeting this criterion 
- we calculate a probability of regeneration 
- (\code{delta_opt} multiplied by conditions on \code{x} divided by \code{p_XiXip1}).
-  The function then determines block assignments using a cumulative sum of 
-  regeneration flags (\code{regen}). For each block, statistics such as maximum values]
-  and lengths are calculated.
+within an interval \eqn{[s-esp,s+eps]}. For each point meeting this criterion
+we calculate a probability of regeneration
+(\code{delta_opt} multiplied by conditions on \code{x} divided by \code{p_XiXip1}).
+The function then determines block assignments using a cumulative sum of
+regeneration flags (\code{regen}). For each block, statistics such as maximum values]
+and lengths are calculated.
 }
 \examples{
 n=200# the length of the process

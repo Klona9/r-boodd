@@ -7,32 +7,32 @@
 jackFuncRegen(func, atom = atom, small = NULL, ...)
 }
 \arguments{
-\item{func}{A function for which the statistic and the jackknife variance 
+\item{func}{A function for which the statistic and the jackknife variance
 are to be calculated.}
 
-\item{atom}{Atom used to segment finite state Markov chains in the 
+\item{atom}{Atom used to segment finite state Markov chains in the
 regeneration method.}
 
-\item{small}{An optional object of class \code{smallEnsemble}, typically used with 
+\item{small}{An optional object of class \code{smallEnsemble}, typically used with
 \code{regenboot} for efficient regeneration-based resampling.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-A function object that, when applied to a single vector argument, 
-        computes the specified statistic and its jackknife variance based 
-        on regeneration.
+A function object that, when applied to a single vector argument,
+computes the specified statistic and its jackknife variance based
+on regeneration.
 }
 \description{
-Creates a function that calculates both a specified statistic 
-and its jackknife variance estimator based on regeneration for regenerative 
+Creates a function that calculates both a specified statistic
+and its jackknife variance estimator based on regeneration for regenerative
 data.
 }
 \details{
-The function \code{jackFuncRegen} is designed for use with regenerative data, 
-such as finite state Markov chains. It employs regeneration-based methods 
-to estimate the jackknife variance of a given statistic. This function is 
-particularly useful in conjunction with functions like \code{regenboot} and 
+The function \code{jackFuncRegen} is designed for use with regenerative data,
+such as finite state Markov chains. It employs regeneration-based methods
+to estimate the jackknife variance of a given statistic. This function is
+particularly useful in conjunction with functions like \code{regenboot} and
 provides an alternative to block-based methods like \code{jackFuncBlock}.
 }
 \examples{
@@ -42,13 +42,13 @@ provides an alternative to block-based methods like \code{jackFuncBlock}.
 #     boo <- boots(x,jfb,99)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Efron, B. (1979). Bootstrap methods: an other look at the jackknife,
 \emph{Ann. Statist.}, 7, 1-26.
 
-Gray, H., Schucany, W. and Watkins, T. (1972). 
+Gray, H., Schucany, W. and Watkins, T. (1972).
 \emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
 
 Quenouille, M.H. (1949). Approximate tests of correlation in time-series,.

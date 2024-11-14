@@ -18,46 +18,46 @@ bopt_circy(
 
 \item{period}{A period of the time series.}
 
-\item{PLT}{(logical) TRUE if the function plots the Mean Square Error (MSE) 
+\item{PLT}{(logical) TRUE if the function plots the Mean Square Error (MSE)
 of the overall mean for various block lengths.}
 
 \item{parameter}{A bopt_circy parameter (look for details).}
 
 \item{method}{A parametor to chose for what kind of bootstrap we whant to compute
-the optimal length of block. If \code{method} = EMBB it will return optimal length 
-for EMBB and CEMBB, if \code{method} = GSBB, it will return the otimal length for 
+the optimal length of block. If \code{method} = EMBB it will return optimal length
+for EMBB and CEMBB, if \code{method} = GSBB, it will return the otimal length for
 GSBB and CGSBB}
 
-\item{plot_range}{A parameter changing the size of the x-axis range in the 
+\item{plot_range}{A parameter changing the size of the x-axis range in the
 plotting. By default plot_range = 10.}
 }
 \value{
-Returns the optimal block length as a numeric value, calculated for the 
+Returns the optimal block length as a numeric value, calculated for the
 given periodically correlated time series.
 }
 \description{
-Calculates the optimal block length for Generalized Seasonal 
-Block Bootstrap (GSBB) 
-and Extension of Moving Block Bootstrap (EMBB) algorithms for periodically 
+Calculates the optimal block length for Generalized Seasonal
+Block Bootstrap (GSBB)
+and Extension of Moving Block Bootstrap (EMBB) algorithms for periodically
 correlated time series.
 }
 \details{
-The possible values of the \code{parameter} argument are: 
-\emph{"mean"}, \emph{"seasonal mean"}. 
-Using \code{parameter= "mean"} we choose the option that we compute  
-The function \code{bopt_circy} computes the optimal block length for bootstrap 
-algorithms suitable for handling periodically correlated (PC) time series. 
-The calculation is based on minimizing the mean square error of the overall 
-mean estimation. The function utilizes the seasonal autocorrelation function (ACF) 
-and other statistical measures to determine the most effective block length 
-for the bootstrap process. If \code{PLT} is set to TRUE, the function also provides 
+The possible values of the \code{parameter} argument are:
+\emph{"mean"}, \emph{"seasonal mean"}.
+Using \code{parameter= "mean"} we choose the option that we compute
+The function \code{bopt_circy} computes the optimal block length for bootstrap
+algorithms suitable for handling periodically correlated (PC) time series.
+The calculation is based on minimizing the mean square error of the overall
+mean estimation. The function utilizes the seasonal autocorrelation function (ACF)
+and other statistical measures to determine the most effective block length
+for the bootstrap process. If \code{PLT} is set to TRUE, the function also provides
 a visual plot of MSE against different block lengths.
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block 
+Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block
 length for periodically correlated time series}. 2022. hal-03472199v2
 }
 \seealso{

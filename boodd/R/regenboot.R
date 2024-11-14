@@ -28,7 +28,7 @@
 #'   chains.
 #'   \item \emph{An approximate regenerative bootstrap} used to bootstrap 
 #'   continuous Markov chains 
-#'   based on a given small set of the form \emph{[s-eps,s+eps]} where \emph{s} 
+#'   based on a given small set of the form \eqn{[s-eps,s+eps]} where \emph{s} 
 #'   is the center and \emph{eps} the radius.
 #' }
 #' 

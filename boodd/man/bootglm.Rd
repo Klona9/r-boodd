@@ -18,19 +18,19 @@ bootglm(model, data, func, B, ...)
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-\code{bootglm} returns an object of class \code{boodd} 
+\code{bootglm} returns an object of class \code{boodd}
 (see \link{class.boodd}).
 }
 \description{
 Parametric bootstrap for generalized linear model.
 }
 \details{
-The parametric bootstrap simply consists in resampling data in the 
-model with estimated parameters. \code{bootglm} uses this principle 
-for generalized linear models conditionally to the explanatory 
+The parametric bootstrap simply consists in resampling data in the
+model with estimated parameters. \code{bootglm} uses this principle
+for generalized linear models conditionally to the explanatory
 variables (see \cite{beran97})
 
-The \code{model} argument must be a model fitted with the \code{\link{lm}} 
+The \code{model} argument must be a model fitted with the \code{\link{lm}}
 or \code{\link{glm}} functions.
 }
 \examples{
@@ -69,10 +69,10 @@ meancounts <- function(data) {mean(data$counts)}
 boo3 <- bootglm(gl,data,meancounts,B)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-[beran97] Beran, R. (1997). \emph{Diagnosing Bootstrap Success}, Annals of 
+Beran, R. (1997). \emph{Diagnosing Bootstrap Success}, Annals of
 the Institute of Statistical Mathematics 49, 1-24.
 }
 \seealso{

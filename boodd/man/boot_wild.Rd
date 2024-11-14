@@ -12,26 +12,26 @@ boot_wild(X, n = length(X), h, kernel, t)
 \item{n}{An integer indicating the sample size used to compute the Fourier transform.
 By default it is the length of \code{X}.}
 
-\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap. 
+\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap.
 By default it is equal \eqn{n^{-2/3}}.}
 
-\item{kernel}{An integer value indicating the kernel type. Use \code{0} 
+\item{kernel}{An integer value indicating the kernel type. Use \code{0}
 for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel.}
 
 \item{t}{An integer specifying the number of bootstrap replicates to generate.}
 }
 \value{
-A matrix where each column contains a bootstrapped replicate of the time series `X`.
+A matrix where each column contains a bootstrapped replicate of the time series \code{X}.
 }
 \description{
-This function performs wild bootstrap resampling by computing Fourier coefficients 
-             for a centered version of the input series \code{X}, estimating spectral densities, and 
-             using these densities to construct bootstrapped time series.
+This function performs wild bootstrap resampling by computing Fourier coefficients
+for a centered version of the input series \code{X}, estimating spectral densities, and
+using these densities to construct bootstrapped time series.
 }
 \details{
-The function centers process \code{X} by subtracting its mean, 
-then computes the Fourier coefficients using 
-the Fast Fourier Transform (FFT). These coefficients are used to compute periodograms, which 
+The function centers process \code{X} by subtracting its mean,
+then computes the Fourier coefficients using
+the Fast Fourier Transform (FFT). These coefficients are used to compute periodograms, which
 are then smoothed using a spectral density estimation method based on the chosen kernel and bandwidth \code{h}.
 Random normal samples are scaled by these smoothed spectral densities to generate bootstrapped replicates.
 }

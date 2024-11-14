@@ -14,21 +14,21 @@ jackVar(x, func, ...)
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func} 
+Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
 is univariate or multivariate. For a function returning a vector of length
- p, the variance-covariance matrix will be of size p x p.
+p, the variance-covariance matrix will be of size p x p.
 }
 \description{
 Estimates the variance of a statistic applied to i.i.d data using the jackknife procedure.
 }
 \details{
-When \code{x} is a vector of length \emph{n} or a matrix with \emph{n} rows, 
-the function \code{func} is applied to \code{x} with each \emph{i}-th element removed, 
-resulting in \deqn{T_{n-1}^{i} = func(x[-i])}. The jackknife variance is computed 
-based on these recalculated statistics and the original statistic \deqn{T_n = func(x)}. 
+When \code{x} is a vector of length \emph{n} or a matrix with \emph{n} rows,
+the function \code{func} is applied to \code{x} with each \emph{i}-th element removed,
+resulting in \deqn{T_{n-1}^{i} = func(x[-i])}. The jackknife variance is computed
+based on these recalculated statistics and the original statistic \deqn{T_n = func(x)}.
 The variance-covariance matrix is calculated according to the jackknife formula.
 
-This method is used to estimate the variance of a statistic that is potentially 
+This method is used to estimate the variance of a statistic that is potentially
 biased due to the finite sample size.
 }
 \examples{
@@ -45,22 +45,22 @@ biased due to the finite sample size.
 # jackVar(x, funca, 3)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), 
-\emph{Bootstrap for Dependent Data, with an R package} 
+Patrice Bertail and Anna Dudek (2020),
+\emph{Bootstrap for Dependent Data, with an R package}
 (by Bernard Desgraupes and Karolina Marek).
 
-Efron, B. (1979). Bootstrap methods: another look at the jackknife, 
+Efron, B. (1979). Bootstrap methods: another look at the jackknife,
 \emph{Ann. Statist.}, 7, 1-26.
 
-Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}. 
+Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}.
 Marcel Dekker, New York.
 
-Quenouille, M.H. (1949). Approximate tests of correlation in time-series, 
-\emph{J. Roy. Statist. Soc., Ser. B}, 
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
+\emph{J. Roy. Statist. Soc., Ser. B},
 11, 68-84.
 }
 \seealso{
-\code{\link{regenboot}}, 
+\code{\link{regenboot}},
 \code{\link{blockboot}}
 }
 \keyword{estimation,}

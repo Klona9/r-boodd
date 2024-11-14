@@ -32,7 +32,7 @@ variance is given by:
 \deqn{v = \frac{\alpha(1 - \alpha)}{fhat_{bandwidth}(qa)^2}}
 where
 \itemize{
-  \item \eqn{fhat_{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
+\item \eqn{fhat_{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
 }
 
 The argument \code{alpha} can be a scalar or a vector of probabilities.
@@ -43,7 +43,7 @@ variance is given by:
 \deqn{v = \frac{\alpha(1 - \alpha)}{\hat{bandwidth}(qa)^2}}
 where
 \itemize{
-  \item \eqn{\hat{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
+\item \eqn{\hat{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
 }
 
 The argument \code{alpha} can be a scalar or a vector of probabilities.

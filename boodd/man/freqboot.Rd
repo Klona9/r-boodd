@@ -11,31 +11,31 @@ freqboot(x, XI, g, B, kernel = "normal", bandwidth)
 
 \item{XI}{A list of functions defined on the interval \eqn{[0, \pi]}.}
 
-\item{g}{A numeric function accepting \code{length(XI)} arguments, used to compute 
+\item{g}{A numeric function accepting \code{length(XI)} arguments, used to compute
 the statistic of interest.}
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{kernel}{A character string specifying the smoothing kernel. The valid values 
+\item{kernel}{A character string specifying the smoothing kernel. The valid values
 are normal (default), epanechnikov, and box.}
 
-\item{bandwidth}{The kernel bandwidth smoothing parameter. If unspecified, an optimal 
+\item{bandwidth}{The kernel bandwidth smoothing parameter. If unspecified, an optimal
 value is computed.}
 }
 \value{
-Returns an object of class \code{boodd}, which contains the bootstrap results and 
+Returns an object of class \code{boodd}, which contains the bootstrap results and
 additional attributes.
 }
 \description{
 Implements the Frequency Domain Bootstrap (FDB) for time series data.
 }
 \details{
-The input series \code{x} is assumed to be a sample from a real-valued, zero-mean, 
-stationary time series. The \code{XI} argument consists of functions \eqn{\xi_i} used 
-to define a linear functional. The statistic \eqn{T(f)} computed by the bootstrap is 
-\eqn{g(A(\xi,f))}, where \eqn{A(\xi,f)} is a functional of the spectral density. 
-The spectral density is estimated by smoothing the periodogram of the series, with 
-the smoothing kernel specified by \code{kernel} and the smoothing parameter 
+The input series \code{x} is assumed to be a sample from a real-valued, zero-mean,
+stationary time series. The \code{XI} argument consists of functions \eqn{\xi_i} used
+to define a linear functional. The statistic \eqn{T(f)} computed by the bootstrap is
+\eqn{g(A(\xi,f))}, where \eqn{A(\xi,f)} is a functional of the spectral density.
+The spectral density is estimated by smoothing the periodogram of the series, with
+the smoothing kernel specified by \code{kernel} and the smoothing parameter
 \code{bandwidth}.
 }
 \examples{
@@ -50,7 +50,7 @@ g <- function(x,y) {return(x/y)}
 freqboot(x,XI,g,B,"normal")
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 P. Bertail and A.E. Dudek (2021). Consistency of the Frequency Domain

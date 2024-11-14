@@ -15,33 +15,33 @@ regenboot(x, func, B, ..., atom, small = NULL, s = median(x), plotIt = FALSE)
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{atom}{Either a real number or a string denoting the atom used to cut 
+\item{atom}{Either a real number or a string denoting the atom used to cut
 finite state Markov chains.}
 
 \item{small}{Optional, an object of class \code{smallEnsemble}.}
 
 \item{s}{A real number representing the center of the small ensemble.}
 
-\item{plotIt}{(logical) TRUE if the function returns a plot of the optimal 
+\item{plotIt}{(logical) TRUE if the function returns a plot of the optimal
 value of epsilon.}
 }
 \value{
 returns an object of class \code{boodd} (see \link{class.boodd}).
 }
 \description{
-Performs regenerative bootstrap on a Markov chain, either in the atomic case 
-             or an approximate regenerative bootstrap in the general Harris case.
+Performs regenerative bootstrap on a Markov chain, either in the atomic case
+or an approximate regenerative bootstrap in the general Harris case.
 }
 \details{
-This function \code{regenboot} implements two different kinds of 
+This function \code{regenboot} implements two different kinds of
 regenerative bootstrap:
 \itemize{
-  \item \emph{A regenerative atomic bootstrap} used for finite state Markov 
-  chains.
-  \item \emph{An approximate regenerative bootstrap} used to bootstrap 
-  continuous Markov chains 
-  based on a given small set of the form \emph{[s-eps,s+eps]} where \emph{s} 
-  is the center and \emph{eps} the radius.
+\item \emph{A regenerative atomic bootstrap} used for finite state Markov
+chains.
+\item \emph{An approximate regenerative bootstrap} used to bootstrap
+continuous Markov chains
+based on a given small set of the form \eqn{[s-eps,s+eps]} where \emph{s}
+is the center and \emph{eps} the radius.
 }
 
 One must specify either the \code{atom} argument or the \code{small}
@@ -92,15 +92,15 @@ user. The optimal \emph{h} is automatically computed inside the function
 #}
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
-  Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
+Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
 
 P. Bertail and S. Clémençon.
 \emph{Regeneration-based statistics for Harris recurrent
-  Markov chains}, pages 1--54.
+Markov chains}, pages 1--54.
 Number 187 in Lecture notes in Statistics. Springer.
 
 Radulović, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.

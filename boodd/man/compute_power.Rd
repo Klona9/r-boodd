@@ -7,10 +7,10 @@
 compute_power(null_dist, alt_dist, alpha)
 }
 \arguments{
-\item{null_dist}{A numeric vector representing the distribution under the 
+\item{null_dist}{A numeric vector representing the distribution under the
 null hypothesis.}
 
-\item{alt_dist}{A numeric vector representing the distribution under an 
+\item{alt_dist}{A numeric vector representing the distribution under an
 alternative hypothesis.}
 
 \item{alpha}{The significance level of the test (type I error rate).}
@@ -19,16 +19,16 @@ alternative hypothesis.}
 A numeric value representing the power of the test.
 }
 \description{
-This function computes the power of a statistical test given 
-the distributions under the null and alternative hypotheses and a specified 
+This function computes the power of a statistical test given
+the distributions under the null and alternative hypotheses and a specified
 significance level.
 }
 \details{
-The function calculates the proportion of the alternative 
+The function calculates the proportion of the alternative
 distribution that falls beyond the critical values of the null distribution,
- defined by the significance level \code{alpha}. This proportion represents the 
- power of the test, or the probability of correctly rejecting the null 
- hypothesis when the alternative hypothesis is true.
+defined by the significance level \code{alpha}. This proportion represents the
+power of the test, or the probability of correctly rejecting the null
+hypothesis when the alternative hypothesis is true.
 }
 \examples{
 # Example: Computing the power of a test
@@ -43,7 +43,7 @@ test_power <- compute_power(null_dist, alt_dist, alpha)
 print(test_power)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

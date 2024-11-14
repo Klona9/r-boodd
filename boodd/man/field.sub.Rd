@@ -9,7 +9,7 @@ field.sub(arr, func, length.block, ...)
 \arguments{
 \item{arr}{A multidimensional array representing the discrete random field.}
 
-\item{func}{A function to apply to each subsample. 
+\item{func}{A function to apply to each subsample.
 The function should accept the subsample as input and return a vector.}
 
 \item{length.block}{A scalar or vector specifying the block lengths for subsampling.
@@ -18,23 +18,23 @@ If a scalar is provided, the same block length is used for all dimensions}
 \item{...}{An optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a matrix or vector, depending on the output of the \code{func} 
-function. Each row in the matrix 
+Returns a matrix or vector, depending on the output of the \code{func}
+function. Each row in the matrix
 corresponds to the result of applying \code{func} to a subsample.
 }
 \description{
 Performs subsampling on a multidimensional array representing a
- discrete random field. 
-This function applies a specified function to each subsample, which is 
+discrete random field.
+This function applies a specified function to each subsample, which is
 defined by the block lengths.
 }
 \details{
-The \code{field.sub} function is designed for subsampling in multidimensional arrays. 
-The \code{length.block} argument defines the size of each subsample. If \code{length.block} 
-is a scalar, 
-it applies uniformly across all dimensions of the array. Otherwise, it must 
-be a vector with a length equal to the number of dimensions in \code{arr}. 
-The function \code{func} is applied to each subsample, 
+The \code{field.sub} function is designed for subsampling in multidimensional arrays.
+The \code{length.block} argument defines the size of each subsample. If \code{length.block}
+is a scalar,
+it applies uniformly across all dimensions of the array. Otherwise, it must
+be a vector with a length equal to the number of dimensions in \code{arr}.
+The function \code{func} is applied to each subsample,
 and the results are returned in a matrix or vector, depending on the output of \code{func}.
 }
 \examples{
@@ -54,7 +54,7 @@ and the results are returned in a matrix or vector, depending on the output of \
 #}
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

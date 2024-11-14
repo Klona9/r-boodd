@@ -24,10 +24,10 @@ By default it is the length of \code{X}.}
 
 \item{func}{A function to be applied to each column of the TFT bootstrap samples.}
 
-\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap. 
+\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap.
 By default it is equal \eqn{n^{-2/3}}.}
 
-\item{kernel}{An integer value indicating the kernel type. Use \code{0} 
+\item{kernel}{An integer value indicating the kernel type. Use \code{0}
 for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel.}
 
 \item{B}{An integer indicating the number of bootstrap replications.}
@@ -36,24 +36,26 @@ for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnik
 \code{"local"} for local bootstrap, \code{"wild"} for wild bootstrap, and \code{"res"} for residual bootstrap.}
 }
 \value{
-A list of class `"boodd"` with elements:
+A list of class \code{"boodd"} with elements:
 \describe{
-  \item{s}{A matrix where each column contains the result of applying `func` to a bootstrap sample.}
-  \item{Tn}{The result of applying `func` to the original data `X`.}
+\item{s}{A matrix where each column contains the result of applying \code{func} to a bootstrap sample.}
+\item{Tn}{The result of applying \code{func} to the original data \code{X}.}
 }
 }
 \description{
 This function implements the TFT bootstrap for time series data.
 The TFT bootsrat are generated bootstrap samples based on the method
- provided by \code{option} parameter.
+provided by \code{option} parameter.
 }
 \details{
-The function performes TFT bootstrap. It generate boostrat samples, then computes 
-the specified function, `func`, on each bootstrap replicate. Depending on the `option`, different bootstrap 
+The function performes TFT bootstrap. It generate boostrat samples, then computes
+the specified function, \code{func}, on each bootstrap replicate. Depending on the \code{option}, different bootstrap
 methods are used to construct bootstrap samples:
-* `"local"` - local bootstrap.
-* `"wild"`-  wild bootstrap.
-* `"res"` - residual bootstrap.
+\itemize{
+\item \code{"local"} - local bootstrap.
+\item \code{"wild"}-  wild bootstrap.
+\item \code{"res"} - residual bootstrap.
+}
 }
 \examples{
 n=2000

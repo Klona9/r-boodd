@@ -11,27 +11,27 @@ jackVarBlock(x, func, length.block, ...)
 
 \item{func}{The function to apply to each sample for calculating the statistic.}
 
-\item{length.block}{An integer or a vector of integers specifying the block 
+\item{length.block}{An integer or a vector of integers specifying the block
 lengths for the jackknife procedure.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func} 
-is univariate or multivariate. For a function returning a vector of length 
+Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
+is univariate or multivariate. For a function returning a vector of length
 p, the variance-covariance matrix will be of size p x p.
 }
 \description{
-Estimates the variance of a statistic applied to a vector or a matrix 
+Estimates the variance of a statistic applied to a vector or a matrix
 using a block jackknife procedure.
 }
 \details{
-The \code{jackVarBlock} function extends the jackknife variance estimation to block data. 
-The data \code{x} is divided into blocks of length \code{length.block}, and the function \code{func} 
-is applied to the data with each block removed in turn. This approach is particularly useful 
+The \code{jackVarBlock} function extends the jackknife variance estimation to block data.
+The data \code{x} is divided into blocks of length \code{length.block}, and the function \code{func}
+is applied to the data with each block removed in turn. This approach is particularly useful
 for dependent data, where traditional jackknife methods may not be appropriate.
 
-The variance-covariance matrix is calculated based on these recalculated statistics and the 
+The variance-covariance matrix is calculated based on these recalculated statistics and the
 original statistic \deqn{T_n = func(x),} using the block jackknife formula.
 }
 \examples{
@@ -42,22 +42,22 @@ original statistic \deqn{T_n = func(x),} using the block jackknife formula.
 # V1 <- jackVarBlock(x, mean, length.block)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), 
-\emph{Bootstrap for Dependent Data, with an R package} 
+Patrice Bertail and Anna Dudek (2020),
+\emph{Bootstrap for Dependent Data, with an R package}
 (by Bernard Desgraupes and Karolina Marek).
 
-Efron, B. (1979). Bootstrap methods: another look at the jackknife, 
+Efron, B. (1979). Bootstrap methods: another look at the jackknife,
 \emph{Ann. Statist.}, 7, 1-26.
 
-Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}. 
+Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}.
 Marcel Dekker, New York.
 
-Quenouille, M.H. (1949). Approximate tests of correlation in time-series, 
-\emph{J. Roy. Statist. Soc., Ser. B}, 
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
+\emph{J. Roy. Statist. Soc., Ser. B},
 11, 68-84.
 }
 \seealso{
-\code{\link{regenboot}}, 
+\code{\link{regenboot}},
 \code{\link{blockboot}}
 }
 \keyword{blocks}

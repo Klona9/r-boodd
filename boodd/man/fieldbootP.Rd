@@ -11,20 +11,20 @@ fieldbootP(
 )
 }
 \arguments{
-\item{arr}{The data array, a multidimensional array representing the discrete 
+\item{arr}{The data array, a multidimensional array representing the discrete
 random field.}
 
 \item{length.block}{A scalar or a vector of block lengths for the bootstrap.}
 
-\item{method}{The method for array reconstruction, either \code{movingblock}, 
+\item{method}{The method for array reconstruction, either \code{movingblock},
 \code{nonoverlapping}, or \code{circular}. Default is \code{movingblock}.}
 }
 \value{
 Returns a bootstrap sample of given \code{arr}.
 }
 \description{
-Function returns a bootstrap sample of the random field using 
-various block bootstrap methods such as Moving Block, Circular Block, or 
+Function returns a bootstrap sample of the random field using
+various block bootstrap methods such as Moving Block, Circular Block, or
 Nonoverlapping Block Bootstrap.
 }
 \details{
@@ -42,20 +42,20 @@ print(res)
 }
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-P. Bertail, D. N. Politis, N. Rhomari (2000). Subsampling continuous 
-parameter random fields and a Bernstein inequality,  \emph{Statistics}, 
+P. Bertail, D. N. Politis, N. Rhomari (2000). Subsampling continuous
+parameter random fields and a Bernstein inequality,  \emph{Statistics},
 33(4), 367-392.
 
-D.J. Nordman, S.N. Lahiri (2004). On optimal spatial subsample size for 
+D.J. Nordman, S.N. Lahiri (2004). On optimal spatial subsample size for
 variance estimation, \emph{The Annals of Statistics}, 32(5), 1981-2027.
 
-D.N.Politis, J.P.Romano (1993). Nonparametric Resampling for Homogeneous 
+D.N.Politis, J.P.Romano (1993). Nonparametric Resampling for Homogeneous
 Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, 47(2),   301-328.
 
-D.N.Politis, J.P.Romano (1994). Large Sample Confidence Regions Based on 
+D.N.Politis, J.P.Romano (1994). Large Sample Confidence Regions Based on
 Subsamples under Minimal Assumptions,  \emph{Ann. Statist.}, 22(4), 2031-2050.
 }
 \seealso{

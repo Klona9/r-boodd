@@ -10,16 +10,16 @@ para.boot(X, func, rdist, param, B = 999, ...)
 \item{X}{The numeric vector of the observed data.}
 
 \item{func}{The function, which is a statistic of interest to be bootstrapped.
-It should returns a vector of size `p >= 1`.}
+It should returns a vector of size \code{p >= 1}.}
 
-\item{rdist}{A parametric distribution generator that produces bootstrap data based on `n` 
+\item{rdist}{A parametric distribution generator that produces bootstrap data based on \code{n}
 (size of data) and `\code{param} (distribution parameters).}
 
 \item{param}{Numeric vector. Values of parameters used to generate the bootstrap data. These can be:
-
-  - the true parameter values for Monte Carlo approximation of the true distribution, or
-
-  - estimated parameters, typically obtained by the maximum likelihood estimation (MLE) method.}
+\itemize{
+\item the true parameter values for Monte Carlo approximation of the true distribution, or
+\item estimated parameters, typically obtained by the maximum likelihood estimation (MLE) method.
+}}
 
 \item{B}{Number of bootstrap replications. Default is 999.}
 
@@ -27,27 +27,29 @@ It should returns a vector of size `p >= 1`.}
 }
 \value{
 A \code{boodd} object containing:
-  - \code{s}: Matrix of bootstrap replicates of \code{func}, with dimensions \code{B x p}.
-  - \code{Tn}: Vector of \code{func} evaluated on the original data \code{X}.
+\itemize{
+\item \code{s}: Matrix of bootstrap replicates of \code{func}, with dimensions \code{B x p}.
+\item \code{Tn}: Vector of \code{func} evaluated on the original data \code{X}.
+}
 }
 \description{
-It is a flexible function for bootstrapping a specified statistical 
-function \code{func} using a parametric distribution \code{rdist} generated 
+It is a flexible function for bootstrapping a specified statistical
+function \code{func} using a parametric distribution \code{rdist} generated
 with estimated parameters \code{param}. The function returns a \code{boodd}
- object containing the values of the function over all bootstrap samples and
-  the statistic computed over the original sample.
+object containing the values of the function over all bootstrap samples and
+the statistic computed over the original sample.
 }
 \details{
-Function performs a parametric bootstrap, a technique that resamples 
+Function performs a parametric bootstrap, a technique that resamples
 data based on an assumed distribution rather than resampling the original data directly.
- This function generates bootstrap samples by simulating from a parametric distribution
- \code{rdist} with parameters \code{param} (either true or estimated).
+This function generates bootstrap samples by simulating from a parametric distribution
+\code{rdist} with parameters \code{param} (either true or estimated).
 
 The function \code{func} is computed on each bootstrap sample, generating a d
-istribution of the statistic of interest across \code{B} replications. 
-The resulting \code{boodd} object includes the computed statistic over the 
+istribution of the statistic of interest across \code{B} replications.
+The resulting \code{boodd} object includes the computed statistic over the
 original data (\code{Tn}) and a matrix \code{s} containing the statistic values
- across bootstrap samples.
+across bootstrap samples.
 }
 \examples{
 # some example

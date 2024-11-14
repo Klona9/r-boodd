@@ -18,31 +18,31 @@ boot_dist(
 
 \item{comp}{The index of the component of the vector to be plotted or analyzed.}
 
-\item{PLT}{(logical) TRUE if the function plots the distribution, 
+\item{PLT}{(logical) TRUE if the function plots the distribution,
 otherwise it returns only the computed distribution.}
 
-\item{nn}{(logical) TRUE if a normal approximation is superimposed 
+\item{nn}{(logical) TRUE if a normal approximation is superimposed
 on the histogram.}
 
 \item{recenter}{(logical) TRUE if  the data is recentered.}
 
-\item{return_values}{(logical) TRUE if we want, that function return the vales 
+\item{return_values}{(logical) TRUE if we want, that function return the vales
 obtained using \code{boot_dist}.}
 }
 \value{
-A numeric vector representing the rescaled and optionally recentered 
-        bootstrap distribution of the selected component.
+A numeric vector representing the rescaled and optionally recentered
+bootstrap distribution of the selected component.
 }
 \description{
 This function computes the rescaled and recentered bootstrap
- distribution from a given bootstrap object. It optionally plots this 
- distribution and superimposes a normal approximation for comparison.
+distribution from a given bootstrap object. It optionally plots this
+distribution and superimposes a normal approximation for comparison.
 }
 \details{
-The function adjusts the bootstrap samples based on the \code{recenter} 
-parameter and computes a standardized version of the selected component of 
-the bootstrap samples. If \code{PLT} is \code{TRUE}, it generates a histogram of the 
-standardized distribution with optional normal approximation overlay if \code{nn} 
+The function adjusts the bootstrap samples based on the \code{recenter}
+parameter and computes a standardized version of the selected component of
+the bootstrap samples. If \code{PLT} is \code{TRUE}, it generates a histogram of the
+standardized distribution with optional normal approximation overlay if \code{nn}
 is \code{TRUE}.
 }
 \examples{
@@ -75,7 +75,7 @@ is \code{TRUE}.
 #}
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

@@ -21,34 +21,34 @@ blockboot.seasonal(
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{length.block}{The length of the blocks ; 
+\item{length.block}{The length of the blocks ;
 if NULL, a default value is used based on the time series period.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{method}{The bootstrap method to use; can be "GSBB" for Generalized Seasonal 
+\item{method}{The bootstrap method to use; can be "GSBB" for Generalized Seasonal
 Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.}
 
 \item{d}{The length of the seasonal period in the time series.}
 }
 \value{
-An object of class \code{boodd} containing the results of the bootstrap 
-        procedure and the statistic computed by the \code{func} function.
+An object of class \code{boodd} containing the results of the bootstrap
+procedure and the statistic computed by the \code{func} function.
 }
 \description{
-Applies generalized block bootstrap methods, including the Generalized Seasonal Block 
-Bootstrap (GSBB) and the Circular Generalized Seasonal Block Bootstrap (CGSBB), to 
+Applies generalized block bootstrap methods, including the Generalized Seasonal Block
+Bootstrap (GSBB) and the Circular Generalized Seasonal Block Bootstrap (CGSBB), to
 periodically correlated (PC) processes in time series analysis.
 }
 \details{
-This function is designed to handle the bootstrapping of time series data 
-that exhibit periodic correlation. It allows the use of two methods: 
-GSBB, which is based on moving blocks, and CGSBB, which utilizes a circular 
-approach. The function selects blocks of data with a specified length and 
+This function is designed to handle the bootstrapping of time series data
+that exhibit periodic correlation. It allows the use of two methods:
+GSBB, which is based on moving blocks, and CGSBB, which utilizes a circular
+approach. The function selects blocks of data with a specified length and
 applies the user-defined function to each bootstrap sample.
 
-The function adapts to the seasonal structure of the data, making it suitable 
-for time series with inherent periodicity. The choice between GSBB and CGSBB 
+The function adapts to the seasonal structure of the data, making it suitable
+for time series with inherent periodicity. The choice between GSBB and CGSBB
 methods can be made based on the specific characteristics of the time series.
 }
 \examples{
@@ -59,10 +59,10 @@ result <- blockboot.seasonal(ts_data, mean, B = 100, length.block = block_length
  d = period_length, method = "GSBB")
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block 
+Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block
 length for periodically correlated time series}. 2022. hal-03472199v2
 }
 \seealso{

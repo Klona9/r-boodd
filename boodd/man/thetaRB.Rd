@@ -13,17 +13,17 @@ thetaRB(X, ato)
 function to segment the data into blocks.}
 }
 \value{
-A numeric vector, `thetaB`, representing the extremal index at various quantile thresholds.
+A numeric vector, \code{thetaB}, representing the extremal index at various quantile thresholds.
 }
 \description{
-his function divides the input dataset into blocks for an 
+his function divides the input dataset into blocks for an
 atomic Markov chain and calculates the extremal index using quantile-based thresholds.
 }
 \details{
-The function uses \code{GetBlocks} to divide \code{X} into blocks 
-according to the atomic criterion provided by \code{ato}. 
-High quantiles from \code{X} are generated and used as thresholds to compute 
-statistics on each block, including sub-maximums 
+The function uses \code{GetBlocks} to divide \code{X} into blocks
+according to the atomic criterion provided by \code{ato}.
+High quantiles from \code{X} are generated and used as thresholds to compute
+statistics on each block, including sub-maximums
 and block indices. These statistics are then used to calculate the extremal index
 , a measure of extreme value clustering, across the blocks.
 }

@@ -19,37 +19,37 @@ tboot_dist(
 
 \item{comp}{The index of the component of the vector to be plotted or analyzed.}
 
-\item{PLT}{(logical) TRUE if the function plots the t-bootstrap 
+\item{PLT}{(logical) TRUE if the function plots the t-bootstrap
 distribution, otherwise it only returns the computed distribution.}
 
-\item{nn}{(logical) TRUE if a normal approximation is superimposed 
+\item{nn}{(logical) TRUE if a normal approximation is superimposed
 on the histogram.}
 
 \item{recenter}{(logical) TRUE if the data is recentered.}
 
-\item{return_values}{(logical) TRUE if we want, that function return the vales 
+\item{return_values}{(logical) TRUE if we want, that function return the vales
 obtained using \code{tboot_dist}.}
 
 \item{...}{A additional arguments which can be used to obtain better plot.}
 }
 \value{
-Returns a numeric vector representing the t-bootstrap distribution of 
-        the selected component.
+Returns a numeric vector representing the t-bootstrap distribution of
+the selected component.
 }
 \description{
-Computes and plots the t-bootstrap distribution of a statistic when an estimator of 
-the variance is available. This function is useful for assessing the distribution of 
+Computes and plots the t-bootstrap distribution of a statistic when an estimator of
+the variance is available. This function is useful for assessing the distribution of
 bootstrap estimates, particularly when comparing them to a normal approximation.
 }
 \details{
-The \code{tboot_dist} function is designed to work with bootstrap samples that 
-include estimates of both the parameter of interest and its variance. 
-The function calculates a standardized version of the bootstrap estimates 
+The \code{tboot_dist} function is designed to work with bootstrap samples that
+include estimates of both the parameter of interest and its variance.
+The function calculates a standardized version of the bootstrap estimates
 (the t-bootstrap distribution) and optionally plots this distribution.
 
-If \code{PLT} is TRUE, the function generates a histogram of the t-bootstrap 
-distribution with optional normal approximation overlay if \code{nn} is TRUE. 
-The \code{recenter} parameter controls whether the distribution is centered 
+If \code{PLT} is TRUE, the function generates a histogram of the t-bootstrap
+distribution with optional normal approximation overlay if \code{nn} is TRUE.
+The \code{recenter} parameter controls whether the distribution is centered
 around the mean of the bootstrap samples.
 }
 \examples{
@@ -80,7 +80,7 @@ around the mean of the bootstrap samples.
 #}
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

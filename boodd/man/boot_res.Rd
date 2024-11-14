@@ -12,10 +12,10 @@ boot_res(X, n = length(X), h, kernel, t)
 \item{n}{An integer indicating the sample size used to compute the Fourier transform.
 By default it is the length of \code{X}.}
 
-\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap. 
+\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap.
 By default it is equal \eqn{n^{-2/3}}.}
 
-\item{kernel}{An integer value indicating the kernel type. Use \code{0} 
+\item{kernel}{An integer value indicating the kernel type. Use \code{0}
 for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel.}
 
 \item{t}{An integer specifying the number of bootstrap replicates to generate.}
@@ -24,12 +24,12 @@ for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnik
 A matrix where each column contains a bootstrap replicate of the time series \code{X}.
 }
 \description{
-TThis function generates standardized residual bootstrap replicates by transforming 
-             Fourier coefficients of \code{X}, estimating the spectral density, and resampling.
+TThis function generates standardized residual bootstrap replicates by transforming
+Fourier coefficients of \code{X}, estimating the spectral density, and resampling.
 }
 \details{
-The function first centers \code{X} and calculates its Fourier coefficients. It then estimates 
-the spectral density using \code{sdens_est} and standardizes the residuals accordingly. These 
+The function first centers \code{X} and calculates its Fourier coefficients. It then estimates
+the spectral density using \code{sdens_est} and standardizes the residuals accordingly. These
 standardized residuals are resampled with replacement to create bootstrap replicates.
 }
 \examples{

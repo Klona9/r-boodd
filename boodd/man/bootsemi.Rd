@@ -43,7 +43,7 @@ FALSE.}
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-\code{bootsemi} returns an object of class \code{boodd} 
+\code{bootsemi} returns an object of class \code{boodd}
 (see \link{class.boodd}).
 }
 \description{
@@ -56,20 +56,20 @@ The default basic models currently supported are : \emph{ARIMA} and \emph{GARCH}
 The argument \code{params} specifies the parameters of the chosen model. In
 the case of \emph{ARIMA}, it is a vector of the form \emph{c(p,q)} or
 \emph{c(p,d,q)}. In the case of \emph{GARCH}, it is a vector of the form
-\emph{c(q)} or \emph{c(p,q)} corresponding to an \emph{ARCH(q)} or 
+\emph{c(q)} or \emph{c(p,q)} corresponding to an \emph{ARCH(q)} or
 \emph{GARCH(p,q)} model respectively.
 
 Alternatively, one can specify two functions in the \code{model.fit}  and
-\code{model.sim} arguments. They are used to implement a generic bootstrap. The 
+\code{model.sim} arguments. They are used to implement a generic bootstrap. The
 \code{model.fit} function has the following prototype:
-  \preformatted{
+\preformatted{
     model.fit(x,params)
   }
 It receives the \code{params} argument specified in the \code{bootsemi} function.
 It should return an object describing the model (typically a list
 containing all the necessary components for the model). The
 \code{model.sim} function has the following prototype:
-  \preformatted{
+\preformatted{
     model.sim(model,innovations,params)
   }
 The \code{innovations} argument is a resampled vector of centered residuals.
@@ -117,11 +117,11 @@ plot(boo1)
 }
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
- Bootstrap}, Chapman and Hall.
+Bootstrap}, Chapman and Hall.
 }
 \seealso{
 \code{\link{boots}},

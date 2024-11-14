@@ -7,7 +7,7 @@
 smallEnsemble(s, eps, delta, trans)
 }
 \arguments{
-\item{s}{The middle point of the small set, typically the median of the observed 
+\item{s}{The middle point of the small set, typically the median of the observed
 data.}
 
 \item{eps}{The value of epsilon, specifying the width of the small set.}
@@ -17,21 +17,21 @@ data.}
 \item{trans}{The transition kernel of the Markov chain.}
 }
 \value{
-Returns an object of class \code{smallEnsemble}, containing the specified 
-        parameters for the small set and the transition kernel.
+Returns an object of class \code{smallEnsemble}, containing the specified
+parameters for the small set and the transition kernel.
 }
 \description{
-Creates an object of class \code{smallEnsemble}, typically used in regenerative 
-bootstrap methods for Markov chains. This function allows manual specification 
+Creates an object of class \code{smallEnsemble}, typically used in regenerative
+bootstrap methods for Markov chains. This function allows manual specification
 of parameters for the small ensemble.
 }
 \details{
-The \code{smallEnsemble} object is used in regenerative bootstrap methods, particularly 
-in the context of Markov chains. It defines a small set, characterized by a central 
+The \code{smallEnsemble} object is used in regenerative bootstrap methods, particularly
+in the context of Markov chains. It defines a small set, characterized by a central
 point \code{s}, a width \code{eps}, and a regenerative property parameter \code{delta}.
 The \code{trans} parameter specifies the transition kernel for the Markov chain.
 
-This function is useful for users who wish to manually specify the parameters 
+This function is useful for users who wish to manually specify the parameters
 of the small set, as opposed to using automated methods like \code{findBestEpsilon}.
 }
 \examples{
@@ -48,7 +48,7 @@ small_ensemble <- smallEnsemble(s, eps, delta, trans)
 
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

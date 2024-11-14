@@ -16,20 +16,20 @@ per_boo(x, B, taper0 = 0)
 \value{
 A list containing:
 \itemize{
-  \item `obj`: A list with class "boodd" containing the bootstrap periodograms.
-  \item `freqs`: A vector of Fourier frequencies used in periodogram estimation.
+\item \code{obj}: A list with class "boodd" containing the bootstrap periodograms.
+\item \code{freqs}: A vector of Fourier frequencies used in periodogram estimation.
 }
 }
 \description{
-Computes periodograms at Fourier frequencies for a time series, smooths 
-             the periodogram to estimate the spectral density, and creates bootstrap 
-             periodogram samples.
+Computes periodograms at Fourier frequencies for a time series, smooths
+the periodogram to estimate the spectral density, and creates bootstrap
+periodogram samples.
 }
 \details{
-The function first centers the input time series and calculates its periodogram 
-at Fourier frequencies using \code{spec.pgram}. Spectral density is then estimated by applying 
-a kernel smoother to the periodogram values, with the smoothing bandwidth computed as 
-\eqn{sd(x) * n^(-1/3)}. Bootstrap resampling is then performed by creating resamples 
+The function first centers the input time series and calculates its periodogram
+at Fourier frequencies using \code{spec.pgram}. Spectral density is then estimated by applying
+a kernel smoother to the periodogram values, with the smoothing bandwidth computed as
+\eqn{sd(x) * n^(-1/3)}. Bootstrap resampling is then performed by creating resamples
 of standardized residuals from the spectral density estimation.
 }
 \examples{

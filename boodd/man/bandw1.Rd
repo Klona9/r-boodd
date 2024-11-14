@@ -13,12 +13,12 @@ bandw1(y)
 A value of the optimal bandwidth.
 }
 \description{
-The function compute the bandwidth for the process using the 
+The function compute the bandwidth for the process using the
 Silverman's rule.
 }
 \details{
 The function compute the optimal bandwidth of the given process \code{y}
-using the following formula: 
+using the following formula:
 \deqn{h=0.9An^{-1,5},}
 where \eqn{An=\min{sample standard deviation, (sample interquartile range)/1.34}}.
 }

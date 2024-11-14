@@ -26,31 +26,31 @@ A numeric vector of length n.
 Simulates a zero-inflated Poisson distributed (ZI)-INAR(p) process.
 }
 \details{
-The ZI-INAR process is defined by the equation 
-\deqn{Y_t=\sum_{i=1}^p \alpha_i\circ Y_{t-i} +V_t, \qquad t\in \mathbb{Z},}, 
+The ZI-INAR process is defined by the equation
+\deqn{Y_t=\sum_{i=1}^p \alpha_i\circ Y_{t-i} +V_t, \qquad t\in \mathbb{Z},},
 where the so colled thinning operator is defined as \deqn{\alpha\circ Y=\sum_{i=1}^Y Z_i,}
- where \eqn{\{Z_i\}_{i\in \mathcal{Z}}} is an i.i.d. sequence of random 
- variables with Bernoulli distribution with parameter \eqn{\alpha}, and 
- independent of \eqn{Y}. Additionally, \eqn{\{V_t\}_{t\in \mathcal{Z}}}
-  is an i.i.d. non-negative and integer valued sequence of random variables,
-   defined as innovations and \eqn{\alpha_i\in[0,1]} for \eqn{i\in 1,\dots,p}.
-   
-   Let \eqn{V} be a non-negative discrete random variable with parameters 
-   \eqn{\pi} and \eqn{\lambda}. We said that \eqn{V} follows a zero-inflated 
-   distribution and we denote it by \eqn{V\sim ZI(\pi,\lambda)}, if it can be express as 
+where \eqn{\{Z_i\}_{i\in \mathcal{Z}}} is an i.i.d. sequence of random
+variables with Bernoulli distribution with parameter \eqn{\alpha}, and
+independent of \eqn{Y}. Additionally, \eqn{\{V_t\}_{t\in \mathcal{Z}}}
+is an i.i.d. non-negative and integer valued sequence of random variables,
+defined as innovations and \eqn{\alpha_i\in[0,1]} for \eqn{i\in 1,\dots,p}.
+
+Let \eqn{V} be a non-negative discrete random variable with parameters
+\eqn{\pi} and \eqn{\lambda}. We said that \eqn{V} follows a zero-inflated
+distribution and we denote it by \eqn{V\sim ZI(\pi,\lambda)}, if it can be express as
 \deqn{V=BU,\qquad \text{with }\qquad B \perp U,}
-where \eqn{B} has a Bernoulli distribution with mean \eqn{1-\pi}, 
+where \eqn{B} has a Bernoulli distribution with mean \eqn{1-\pi},
 for \eqn{\pi\in[0,1)} and U is a non-negative discrete valued random
- variable with finite variance and parameter vector \eqn{\lambda}. 
- We consider the zero-inflated Poisson distribution (ZI-INAR(p)), 
- when \eqn{U} has a Poisson distribution with mean \eqn{\lambda},
-  and we will label it as \eqn{\sim ZIP(\pi,\lambda)}.
+variable with finite variance and parameter vector \eqn{\lambda}.
+We consider the zero-inflated Poisson distribution (ZI-INAR(p)),
+when \eqn{U} has a Poisson distribution with mean \eqn{\lambda},
+and we will label it as \eqn{\sim ZIP(\pi,\lambda)}.
 }
 \examples{
 X = zi_inar_process(70, 2, c(0.1,0.1), Y = 1, pi = 0.2, lamb = 0.7)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Patrice Bertail, Aldo Medina-Garay, Francyelle Medina, and Isaac Jales. \emph{A

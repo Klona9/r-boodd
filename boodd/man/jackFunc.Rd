@@ -12,20 +12,20 @@ jackFunc(func, ...)
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a function object which, when applied to a vector, computes the specified statistic 
+Returns a function object which, when applied to a vector, computes the specified statistic
 and its jackknife variance.
 }
 \description{
-Creates a vector-valued function for computing both the statistic defined by \code{func} 
+Creates a vector-valued function for computing both the statistic defined by \code{func}
 and the estimated jackknife variance.
 }
 \details{
-The \code{jackFunc} function constructs a new function that, when applied to a data sample, 
-calculates both the statistic specified by \code{func} and its associated jackknife variance. 
-This newly created function is useful in generic bootstrap procedures, particularly 
+The \code{jackFunc} function constructs a new function that, when applied to a data sample,
+calculates both the statistic specified by \code{func} and its associated jackknife variance.
+This newly created function is useful in generic bootstrap procedures, particularly
 for constructing bootstrap-t confidence intervals.
 
-The jackknife method is a resampling technique used to estimate the bias and variance 
+The jackknife method is a resampling technique used to estimate the bias and variance
 of a statistical estimate.
 }
 \examples{
@@ -36,21 +36,21 @@ of a statistical estimate.
 # boo1 <- boots(x, jf, 299)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package} 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package}
 (by Bernard Desgraupes and Karolina Marek).
 
-Efron, B. (1979). Bootstrap methods: another look at the jackknife, 
+Efron, B. (1979). Bootstrap methods: another look at the jackknife,
 \emph{Ann. Statist.}, 7, 1-26.
 
-Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}. 
+Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}.
 Marcel Dekker, New York.
 
-Quenouille, M.H. (1949). Approximate tests of correlation in time-series, 
-\emph{J. Roy. Statist. Soc., Ser. B}, 
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
+\emph{J. Roy. Statist. Soc., Ser. B},
 11, 68-84.
 }
 \seealso{
-\code{\link{regenboot}}, 
+\code{\link{regenboot}},
 \code{\link{blockboot}},
 \code{\link{fieldboot}}.
 }

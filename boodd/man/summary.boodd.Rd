@@ -14,8 +14,8 @@
 \value{
 The function \code{summary.boodd} returns the \code{kind} attribute
 of the function that produced the \code{boodd} object and a (possibly
-multicolumn) table with the quartiles, mean, min and max of the computed 
-values of the statistic. The number of columns is the size of the return 
+multicolumn) table with the quartiles, mean, min and max of the computed
+values of the statistic. The number of columns is the size of the return
 value of the function \code{func}.
 }
 \description{
@@ -39,11 +39,11 @@ boo2 <- boots(x,mv,B)
 summary(boo2)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
- Bootstrap}, Chapman and Hall.
+Bootstrap}, Chapman and Hall.
 }
 \seealso{
 \code{\link{confint.boodd}}.

@@ -2,7 +2,7 @@
 % Please edit documentation in R/ftrunc.R
 \name{ftrunc}
 \alias{ftrunc}
-\title{Computes the mean size of the blocks, the mean , median, truncated and 
+\title{Computes the mean size of the blocks, the mean , median, truncated and
 winzorized mean based on blocks.}
 \usage{
 ftrunc(x, atom_f, m = quantile(x, 0.05), M = quantile(x, 0.95), trunc)
@@ -12,40 +12,40 @@ ftrunc(x, atom_f, m = quantile(x, 0.05), M = quantile(x, 0.95), trunc)
 
 \item{atom_f}{An integer specifying an atom of the Markov chain.}
 
-\item{m}{Optional numeric, the lower truncation threshold 
+\item{m}{Optional numeric, the lower truncation threshold
 (by default is the 5th percentile of \code{x}).}
 
-\item{M}{Optional numeric, the upper truncation threshold 
+\item{M}{Optional numeric, the upper truncation threshold
 (by default is the 95th percentile of \code{x}).}
 
-\item{trunc}{A numeric value specifying the truncation threshold for the 
+\item{trunc}{A numeric value specifying the truncation threshold for the
 truncated and Winsorized means.}
 }
 \value{
 A numeric vector containing the following elements:
 \itemize{
-  \item \code{taumean} - The mean block size.
-  \item \code{fmean} - The mean of the input data.
-  \item \code{fmed} - The median of the input data.
-  \item \code{tmean} - The truncated mean of the blocks based on the truncation threshold.
-  \item \code{wmean} - The Winsorized mean of the blocks based on the truncation threshold.
+\item \code{taumean} - The mean block size.
+\item \code{fmean} - The mean of the input data.
+\item \code{fmed} - The median of the input data.
+\item \code{tmean} - The truncated mean of the blocks based on the truncation threshold.
+\item \code{wmean} - The Winsorized mean of the blocks based on the truncation threshold.
 }
 }
 \description{
 The function calculates various statistics (mean, median, truncated, and Winsorized mean)
-based on regeneration blocks obtained from the data. It also computes the mean block size 
+based on regeneration blocks obtained from the data. It also computes the mean block size
 (taumean) and relies on block-based calculations for robust statistics.
 }
 \details{
-This function uses blocks obtained from the input data to compute 
-several descriptive statistics, including the mean size of blocks, 
-overall mean, median, and robust estimates like truncated and Winsorized means. 
-The function internally uses \code{\link{GetBlocks}} to divide the input data 
+This function uses blocks obtained from the input data to compute
+several descriptive statistics, including the mean size of blocks,
+overall mean, median, and robust estimates like truncated and Winsorized means.
+The function internally uses \code{\link{GetBlocks}} to divide the input data
 into regenerative blocks when the process hit \code{atom_f},
- which are then used to compute the required statistics.
+which are then used to compute the required statistics.
 
-The parameters \code{m} and \code{M} represent the lower and upper truncation 
-thresholds, respectively. By default, these are set to the 5th and 95th percentiles 
+The parameters \code{m} and \code{M} represent the lower and upper truncation
+thresholds, respectively. By default, these are set to the 5th and 95th percentiles
 of the input data, but they can be manually adjusted by the user to perform customized truncation.
 }
 \examples{

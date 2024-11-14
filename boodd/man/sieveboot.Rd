@@ -23,15 +23,15 @@ Returns an object of class \code{boodd} containing the bootstrap results.
 }
 \description{
 Applies autoregressive sieve bootstrap to stationary time series.
-             The method estimates an AR(p) model, with a large order p, resamples
-             the centered estimated residuals, and reconstructs an AR(p)
-             bootstrap time series to compute a given statistic.
+The method estimates an AR(p) model, with a large order p, resamples
+the centered estimated residuals, and reconstructs an AR(p)
+bootstrap time series to compute a given statistic.
 }
 \details{
-The sieve bootstrap procedure approximates the data with an 
-         autoregressive process of large order. The method is particularly
-         effective for time series that admit a MA\eqn{(\infty)} representation. 
-         The default order, if not specified, is set to \eqn{4*(n^{1/4})/\log(n)^{1/2}}.
+The sieve bootstrap procedure approximates the data with an
+autoregressive process of large order. The method is particularly
+effective for time series that admit a MA\eqn{(\infty)} representation.
+The default order, if not specified, is set to \eqn{4*(n^{1/4})/\log(n)^{1/2}}.
 }
 \examples{
 n <- 200
@@ -40,13 +40,13 @@ x <- arima.sim(list(order=c(0,0,4),ma=c(0.7,0.4,-0.3,-0.1)),n=n)
 sieveboot(x,mean,B,order=10)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-            Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-            Bühlmann, P. (1997). Sieve Bootstrap for time series.
-             \emph{Bernoulli,} 3, 123-148.
-            Choi, E., Hall, P. (2000). Bootstrap confidence regions computed from autoregressions 
-            of arbitrary order. \emph{Journal of the Royal Statistical Society},
-             Series B, 62, 461-477.
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bühlmann, P. (1997). Sieve Bootstrap for time series.
+\emph{Bernoulli,} 3, 123-148.
+Choi, E., Hall, P. (2000). Bootstrap confidence regions computed from autoregressions
+of arbitrary order. \emph{Journal of the Royal Statistical Society},
+Series B, 62, 461-477.
 }
 \seealso{
 \code{\link{freqboot}}, \code{\link{aidedboot}}.

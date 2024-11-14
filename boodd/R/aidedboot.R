@@ -65,7 +65,7 @@
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #'
-#'[KP2003] Kreiss, J.-P. and Paparoditis, E. (2003). Autoregressive aided
+#' Kreiss, J.-P. and Paparoditis, E. (2003). Autoregressive aided
 #' periodogram bootstrap for time series. \emph{Ann. Stat.} \bold{31} 1923--1955.
 #' 
 #' @seealso \code{\link{freqboot}}.

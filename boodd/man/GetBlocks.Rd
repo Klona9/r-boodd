@@ -18,33 +18,33 @@ GetBlocks(X, atom, m = quantile(X, 0.05), M = quantile(X, 0.95))
 \value{
 Returns a list containing:
 \enumerate{
-  \item A data frame where:
-    \itemize{
-      \item Time of the observation.
-      \item \code{X}: Values of the process.
-      \item \code{Bnumber}: Block number assigned to each observation.
-      \item \code{regen}: Indicator (1 or 0) of regeneration times.
-    }
-  \item A matrix detailing each block with columns for:
-    \itemize{
-      \item Block number.
-      \item Block length.
-      \item Sum of observations in each block within thresholds.
-      \item Total observations per block.
-      \item Adjusted sum with truncation handling.
-      \item Starting index of the block.
-      \item Ending index of the block.
-    }
-  \item Total count of regeneration times.
+\item A data frame where:
+\itemize{
+\item Time of the observation.
+\item \code{X}: Values of the process.
+\item \code{Bnumber}: Block number assigned to each observation.
+\item \code{regen}: Indicator (1 or 0) of regeneration times.
+}
+\item A matrix detailing each block with columns for:
+\itemize{
+\item Block number.
+\item Block length.
+\item Sum of observations in each block within thresholds.
+\item Total observations per block.
+\item Adjusted sum with truncation handling.
+\item Starting index of the block.
+\item Ending index of the block.
+}
+\item Total count of regeneration times.
 }
 }
 \description{
-Computes the splitting into pseudo-regenerative blocks for general 
+Computes the splitting into pseudo-regenerative blocks for general
 Markov chains, deriving information about regeneration times and block characteristics
 for a specified atom of the chain.
 }
 \details{
-Identifies points in \code{X} where the value equals \code{atom} to determine regeneration points. 
+Identifies points in \code{X} where the value equals \code{atom} to determine regeneration points.
 The function then assigns block numbers, counts observations, and calculates various statistics for each block.
 }
 \examples{

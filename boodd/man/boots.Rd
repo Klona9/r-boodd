@@ -17,7 +17,7 @@ boots(x, func, B, smooth = FALSE, moonsize = NULL, mreplace = TRUE, ...)
 
 \item{moonsize}{A size for 'm out of n' bootstrap.}
 
-\item{mreplace}{(logical) TRUE if bootstrap is done with replacement in 
+\item{mreplace}{(logical) TRUE if bootstrap is done with replacement in
 'm out of n'.}
 
 \item{...}{An optional additional arguments for the \code{func} function.}
@@ -25,17 +25,16 @@ boots(x, func, B, smooth = FALSE, moonsize = NULL, mreplace = TRUE, ...)
 \value{
 An object of class \code{boodd} containing either a vector or a
 matrix, depending on whether the \code{func} function returns a single
- value or a vector.
- If the \code{func} function returns a vector of size \code{n}, then
- \code{boots} returns a matrix of size \code{B x n}.
+value or a vector.
+If the \code{func} function returns a vector of size \code{n}, then
+\code{boots} returns a matrix of size \code{B x n}.
 }
 \description{
-Bootstrap for the iid case as described in chapter 2 of [3]. 
-See also [1] and [2] for details.
+Bootstrap for the iid case.
 }
 \details{
-The function \code{boots} performs a naive bootstrap in the iid 
-case. The \code{func} argument must be a function whose first argument is a 
+The function \code{boots} performs a naive bootstrap in the iid
+case. The \code{func} argument must be a function whose first argument is a
 vector and which returns either a single value or a vector.
 
 The \code{x} argument can be a vector or a matrix. In the case of a matrix,
@@ -92,14 +91,14 @@ boo7 <- boots(x,max,B,moonsize=sqrt(n))
 boo8 <- boots(x,max,B,moonsize=sqrt(n),mreplace=TRUE) 
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 B. Efron, R. Tibshirani(1993). \emph{An Introduction to the
 Bootstrap}, Chapman and Hall.
 
 A. C. Davison, D. Hinkley (1997). \emph{Bootstrap Methods and Their
- Application}, Cambridge Series in Statistical and Probabilistic Mathematics.
+Application}, Cambridge Series in Statistical and Probabilistic Mathematics.
 }
 \seealso{
 \code{\link{plot.boodd}}, \code{\link{confint.boodd}}.

@@ -18,10 +18,10 @@ func_fdb(
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{kernel}{A character string specifying the smoothing kernel. Valid values 
+\item{kernel}{A character string specifying the smoothing kernel. Valid values
 are "normal" (default), "epanechnikov", and "box".}
 
-\item{bandwidth}{The kernel bandwidth smoothing parameter. If unspecified, an optimal 
+\item{bandwidth}{The kernel bandwidth smoothing parameter. If unspecified, an optimal
 value is computed.}
 
 \item{p}{A vector of the quantiles to be calculated (default \code{p = 0.5}).}
@@ -32,33 +32,33 @@ value is computed.}
 \value{
 The function returns a list of two components:
 \enumerate{
-  \item The boodd object:
-    \itemize{
-      \item s: A matrix of size \eqn{B x (2n_0 + l_p)}, where 
-      \eqn{n_0 = \lfloor n/2 \rfloor} and \eqn{l_p} is the length of vector \code{p}.
-      The first \eqn{n_0} columns contain bootstrap values of the spectral density 
-      at the frequency \eqn{2\pi n_0}. The columns \eqn{n_0+1} up to \eqn{2n_0} contain values
-      of the cumulative distribution function corresponding to the bootstrap spectral density,
-      and the last \eqn{l_p} columns contain the estimated quantiles.
-      \item Tn: Estimated values of the spectral density, the estimated cumulative 
-      distribution of the spectral density, and the quantiles.
-    }
-  \item freqs: The vector of frequencies at which the functionals are computed for the process \code{x}.
+\item The boodd object:
+\itemize{
+\item s: A matrix of size \eqn{B x (2n_0 + l_p)}, where
+\eqn{n_0 = \lfloor n/2 \rfloor} and \eqn{l_p} is the length of vector \code{p}.
+The first \eqn{n_0} columns contain bootstrap values of the spectral density
+at the frequency \eqn{2\pi n_0}. The columns \eqn{n_0+1} up to \eqn{2n_0} contain values
+of the cumulative distribution function corresponding to the bootstrap spectral density,
+and the last \eqn{l_p} columns contain the estimated quantiles.
+\item Tn: Estimated values of the spectral density, the estimated cumulative
+distribution of the spectral density, and the quantiles.
+}
+\item freqs: The vector of frequencies at which the functionals are computed for the process \code{x}.
 }
 }
 \description{
 Uses the Frequency Domain Bootstrap (FDB) to compute the bootstrap
- spectral density, cumulative distribution function for the estimated spectral 
- density, and the quantiles of the process.
+spectral density, cumulative distribution function for the estimated spectral
+density, and the quantiles of the process.
 }
 \details{
-The function performs a bootstrap in the frequency domain and computes 
+The function performs a bootstrap in the frequency domain and computes
 specified functionals. It estimates the spectral density using
 a periodogram smoothed by the specified kernel and bandwidth. The function then
 computes the cumulative spectral density and quantiles based on this estimation.
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 P. Bertail and A.E. Dudek (2021). Consistency of the Frequency Domain

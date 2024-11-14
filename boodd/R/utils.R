@@ -366,3 +366,78 @@ get_prob<-function(n,h,kernel){
 }
 
 
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "qgh(q,g,h)" 
+# 
+# g-and-h distribution : random generation, quantile , cdf and density 
+#
+# ------------------------------------------------------------------------
+##
+
+
+qgh <- function(q,g,h) {
+  Zp <- qnorm(q)
+  ## not vectorized!
+  if (g==0) Zp else (exp(g*Zp)-1)*exp((h*Zp^2/2))/g
+}
+
+## since the quantile function is defined, it makes generating
+##  random values easy!
+rgh <- function(n,g,h) {
+  qgh(runif(n),g,h)
+}
+
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "pgh(q,g,h, eps=1e-7)" 
+# 
+# Cdf of g-h distribution
+#
+# ------------------------------------------------------------------------
+##
+
+
+pgh <- function(p,g,h,eps=1e-7) {
+  uniroot(function(z) { qgh(z,g,h) - p}, interval=c(eps,1-eps))$root
+}
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "dgh(q,g,h, log=FALSE, ndep=1e-3,...)" 
+# 
+# Density function of g-h distribution
+#
+# ------------------------------------------------------------------------
+##
+
+dgh <- function(x,g,h,log=FALSE,ndep=1e-3,...) {
+  ## crude vectorization in x (not g or h)
+  if (length(x)>1) return(sapply(x,dgh,g=g,h=h,log=log,ndep=ndep,...))
+  r <- (pgh(x+ndep,g,h)-pgh(x,g,h))/ndep
+  if (log) log(r) else r
+}
+
+
+## 
+# ------------------------------------------------------------------------
+# 
+# "is.bad(x)" 
+# 
+# Function to test for NA or INF values
+#
+# ------------------------------------------------------------------------
+##
+
+is.bad <- function(x) any(is.na(x) | is.infinite(x))
+
+
+
+
+
+

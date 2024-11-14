@@ -14,22 +14,22 @@ genMM1(n, lambda, mu, out = NULL)
 \item{mu}{Rate parameter for the exponential service times (service rate).}
 
 \item{out}{The value of the outlier which appears in the middle of the process.
-By default equal NULL value, what means that the process is generated without 
+By default equal NULL value, what means that the process is generated without
 outlier value.}
 }
 \value{
-A numeric vector of length n+1, representing the number of customers 
+A numeric vector of length n+1, representing the number of customers
 in the queue at each time step.
 }
 \description{
 Simulates an M/M/1 queue process for a given number of time steps.
- The M/M/1 queue is a single-server queue with Poisson arrivals and 
- exponential service times.
+The M/M/1 queue is a single-server queue with Poisson arrivals and
+exponential service times.
 }
 \details{
-The M/M/1 queue is represented by the equation 
+The M/M/1 queue is represented by the equation
 \eqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
-where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with 
+where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with
 parameters \code{lambda} and \code{mu}, respectively.
 }
 \examples{
@@ -39,7 +39,7 @@ parameters \code{lambda} and \code{mu}, respectively.
 #}
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

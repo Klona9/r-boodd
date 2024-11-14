@@ -18,29 +18,29 @@ Naradamar kernel will be computed.}
 \item{bandwidth}{The kernel bandwidth smoothing parameter}
 }
 \value{
-Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy} , containing 
+Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy} , containing
 the estimated transition densities for each state transition in the process \code{x}.
 }
 \description{
-Calculates the Nadaraya-Watson estimator for estimating the transition densities 
+Calculates the Nadaraya-Watson estimator for estimating the transition densities
 of the process.
 }
 \details{
-The \code{naradamar} function computes the estimated transition densities 
-\eqn{f(x, y} of a proces \code{x}. It utilizes a Nadaraya kernel-type 
-estimator for the transition density, with a bandwidth \code{bandwidth} provided by the user. 
-to determine optimal bandwidths. The function employs kernel smoothing techniques 
+The \code{naradamar} function computes the estimated transition densities
+\eqn{f(x, y} of a proces \code{x}. It utilizes a Nadaraya kernel-type
+estimator for the transition density, with a bandwidth \code{bandwidth} provided by the user.
+to determine optimal bandwidths. The function employs kernel smoothing techniques
 to estimate the probability density function of the transitions .
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
 Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
 
 P. Bertail and S. Clémençon.
 \emph{Regeneration-based statistics for Harris recurrent
-  Markov chains}, pages 1--54.
+Markov chains}, pages 1--54.
 Number 187 in Lecture notes in Statistics. Springer.
 
 Radulović, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.

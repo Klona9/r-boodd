@@ -7,34 +7,36 @@
 jackVarRegen.smallEnsemble(x, func, small, ...)
 }
 \arguments{
-\item{x}{A vector or matrix representing the data from a homogeneous Markov 
+\item{x}{A vector or matrix representing the data from a homogeneous Markov
 chain.}
 
-\item{func}{A function to be applied to the data. The function should take a 
+\item{func}{A function to be applied to the data. The function should take a
 vector or matrix as input and return a scalar or vector.}
 
-\item{small}{An object of class \code{smallEnsemble}, used for the regenerative 
+\item{small}{An object of class \code{smallEnsemble}, used for the regenerative
 approach in jackknife variance estimation.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether 
-        the function \code{func} is univariate or multivariate. If \code{func} returns 
-        a vector of length p, the resulting variance-covariance matrix 
-        will have dimensions p x p.
+Returns a scalar or a variance-covariance matrix, depending on whether
+the function \code{func} is univariate or multivariate. If \code{func} returns
+a vector of length p, the resulting variance-covariance matrix
+will have dimensions p x p.
 }
 \description{
 Estimates the jackknife variance of a function applied to
- homogeneous Markov chains using a regenerative approach and a 
- \code{smallEnsemble} object.
+homogeneous Markov chains using a regenerative approach and a
+\code{smallEnsemble} object.
 }
 \details{
-The function uses a regenerative approach to estimate the 
-jackknife variance for functions applied to homogeneous Markov chains. 
-It relies on a \code{smallEnsemble}  object to define the regenerative structure 
+\if{html}{\out{<div class="sourceCode">}}\preformatted{The function uses a regenerative approach to estimate the 
+}\if{html}{\out{</div>}}
+
+jackknife variance for functions applied to homogeneous Markov chains.
+It relies on a \code{smallEnsemble}  object to define the regenerative structure
 of the data. The function is particularly useful in situations where the data
-exhibits regenerative properties, such as certain types of Markov chains or 
+exhibits regenerative properties, such as certain types of Markov chains or
 queueing models.
 }
 \examples{
@@ -53,13 +55,13 @@ queueing models.
 #mean(dd) 
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Efron, B. (1979). Bootstrap methods: an other look at the jackknife,
 \emph{Ann. Statist.}, 7, 1-26.
 
-Gray, H., Schucany, W. and Watkins, T. (1972). 
+Gray, H., Schucany, W. and Watkins, T. (1972).
 \emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
 
 Quenouille, M.H. (1949). Approximate tests of correlation in time-series,.

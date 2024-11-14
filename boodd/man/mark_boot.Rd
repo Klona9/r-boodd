@@ -19,20 +19,20 @@ mark_boot(X, func, B, ...)
 Returns an object of class \code{boodd} (see \link{class.boodd})
 }
 \description{
-The function fo bootstrap the Markov chain using estimator of the 
+The function fo bootstrap the Markov chain using estimator of the
 transistion kernel
 }
 \details{
 When dealing with Markov chains taking values in a finite set,
- the behavior of a homogeneous Markov chains is essentially described by the
-  transition matrix. Thus, the method based on  estimation of the transition
-  kernel of the chain,
- which is used to generate the bootstrap time series.
- Firstly, we select an initial value for \eqn{X_{0}^{\ast}} according to the 
- distribution of \eqn{\widehat{p}_{i}}, and then generating the next observation
- according to the estimated transition probability.
- This method can be also extend for general state space 
- by proposing to estimate the transition density by some kernel estimator, say
+the behavior of a homogeneous Markov chains is essentially described by the
+transition matrix. Thus, the method based on  estimation of the transition
+kernel of the chain,
+which is used to generate the bootstrap time series.
+Firstly, we select an initial value for \eqn{X_{0}^{\ast}} according to the
+distribution of \eqn{\widehat{p}_{i}}, and then generating the next observation
+according to the estimated transition probability.
+This method can be also extend for general state space
+by proposing to estimate the transition density by some kernel estimator, say
 \eqn{
  \widehat{f}_{n}(x,y)\ =\frac{1}{nh_{n}^{2}}\sum_{k=1}^{n}k\left(
    \frac{x-X_{k-1}}{h_{n}},\frac{y-X_{k}}{h_{n}}\right)  ,
@@ -43,12 +43,12 @@ stationary framework
  \widehat{f}_{n}(x)=\frac{1}{nh_{n}}\sum_{k=1}^{n}k\left(  \frac{x-X_{k-1}%
  }{h_{n}}\right)
 }
-and the conditional distribution 
+and the conditional distribution
 \eqn{
  \widehat{f}_{n}(y|x)=\frac{\widehat{f}_{n}(x,y)}{\widehat{f}_{n}(x)}.
  }
- The kernel, which we use in the function, is Gaussian this simply amounts
-  to pick one of the observations
+The kernel, which we use in the function, is Gaussian this simply amounts
+to pick one of the observations
 \eqn{(X_{0},\dots,X_{n-1})} with probability \eqn{1/n} and then to perturb it with
 \eqn{h_{n}N_{1}}, where \eqn{N_{1}} is \eqn{N(0,1)} as for the smooth bootstrap. Once
 \eqn{X_{0}^{\ast}=x_{0}^{\ast}} is observed, generate the next observation
@@ -60,7 +60,7 @@ is obtained by recurrence.
 # some examples
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package (by Bernard Desgraupes and Karolina Marek)}.
 
 Prakasa Rao, B. L. S. and Kulperger, R. J. (1989). \emph{Bootstrapping a

@@ -17,19 +17,19 @@ jackVarField(arr, func, length.block, ...)
 }
 \value{
 Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
-        is univariate or multivariate. For a function returning a vector of length p, 
-        the variance-covariance matrix will be of size p x p.
+is univariate or multivariate. For a function returning a vector of length p,
+the variance-covariance matrix will be of size p x p.
 }
 \description{
 Estimates the variance of a statistic applied to random fields
- using multidimensional blocks.
+using multidimensional blocks.
 }
 \details{
-The \code{jackVarField} function computes the jackknife variance 
-estimator for random fields. It involves dividing the array into blocks 
+The \code{jackVarField} function computes the jackknife variance
+estimator for random fields. It involves dividing the array into blocks
 specified by \code{length.block} and applying the \code{func} to these blocks.
- This method is particularly useful for data with spatial or multidimensional
-  structure.
+This method is particularly useful for data with spatial or multidimensional
+structure.
 }
 \examples{
 # arr <- array(rnorm(1000), dim = c(10, 10, 10))
@@ -38,15 +38,15 @@ specified by \code{length.block} and applying the \code{func} to these blocks.
 # result <- jackVarField(arr, func, length.block) 
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), 
-            \emph{Bootstrap for Dependent Data, with an R package} 
-            (by Bernard Desgraupes and Karolina Marek).
-            Efron, B. (1979). Bootstrap methods: an other look at the jackknife,
-            \emph{Ann. Statist.}, 7, 1-26.
-            Gray, H., Schucany, W. and Watkins, T. (1972). 
-            \emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
-            Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
-            \emph{J. Roy. Statist. Soc., Ser. B}, 11, 68-84.
+Patrice Bertail and Anna Dudek (2020),
+\emph{Bootstrap for Dependent Data, with an R package}
+(by Bernard Desgraupes and Karolina Marek).
+Efron, B. (1979). Bootstrap methods: an other look at the jackknife,
+\emph{Ann. Statist.}, 7, 1-26.
+Gray, H., Schucany, W. and Watkins, T. (1972).
+\emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
+\emph{J. Roy. Statist. Soc., Ser. B}, 11, 68-84.
 }
 \seealso{
 \code{\link{regenboot}}, \code{\link{blockboot}}

@@ -29,7 +29,7 @@
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' [beran97] Beran, R. (1997). \emph{Diagnosing Bootstrap Success}, Annals of 
+#' Beran, R. (1997). \emph{Diagnosing Bootstrap Success}, Annals of 
 #' the Institute of Statistical Mathematics 49, 1-24.
 #' @seealso \code{\link{bootsemi}}.
 #' @keywords bootstrap

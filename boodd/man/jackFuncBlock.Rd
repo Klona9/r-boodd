@@ -9,30 +9,30 @@ jackFuncBlock(func, length.block = NULL, ...)
 \arguments{
 \item{func}{The function used to compute the statistic on each sample.}
 
-\item{length.block}{An integer specifying the block length for the jackknife variance estimation. 
+\item{length.block}{An integer specifying the block length for the jackknife variance estimation.
 If not provided, a default value based on the data length is used.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a function object which, when applied to a vector, 
-computes the specified statistic 
+Returns a function object which, when applied to a vector,
+computes the specified statistic
 and its jackknife variance for block data.
 }
 \description{
-Creates a vector-valued function for computing both the statistic defined by \code{func} 
+Creates a vector-valued function for computing both the statistic defined by \code{func}
 and the estimated jackknife variance for block data.
 }
 \details{
-The \code{jackFuncBlock} function constructs a new function that, 
-when applied to a data sample, 
-calculates both the statistic specified by \code{func} and its associated 
-jackknife variance for block data. 
+The \code{jackFuncBlock} function constructs a new function that,
+when applied to a data sample,
+calculates both the statistic specified by \code{func} and its associated
+jackknife variance for block data.
 This function is particularly useful in the analysis of dependent data
- where block-based methods are appropriate.
+where block-based methods are appropriate.
 
-The block jackknife method is an extension of the jackknife 
-resampling technique, used to estimate 
+The block jackknife method is an extension of the jackknife
+resampling technique, used to estimate
 the bias and variance of a statistical estimate in the presence of dependent data.
 }
 \examples{
@@ -43,23 +43,23 @@ the bias and variance of a statistical estimate in the presence of dependent dat
 # boo2 <- boots(x, jfb, 299)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), 
-\emph{Bootstrap for Dependent Data, with an R package} 
+Patrice Bertail and Anna Dudek (2020),
+\emph{Bootstrap for Dependent Data, with an R package}
 (by Bernard Desgraupes and Karolina Marek).
 
-Efron, B. (1979). Bootstrap methods: another look at the jackknife, 
+Efron, B. (1979). Bootstrap methods: another look at the jackknife,
 \emph{Ann. Statist.}, 7, 1-26.
 
-Gray, H., Schucany, W. and Watkins, T. (1972). 
-\emph{The Generalized Jackknife Statistics}. 
+Gray, H., Schucany, W. and Watkins, T. (1972).
+\emph{The Generalized Jackknife Statistics}.
 Marcel Dekker, New York.
 
-Quenouille, M.H. (1949). Approximate tests of correlation in time-series, 
-\emph{J. Roy. Statist. Soc., Ser. B}, 
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
+\emph{J. Roy. Statist. Soc., Ser. B},
 11, 68-84.
 }
 \seealso{
-\code{\link{regenboot}}, 
+\code{\link{regenboot}},
 \code{\link{blockboot}}
 }
 \keyword{analysis,}

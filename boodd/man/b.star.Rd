@@ -12,7 +12,7 @@ b.star(data, Kn = NULL, mmax = NULL, Bmax = NULL, c = NULL, round = FALSE)
 \item{Kn}{An integer constant used in the calculation (default determined
 by the data).}
 
-\item{mmax}{An integer constant representing the maximum lag (default 
+\item{mmax}{An integer constant representing the maximum lag (default
 determined by the data).}
 
 \item{Bmax}{An integer constant representing the maximum block length
@@ -24,21 +24,21 @@ is the 97.5 quantile of the normal distribution).}
 \item{round}{A boolean indicating whether the resulting block lengths should be rounded.}
 }
 \value{
-A 2 x k matrix, where each column represents a time series and each row 
-        provides the optimal block length for the moving block bootstrap or 
-        circular block bootstrap (first row) and non-overlapping block bootstrap or 
-        stationary bootstrap (second row).
+A 2 x k matrix, where each column represents a time series and each row
+provides the optimal block length for the moving block bootstrap or
+circular block bootstrap (first row) and non-overlapping block bootstrap or
+stationary bootstrap (second row).
 }
 \description{
-This function calculates the optimal bootstrap block lengths for both the 
+This function calculates the optimal bootstrap block lengths for both the
 stationary bootstrap and circular bootstrap methods, based on the data provided.
 }
 \details{
-A \code{b.star} computes optimal block lengths for bootstrapping time series data, 
-utilizing autocorrelation and autocovariance measures. The function incorporates 
-several parameters, including \code{Kn}, \code{mmax}, \code{Bmax}, and \code{c}, to refine the 
-block length calculations. The method involves a detailed analysis of the data's 
-autocorrelation structure to identify the most suitable block lengths for 
+A \code{b.star} computes optimal block lengths for bootstrapping time series data,
+utilizing autocorrelation and autocovariance measures. The function incorporates
+several parameters, including \code{Kn}, \code{mmax}, \code{Bmax}, and \code{c}, to refine the
+block length calculations. The method involves a detailed analysis of the data's
+autocorrelation structure to identify the most suitable block lengths for
 bootstrapping procedures.
 }
 \examples{
@@ -49,9 +49,9 @@ optimal_choice <- b.star(X)
 print(optimal_choice)
 }
 \references{
-Patton, A., Politis, D.N., and White, H. (2008). "Correction to `Automatic 
+Patton, A., Politis, D.N., and White, H. (2008). "Correction to `Automatic
 Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White."
-Politis, D.N., and White, H. (2004). "Automatic Block-Length Selection for the 
+Politis, D.N., and White, H. (2004). "Automatic Block-Length Selection for the
 Dependent Bootstrap." Econometric Reviews, vol. 23.
 selection for the dependent bootstrap." Econometric Reviews, vol. 23.
 }

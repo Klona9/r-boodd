@@ -9,30 +9,30 @@ findBestEpsilon(x, s = median(x), plotIt = FALSE)
 \arguments{
 \item{x}{A numeric vector representing a Markov process.}
 
-\item{s}{A real number specifying the center of the small ensemble. 
+\item{s}{A real number specifying the center of the small ensemble.
 Default is the median of x.}
 
-\item{plotIt}{(logical) TRUE if plots the number of regenerations as a 
+\item{plotIt}{(logical) TRUE if plots the number of regenerations as a
 function of the small ensemble radius.}
 }
 \value{
 Returns an object of class \code{smallEnsemble}, which is a list containing:
-  \itemize{
-    \item \code{s}: Center of the small ensemble.
-    \item \code{epsilon}: Estimated optimal radius of the ensemble.
-    \item \code{delta}: Estimated lower bound of the transition probability.
-    \item \code{trans}: Estimated transition densities \eqn{p_n(X_i,X_{i+1})}.
-  }
+\itemize{
+\item \code{s}: Center of the small ensemble.
+\item \code{epsilon}: Estimated optimal radius of the ensemble.
+\item \code{delta}: Estimated lower bound of the transition probability.
+\item \code{trans}: Estimated transition densities \eqn{p_n(X_i,X_{i+1})}.
+}
 }
 \description{
-Determines the optimal radius epsilon for truncatures in small ensembles. 
+Determines the optimal radius epsilon for truncatures in small ensembles.
 Useful for identifying the ideal small ensemble radius in a Markov process.
 }
 \details{
-The \code{findBestEpsilon} calculates the optimal radius epsilon and its 
-corresponding lower bound delta for small ensembles in a Markov process. 
-It utilizes the \code{fastNadaraya} function for estimating 
-the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. 
+The \code{findBestEpsilon} calculates the optimal radius epsilon and its
+corresponding lower bound delta for small ensembles in a Markov process.
+It utilizes the \code{fastNadaraya} function for estimating
+the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain.
 The function aims to maximize the number of regenerative blocks in the ensemble.
 }
 \examples{
@@ -50,7 +50,7 @@ The function aims to maximize the number of regenerative blocks in the ensemble.
       # }
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{

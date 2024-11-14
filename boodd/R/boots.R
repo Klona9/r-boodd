@@ -9,8 +9,7 @@
 ##
 #' @aliases boots
 #' @title Bootstrap for the iid case
-#' @description Bootstrap for the iid case as described in chapter 2 of [3]. 
-#' See also [1] and [2] for details.
+#' @description Bootstrap for the iid case.
 #' @param x A vector or a matrix.
 #' @param func The function to apply to each sample.
 #' @param B A positive integer; the number of bootstrap samples.

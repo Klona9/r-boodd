@@ -20,18 +20,18 @@ jackVarRegen(x, func, ..., atom, small = NULL, s = median(x))
 \item{s}{A real number representing the center for the small set.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether the function 
-        \code{func} is univariate or multivariate. For a function returning a vector of length p, 
-        the variance-covariance matrix will be p x p.
+Returns a scalar or a variance-covariance matrix, depending on whether the function
+\code{func} is univariate or multivariate. For a function returning a vector of length p,
+the variance-covariance matrix will be p x p.
 }
 \description{
-Estimates the variance of a statistic applied to a vector or 
-             a matrix using a jackknife procedure tailored for regenerative processes.
+Estimates the variance of a statistic applied to a vector or
+a matrix using a jackknife procedure tailored for regenerative processes.
 }
 \details{
-The \code{jackVarRegen} function is a versatile tool for estimating the jackknife variance 
-         in cases of regenerative statistics. It accommodates variable length blocks and is 
-         effective for both finite state and homogeneous Markov chains.
+The \code{jackVarRegen} function is a versatile tool for estimating the jackknife variance
+in cases of regenerative statistics. It accommodates variable length blocks and is
+effective for both finite state and homogeneous Markov chains.
 }
 \examples{
 # acgt <- c("A", "C", "G", "T")
@@ -48,13 +48,13 @@ The \code{jackVarRegen} function is a versatile tool for estimating the jackknif
 # jackVarRegen(y, propAtom, atom=atom)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, 
-            with an R package} (by Bernard Desgraupes and Karolina Marek).
-            Efron, B. (1979). Bootstrap methods: another look at the jackknife,
-            \emph{Ann. Statist.}, 7, 1-26.
-            Gray, H., Schucany, W. and Watkins, T. (1972). 
-            \emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
-            Quenouille, M.H. (1949). Approximate tests of correlation in time-series.
+Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data,
+with an R package} (by Bernard Desgraupes and Karolina Marek).
+Efron, B. (1979). Bootstrap methods: another look at the jackknife,
+\emph{Ann. Statist.}, 7, 1-26.
+Gray, H., Schucany, W. and Watkins, T. (1972).
+\emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series.
 }
 \seealso{
 \code{\link{regenboot}}, \code{\link{blockboot}}

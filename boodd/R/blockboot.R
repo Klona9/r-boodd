@@ -23,7 +23,14 @@
 #' @param length.block A length of blocks.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @param method The block bootstrap method.
-#' @param period An integer specifying the length of the period.
+#' @param moon Logical or NULL. When `moon = NULL` (default), \code{blockboot}
+#'  performs a regular block bootstrap without subsampling, using the entire dataset. 
+#'             If \code{moon = TRUE}, the function instead performs a subsample bootstrap, 
+#'             drawing a subset of blocks defined by \code{moonsize}. 
+#'             Ensure that \code{moonsize} is specified and that it is less than 
+#'             \code{n - 5}, where \code{n} is the total length of the data.
+#' @param replace Logical. If `replace = TRUE` (default), the function performs block 
+#' bootstrap with replacement. If `replace = FALSE`, it performs subsampling without replacement.
 #' @details The possible values of the \code{method} argument are: 
 #' \emph{"movingblock"}, \emph{"nonoverlapping"},
 #' \emph{"circular"} or \emph{"stationary"}.
@@ -33,28 +40,27 @@
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' [kunsch] Künsch, H. (1989). The jackknife and the bootstrap for
+#' Künsch, H. (1989). The jackknife and the bootstrap for
 #' general stationary observations. \emph{Ann. Statist.}, 17, 1217-1241.
 #' 
-#' [LiuSi92] Liu, R. and Singh, K. (1992). Moving block jackknife and
+#' Liu, R. and Singh, K. (1992). Moving block jackknife and
 #' bootstrap capture weak dependence. Exploring the Limits of Bootstrap, Wiley
 #' Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 225-248.
 #' 
-#' [PolRom94] Politis, D.N. and Romano, J.P. (1994). The stationary
+#' Politis, D.N. and Romano, J.P. (1994). The stationary
 #' bootstrap. \emph{J. Amer. Statist. Assoc.}, 89, 1303--1313.
 #' 
-#' [PolRom92] 
 #' Politis, D.N. and Romano, J.P. (1992).
 #' A circular block-resampling procedure for stationary data.
 #' \emph{Exploring the Limits of Bootstrap},
 #' Wiley Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 263-270.
 #' 
-#' [DLPP2014] 
+#' 
 #' Dudek, A.E., Leśkow, J., Paparoditis, E. and Politis, D. (2014a). A
 #' generalized block bootstrap for seasonal time series. \emph{J. Time Ser.
 #' Anal.}, 35, 89-114.
 #' 
-#' [Carlstein1986] Carlstein E. (1986). The use of subseries methods for
+#' Carlstein E. (1986). The use of subseries methods for
 #' estimating the variance of a general statistic from a stationary time series.
 #' \emph{Annals of Statist.}, 14, 1171-1179.
 #' 
@@ -75,49 +81,56 @@
 #' boo1 <- blockboot(x,mean,B,b,method="moving")
 #' plot(boo1,main="MBB")
 ##
-blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","nonoverlapping","circular","stationary"),period) {
+
+blockboot<-function (x, func, B, length.block = NULL, method = c("movingblock", 
+    "nonoverlapping", "circular", "stationary"), moon=NULL, replace="TRUE", ...) 
+{
   method <- match.arg(method)
   if (is.null(length.block)) {
     defaultlen <- length(x)^(1/3)
     if (method[1] == "circular") {
-      # BstarCB
       blstar <- b.star(x)[2]
-    } else {
-      # BstarSB
+    }
+    else {
       blstar <- b.star(x)[1]
     }
-    length.block <- ceiling(max(c(blstar,defaultlen)))
+    length.block <- ceiling(max(c(blstar, defaultlen)))
   }
   
   if (length.block >= length(x)) {
     stop("the block length must be less than the size of the time series")
   }
-  # Test the value returned by func
-  y <- func(x,...)
+  y <- func(x, ...)
   if (!is.vector(y)) {
     stop("Function 'func' must return a vector")
   }
   len <- length(y)
   cnames <- names(y)
   
+  
   if (method[1] == "movingblock") {
-    res <- blockboot.mb(x,func,B,length.block,...)
-  } else if (method[1] == "nonoverlapping") {
-    res <- blockboot.nooverlap(x,func,B,length.block,...)
-  } else if (method[1] == "circular") {
-    res <- blockboot.circular(x,func,B,length.block,...)
-  } else if (method[1] == "stationary") {
-    res <- blockboot.stationary(x,func,B,length.block,...)
-  } 
+    res <- blockboot.mb(x, func, B, length.block, moon, replace, ...)
+  }
+  else if (method[1] == "nonoverlapping") {
+    res <- blockboot.nooverlap(x, func, B, length.block, moon, replace, ...)
+  }
+  else if (method[1] == "circular") {
+    res <- blockboot.circular(x, func, B, length.block, moon, replace, ...)
+  }
+  else if (method[1] == "stationary") {
+    res <- blockboot.stationary(x, func, B, length.block, moon, replace, ...)
+  }
   if (len == 1) {
     res <- as.vector(res)
-  } else if (!is.null(cnames)) {
+  }
+  else if (!is.null(cnames)) {
     colnames(res) <- cnames
   }
-  obj <- list(s=res,Tn=y)
+  obj <- list(s = res, Tn = y)
   class(obj) <- "boodd"
-  attr(obj,"kind") <- c("block",method[1])
-  attr(obj,"func") <- func
+  if (is.null(moon))  attr(obj, "kind") <- c("block", method[1])
+  else attr(obj, "kind") <- c("sub-block", method[1])  
+  attr(obj, "func") <- func
   return(obj)
 }
 
@@ -131,33 +144,33 @@ blockboot <- function(x,func,B,length.block=NULL,...,method=c("movingblock","non
 #
 # ------------------------------------------------------------------------
 ##
-blockboot.mb <- function(x,func,B,length.block,...) {
+
+blockboot.mb<-function (x, func, B, length.block, moonsize, rep, ...) 
+{
   n <- length(x)
-  y <- func(x,...)
+  y <- func(x, ...)
   b <- length.block
   len <- length(y)
-  res <- matrix(nrow=B,ncol=len)
-  
-  # Number of blocks
-  q <- n-b+1
-  # Number of sections
-  s <- ((n-1) %/% b)+1
-  # Bootstrapped series
-  nx <- numeric(s*b)
+  res <- matrix(nrow = B, ncol = len)
+  q <- n - b + 1
+  if (is.null(moonsize)) s <- ((n - 1)%/%b) + 1 
+  else {
+    if (moonsize>n-5) stop("moonsize or subsampling size should be much smaller than n")
+    else s <-((moonsize - 1)%/%b) + 1
+  }
+  nx <- numeric(s * b)
   for (i in 1:B) {
-    # Bootstrap the blocks (represented by their starting index)
-    bb <- sample(1:q,size=s,replace=TRUE)
+    bb <- sample(1:q, size = s, rep)
     pos <- 1
-    # Rebuild a new series with the chosen blocks
     for (idx in bb) {
-      nx[pos:(pos+b-1)] <- x[idx:(idx+b-1)]
-      pos <- pos+b
+      nx[pos:(pos + b - 1)] <- x[idx:(idx + b - 1)]
+      pos <- pos + b
     }
-    res[i,] <- func(nx[1:n],...)
+    if (is.null(moonsize)) res[i, ] <- func(nx[1:n], ...) 
+    else  res[i, ] <- func(nx[1:moonsize], ...)
   }
   return(res)
 }
-
 
 ##
 # ------------------------------------------------------------------------
@@ -168,30 +181,36 @@ blockboot.mb <- function(x,func,B,length.block,...) {
 #
 # ------------------------------------------------------------------------
 ##
-blockboot.nooverlap <- function(x,func,B,length.block,...) {
+
+blockboot.nooverlap<-function (x, func, B, length.block, moonsize, rep, ...) 
+{
   n <- length(x)
-  y <- func(x,...)
+  y <- func(x, ...)
   b <- length.block
   len <- length(y)
-  res <- matrix(nrow=B,ncol=len)
+  res <- matrix(nrow = B, ncol = len)
+  q <- n%/%b
+  q0<-q
   
-  # Number of blocks
-  q <- n %/% b
-  # Number of sections
-  s <- ((n-1) %/% b)+1
-  # Bootstrapped series
-  nx <- numeric(s*b)
-  for (i in 1:B) {
-    # Bootstrap the blocks (represented by their index)
-    bb <- sample(1:q,size=q+1,replace=TRUE)
-    pos <- 1
-    # Rebuild a new series with the chosen blocks
-    for (idx in bb) {
-      start <- (idx-1)*b+1
-      nx[pos:(pos+b-1)] <- x[start:(start+b-1)]
-      pos <- pos+b
+  if (is.null(moonsize)) s <- ((n - 1)%/%b) + 1 
+  else {
+    if (moonsize>n-5) stop("moonsize or subsampling size should be much smaller than n")
+    else { 
+      s <-((moonsize - 1)%/%b) + 1
+      q <-moonsize%/%b
     }
-    res[i,] <- func(nx[1:n],...)
+  }
+  nx <- numeric(s * b)
+  for (i in 1:B) {
+    bb <- sample(1:q0, size = q + 1, rep)
+    pos <- 1
+    for (idx in bb) {
+      start <- (idx - 1) * b + 1
+      nx[pos:(pos + b - 1)] <- x[start:(start + b - 1)]
+      pos <- pos + b
+    }
+    if (is.null(moonsize)) res[i, ] <- func(nx[1:n], ...) 
+    else  res[i, ] <- func(nx[1:moonsize], ...)
   }
   return(res)
 }
@@ -206,33 +225,33 @@ blockboot.nooverlap <- function(x,func,B,length.block,...) {
 #
 # ------------------------------------------------------------------------
 ##
-blockboot.circular <- function(x,func,B,length.block,...) {
+
+blockboot.circular<-function (x, func, B, length.block,moonsize, rep, ...)
+{
   n <- length(x)
-  y <- func(x,...)
+  y <- func(x, ...)
   b <- length.block
   len <- length(y)
-  res <- matrix(nrow=B,ncol=len)
-  # Ensure circularity
-  x <- c(x,x[1:(b-1)])
-  
-  # Number of sections
-  s <- ((n-1) %/% b)+1
-  # Bootstrapped series
-  nx <- numeric(s*b)
+  res <- matrix(nrow = B, ncol = len)
+  x <- c(x, x[1:(b - 1)])
+  if (is.null(moonsize)) s <- ((n - 1)%/%b) + 1 
+  else {
+    if (moonsize>n-5) stop("moonsize or subsampling size should be much smaller than n")
+    else s <-((moonsize - 1)%/%b) + 1
+  }
+  nx <- numeric(s * b)
   for (i in 1:B) {
-    # Bootstrap the blocks (represented by their starting index)
-    bb <- sample(1:n,size=s,replace=TRUE)
+    bb <- sample(1:n, size = s, rep)
     pos <- 1
-    # Rebuild a new series with the chosen blocks
     for (idx in bb) {
-      nx[pos:(pos+b-1)] <- x[idx:(idx+b-1)]
-      pos <- pos+b
+      nx[pos:(pos + b - 1)] <- x[idx:(idx + b - 1)]
+      pos <- pos + b
     }
-    res[i,] <- func(nx[1:n],...)
+    if (is.null(moonsize)) res[i, ] <- func(nx[1:n], ...) 
+    else  res[i, ] <- func(nx[1:moonsize], ...)
   }
   return(res)
 }
-
 
 ##
 # ------------------------------------------------------------------------
@@ -245,43 +264,39 @@ blockboot.circular <- function(x,func,B,length.block,...) {
 #
 # ------------------------------------------------------------------------
 ##
-blockboot.stationary <- function(x,func,B,length.block,...) {
+
+blockboot.stationary<-function (x, func, B, length.block, moonsize, rep, ...) 
+{
   n <- length(x)
-  y <- func(x,...)
+  y <- func(x, ...)
   b <- length.block
   p <- 1/b
   len <- length(y)
-  res <- matrix(nrow=B,ncol=len)
-  # Ensure circularity
-  x <- c(x,x)
-  
+  res <- matrix(nrow = B, ncol = len)
+  x <- c(x, x)
   for (i in 1:B) {
-    # Generate block lengths with geometric distribution
     L <- numeric(0)
     tot <- 0
     while (tot < n) {
-      nl <- rgeom(1,p)
+      nl <- rgeom(1, p)
       if (nl > 0) {
-        L <- c(L,nl)
+        L <- c(L, nl)
         tot <- tot + nl
       }
     }
-    # Number of blocks
     K <- length(L)
-    # Generate block starts with uniform distribution
-    S <- sample(1:n,K,replace=TRUE)
-    
-    # Bootstrapped series
+    S <- sample(1:n, K, rep)
     nx <- numeric(tot)
     pos <- 1
-    # Rebuild a new series with the chosen blocks
     for (j in 1:K) {
       start <- S[j]
       b <- L[j]
-      nx[pos:(pos+b-1)] <- x[start:(start+b-1)]
-      pos <- pos+b
+      nx[pos:(pos + b - 1)] <- x[start:(start + b - 1)]
+      pos <- pos + b
     }
-    res[i,] <- func(nx[1:n],...)
+    if (is.null(moonsize)) res[i, ] <- func(nx[1:n], ...) 
+    else  res[i, ] <- func(nx[1:moonsize], ...)
   }
   return(res)
 }
+

@@ -12,10 +12,10 @@ boot_local(X, n = length(X), h, kernel, t)
 \item{n}{An integer indicating the sample size used to compute the Fourier transform.
 By default it is the length of \code{X}.}
 
-\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap. 
+\item{h}{A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap.
 By default it is equal \eqn{n^{-2/3}}.}
 
-\item{kernel}{An integer value indicating the kernel type. Use \code{0} 
+\item{kernel}{An integer value indicating the kernel type. Use \code{0}
 for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel.}
 
 \item{t}{An integer specifying the number of bootstrap replicates to generate.}
@@ -24,14 +24,14 @@ for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnik
 A matrix where each column contains a bootstrap replicate of the time series \code{X}.
 }
 \description{
-This function creates bootstrap replicates by calculating Fourier coefficients 
-             for a centered version of \code{X}, applying a bandwidth (\code{h}) and resampling 
-             probabilities based on the selected kernel.
+This function creates bootstrap replicates by calculating Fourier coefficients
+for a centered version of \code{X}, applying a bandwidth (\code{h}) and resampling
+probabilities based on the selected kernel.
 }
 \details{
-The function first centers \code{X} by subtracting its mean, calculates the Fourier coefficients 
-using the Fast Fourier Transform (FFT), and computes resampling probabilities based on the 
-specified kernel and bandwidth \code{h}. These probabilities are used to select random Fourier 
+The function first centers \code{X} by subtracting its mean, calculates the Fourier coefficients
+using the Fast Fourier Transform (FFT), and computes resampling probabilities based on the
+specified kernel and bandwidth \code{h}. These probabilities are used to select random Fourier
 coefficients, which are then transformed back to generate standardized bootstrap replicates.
 }
 \examples{
