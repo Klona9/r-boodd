@@ -53,10 +53,6 @@
 
 block.sub<- function(x,func,length.block,method=c("movingblock","circular"),...) 
   {
-  # Argument validation
-  if (!is.numeric(x) || !is.vector(x)) {
-    stop("Argument 'x' must be a numeric vector or time series data.")
-  }
   
   if (!is.function(func)) {
     stop("Argument 'func' must be a valid function.")

@@ -53,11 +53,6 @@ rate.sub<-function(X, func, B=999, n_b=99, q=0.75, PLT=TRUE, ...) {
   
   # Argument checks for rate.sub function
   
-  # Check if X is a vector of numeric values
-  if (!is.numeric(X) || !is.vector(X)) {
-    stop("Argument 'X' must be a numeric vector.")
-  }
-  
   # Check if func is a function
   if (!is.function(func)) {
     stop("Argument 'func' must be a function.")
@@ -107,6 +102,7 @@ rate.sub<-function(X, func, B=999, n_b=99, q=0.75, PLT=TRUE, ...) {
   diff=log(qq[,3]-qq[,2])
   rate_est=lm(diff~llb)
   if (PLT == TRUE) { 
+    par(mfrow=c(1,2))
     plot(llb,diff)
     abline(rate_est$coeff,col="red")
     summary(rate_est)
@@ -150,7 +146,8 @@ rate.sub<-function(X, func, B=999, n_b=99, q=0.75, PLT=TRUE, ...) {
     # intervalles de confiance sur les 100 valeurs 
     ICdte = predict(reg,newdata=grille,interval="confidence",level=0.95)
     # confidence intervals for slope
-    matlines(grille$xx,cbind(ICdte),lty=c(1,2,2),col=1) 
+    matlines(grille$xx,cbind(ICdte),lty=c(1,2,2),col=1)
+    par(mfrow=c(1,1))
   }
   # determination of the closest subsampling distribution, close to asymptotically optimal choice of b
   b_opt=N^(1/(2*abs(alpha)+1))

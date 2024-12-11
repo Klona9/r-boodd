@@ -76,6 +76,7 @@ rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
   diff=log(qq[,3]-qq[,2])
   rate_est=lm(diff~llb)
   if (PLT == TRUE) { 
+    par(mrow=c(1,2))
     plot(llb,diff)
     abline(rate_est$coeff,col="red")
     summary(rate_est)
@@ -121,6 +122,7 @@ rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
     ICdte = predict(reg,newdata=grille,interval="confidence",level=0.95)
     # confidence intervals for slope
     matlines(grille$xx,cbind(ICdte),lty=c(1,2,2),col=1) 
+    par(mrow=c(1,1))
   }
   # determination of the closest subsampling distribution, close to asymptotically optimal choice of b
   b_opt=N^(1/(2*abs(alpha)+1))

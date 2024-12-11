@@ -313,7 +313,9 @@ b.star <- function(data,
 #' @export
 ##
 
-bopt_circy <- function(x,period,PLT=FALSE, parameter = c("mean", "seasonal mean"),method = c("EMBB", "CEMBB","GSBB", "CGSBB"), plot_range=NULL) {
+bopt_circy <- function(x,period,PLT=FALSE, parameter = c("mean",
+                                                         "seasonal mean"),method = c("EMBB", "CEMBB","GSBB", "CGSBB"),
+                       plot_range=NULL) {
   if (is.null(plot_range)){
     plot_range=2*period
   }
@@ -333,13 +335,13 @@ bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
-  bm <- floor(n^(2/3))   # maximum block size
-
+  # bm <- floor(n^(2/3))   # maximum block size
+  
   
   # Automatic choice of the block length for the overall mean.
   
   ll <- floor(n^(1/4))+2*period # it was floor(n^(1/3))+2*period
-  lld <- floor(n^(1/3))+2*period # it was floor(n^(1/2))+2*period
+  lld <- floor(n^(1/2))+2*period # it was floor(n^(1/2))+2*period
   nld <- lld-ll+1 # number of estimation of the "truncated sums"
   
   #initialize G1
@@ -372,20 +374,26 @@ bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range) {
   G <- mean(sumstab[aa:bb,4]) #average over the last values to stabilize the sum.
   
   #  Computation of the term D in Bertail and Dudek's Bernoulli paper
-  res <- vector(length=period)*0
-  KK <- ceiling(4*n^(2/3)) # it was ceiling(n^(2/3))
-  KK1 <- KK-1
-  for (i in 0:KK1) {
-    res <- res + acfCoeff(x,i,12)/pi }
-  
+  res1 <- vector(length=period)*0
+  len_res=length(ll:lld)
+  table_res=numeric(len_res)
+  for (KK in ll:lld){
+    ii=1
+    for (i in 0:(KK-1)) {
+      res1 <- res1 + acfCoeff(x,i,12)/pi }
+    table_res[ii]=res1
+    ii=ii+1
+  }
+  res=mean(res1)
   # computation of D
-  D <- sum(abs(res)^2)*4*((2*pi*period)^2)/3
+  D <- sum(abs(res)^2)*4*((pi*period)^2)/3
   
   if ((method == "EMBB") | (method == "CEMBB")){ # nopt for EMBB and CEMBB
     nopt <- ceiling((2*G^2/D)^(1/3)*n^(1/3))
+    
   }
   else { # nopt for GSBB and CGSBB
-  nopt <- ceiling((2*G^2/D)^(1/3)*n^(1/3))
+    nopt <- ceiling((2*G^2/D)^(1/3)*n^(1/3))
     if (nopt%%period<period/2) {
       nopt <- (nopt%/%period)*period+1
     }
@@ -394,81 +402,102 @@ bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range) {
     }
   }
   # MSE function for EMBB
-  MSE <- function(b,t=n,D1=D,G1=G){ 
+  MSE <- function(b,t=n,D1=D,G1=G){
     MSeval=b/t*D1+G1^2/b^2
     MSeval
   }
-
+  
   if (PLT) {
     if ((method == "EMBB") | (method == "CEMBB")){
       y_min=MSE(nopt)
       x_min <- nopt
       plot(2:plot_range,MSE(2:plot_range))
       points(x_min, y_min, pch = 16, col = "red")
-      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col= "blue")
     }
     else{
-      kd1 <- seq(period+1,plot_range,by=period) 
+      kd1 <- seq(period+1,plot_range,by=period)
       kdd1 <- seq(period-1,plot_range,by=period)
       domain=sort(c(kd1, kdd1)) # the subset of the points kd+1 and kd+d-1
       y_min=MSE(nopt)
       x_min <- nopt
       plot(domain,MSE(domain))
       points(x_min, y_min, pch = 16, col = "red")
-      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col= "blue")
     }
   }
   return(nopt)
 }
 
-bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE, method, plot_range) {
+bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE, method,
+                                     plot_range) {
   
   n <- length(x) #length of the time series
   b <- floor(n^(1/3)) # prior size of the blocks
-  bm <- floor(n^(2/3))   # maximum block size
+  # bm <- floor(n^(2/3))   # maximum block size
   
   # Automatic choice of the block length for the overall mean.
-
-  ll <- floor(n^(1/4))+2*period
-  lld <- floor(n^(2/3))+2*period
+  
+  #check ranges
+  ll <- floor(n^(1/3))+2*period # it was floor(n^(1/4))+2*period
+  lld <- floor(n^(1/2))+2*period # it was floor(n^(2/3))+2*period
   nld <- lld-ll+1 # number of estimation of the "truncated sums"
-
+  
   #initialize G1
   G1 <- 0
-
+  
   # Computation of G_d in Bertail and Dudek's Bernoulli paper
   # the value G is computed for different trucation levels nld
   # then averaged for different levels between nld and lld
-
+  
   sumstab <- matrix(0,nld,4)
   G1 <- matrix(0,period, 1)
   for (KK in ll:lld){
     # computation of the seasonal ACF
     SACF1 <- seasonalACF(x,(1:KK),period)
     #positive part of the sum
-    scal1 <- t(SACF1)%*%as.vector(1:KK)
-  
+    scal1 <- t(SACF1)%*%as.vector(1:KK/period)
+    
     # negative part of the sum
-  
+    
     SACF2 <- seasonalACF(x,(KK-1:KK),period)
-    scal2 <- t(SACF2)%*%as.vector(floor(1:KK))
+    scal2 <- t(SACF2)%*%as.vector(floor(1:KK/period))
     G2 <- as.matrix(scal1+scal2)
     G1 <- cbind(G1,G2)
   }
   aa <- dim(G1)[2]
   bb <- floor(aa/2)
-  G1 <- G1[,bb:aa] 
+  G1 <- G1[,bb:aa]
   G <- apply(G1, 1, mean)
-
+  
   GsSQ <- sum(G^2)
-#  Computation of the term D in Bertail and Dudek's Bernoulli paper
-  Ds=4/3*sum(seasonalVar(x,period)^2)*(2*pi*period)^2 
+  #  Computation of the term D in Bertail and Dudek's Bernoulli paper
+  sumstabD <- matrix(0,nld,4)
+  D1 <- matrix(0,period, 1) # why here we do range while before for the mean (also in the paper) we had ceiling(4*n^{1/4})??
+  for (KK in ll:lld){
+    # computation of the seasonal ACF
+    SACF1D <- seasonalACF(x,(1:KK),period)
+    #positive part of the sum
+    scal1D <- t(SACF1D)%*%as.vector(1:KK/period)
+    
+    # negative part of the sum
+    
+    SACF2D <- seasonalACF(x,(KK-1:KK),period)
+    scal2D <- t(SACF2D)%*%as.vector(1:KK/period)
+    D2 <- as.matrix(scal1D+scal2D)
+    D1 <- cbind(D1,D2)
+  }
+  aa <- dim(D1)[2]
+  bb <- floor(aa/2)
+  D1 <- D1[,bb:aa]
+  D1s <- apply(D1, 1, mean)*period
+  DsSQ <- 4/3*sum(D1s^2)
   
   if ((method == "EMBB") | (method == "CEMBB")){ # nopt for EMBB and CEMBB
-    nopt <- ceiling((2*GsSQ/Ds)^(1/3)*n^(1/3))
+    nopt <- ceiling((2*GsSQ/DsSQ)^(1/3)*n^(1/3))
   }
   else { # nopt for GSBB and CGSBB
-    nopt <- ceiling((2*GsSQ/Ds)^(1/3)*n^(1/3))
+    nopt <- ceiling((2*GsSQ/DsSQ)^(1/3)*n^(1/3))
     if (nopt%%period<period/2) {
       nopt <- (nopt%/%period)*period+1
     }
@@ -476,27 +505,27 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE, method, plot_range) {
       nopt <- (nopt%/%period+1)*period-1
     }
   }
-  MSE <- function(b,t=n,d1=period,D1=Ds,G1=GsSQ){ 
+  MSE <- function(b,t=n,d1=period,D1=DsSQ,G1=GsSQ){
     MSeval=b/t*D1+G1/b^2
     MSeval
-  } 
+  }
   if (PLT) {
     if ((method == "EMBB") | (method == "CEMBB")){
       y_min=MSE(nopt)
       x_min <- nopt
       plot(2:plot_range,MSE(2:plot_range))
       points(x_min, y_min, pch = 16, col = "red")
-      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col= "blue")
     }
     else{
-      kd1 <- seq(period+1,plot_range,by=period) 
+      kd1 <- seq(period+1,plot_range,by=period)
       kdd1 <- seq(period-1,plot_range,by=period)
       domain=sort(c(kd1, kdd1)) # the subset of the points kd+1 and kd+d-1
       y_min=MSE(nopt)
       x_min <- nopt
       plot(domain,MSE(domain))
       points(x_min, y_min, pch = 16, col = "red")
-      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col = "blue")
+      text(x_min, y_min, labels = paste("Min MSE:", y_min), pos = 3, col= "blue")
     }
   }
   return(nopt)

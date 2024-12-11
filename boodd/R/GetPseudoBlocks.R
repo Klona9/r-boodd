@@ -71,9 +71,6 @@
 
 GetPseudoBlocks <- function(x, s, eps_opt, delta_opt, p_XiXip1) {
   # Check if 'x' is a numeric vector
-  if (!is.numeric(x)) {
-    stop("Error: 'x' must be a numeric vector.")
-  }
   
   # Check if 's', 'eps_opt', 'delta_opt', and 'p_XiXip1' are numeric and of length 1
   if (!is.numeric(s) || length(s) != 1) {

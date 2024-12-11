@@ -50,10 +50,6 @@
 
 GetBlocks<-function(X, atom,m=quantile(X,0.05),M=quantile(X,0.95)) {
   # Fix a level of truncation for robustified estimators, by default 0.05 and 0.95 quantiles
-  # Check if 'x' is a numeric vector
-  if (!is.numeric(X)) {
-    stop("Error: 'X' must be a numeric vector.")
-  }
   
   # Check if 'atom' is numeric and not empty
   if (!is.numeric(atom) || length(atom) != 1) {

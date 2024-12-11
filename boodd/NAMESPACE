@@ -65,7 +65,9 @@ export(
     "tft_boot", 
     "para.boot", 
     "rate.sub", 
-    "rate.block.sub"
+    "rate.block.sub", 
+    "best.sub.size.iid", 
+    "best.block.sub.size"
 )
 
 S3method(plot,boodd)
@@ -91,7 +93,7 @@ importFrom("methods", "formalArgs")
 importFrom("tseries", "adf.test", "arma", "garch")
 importFrom("grDevices", "rgb")
 importFrom("graphics","abline","hist","layout","lines","plot",
-             "text", "curve", "legend", "polygon", "points", "matlines")
+             "text", "curve", "legend", "polygon", "points", "matlines", "par")
 importFrom("stats","IQR","arima","coef","density","dnorm",
              "frequency","is.ts","median","qnorm","quantile",
              "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var", 
