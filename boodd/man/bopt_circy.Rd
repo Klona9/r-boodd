@@ -14,85 +14,75 @@ bopt_circy(
 )
 }
 \arguments{
-\item{x}{A time series data vector.}
+\item{x}{A numeric vector representing a periodically correlated time series.}
 
-\item{period}{A period of the time series.}
+\item{period}{An integer; period length of \code{x}.}
 
-\item{PLT}{(logical) TRUE if the function plots the Mean Square Error (MSE)
-of the overall mean for various block lengths.}
+\item{PLT}{Logical. If \code{TRUE} the function plots the Mean Square Error (MSE)
+of the bootstrap variance estimator for various block lengths. By default
+it is equal to \code{FALSE}.}
 
-\item{parameter}{A bopt_circy parameter (look for details).}
+\item{parameter}{The possible bopt_circy parameters are:
+\itemize{
+\item \code{"mean"},
+\item \code{"seasonal mean"}.
+}}
 
-\item{method}{A parametor to chose for what kind of bootstrap we whant to compute
-the optimal length of block. If \code{method} = EMBB it will return optimal length
-for EMBB and CEMBB, if \code{method} = GSBB, it will return the otimal length for
-GSBB and CGSBB}
+\item{method}{A choice of the block bootstrap method:
+\itemize{
+\item \code{"GSBB"} - Generalized Seasonal Block Bootstrap,
+\item \code{"CGSBB"} - Circular version of GSBB,
+\item \code{"EMBB"} - Extension of Moving Block Bootstrap,
+\item \code{"CEMBB"} - Circular version of EMBB.
+}}
 
-\item{plot_range}{A parameter changing the size of the x-axis range in the
-plotting. By default plot_range = 10.}
+\item{plot_range}{If \code{PLT=TRUE}, a parameter changing the range of the x-axis in the
+plot of MSE. By default \code{plot_range = 10}.}
 }
 \value{
-Returns the optimal block length as a numeric value, calculated for the
-given periodically correlated time series.
+Returns the optimal block length (integer) for the chosen block bootstrap method.
 }
 \description{
 Calculates the optimal block length for Generalized Seasonal
-Block Bootstrap (GSBB)
-and Extension of Moving Block Bootstrap (EMBB) algorithms for periodically
-correlated time series.
+Block Bootstrap (GSBB), Extension of Moving Block Bootstrap (EMBB),
+and their circular versions CGSBB and CEMBB for periodically
+correlated time series, in the problems of the overall mean
+and seasonal means estimation.
 }
 \details{
-The possible values of the \code{parameter} argument are:
-\emph{"mean"}, \emph{"seasonal mean"}.
-Using \code{parameter= "mean"} we choose the option that we compute
-The function \code{bopt_circy} computes the optimal block length for bootstrap
-algorithms suitable for handling periodically correlated (PC) time series.
-The calculation is based on minimizing the mean square error of the overall
-mean estimation. The function utilizes the seasonal autocorrelation function (ACF)
-and other statistical measures to determine the most effective block length
-for the bootstrap process. If \code{PLT} is set to TRUE, the function also provides
-a visual plot of MSE against different block lengths.
+For each bootstrap method implemented here,
+the function \code{bopt_circy} computes the optimal block length
+for periodically correlated (PC) time series.
+The optimal block length is obtained by minimization of the
+MSE of the bootstrap variance estimator (see Bertail and Dudek (2024)).
+For the \code{GSBB} and \code{CGSBB} the optimal block length has the form
+\eqn{k\cdot d \pm 1}, where \eqn{d} is a period length and \eqn{k} is a positive
+integer. For the \code{EMBB} and \code{CEMBB} the optimal block length can be of any length.
+}
+\examples{
+# Generate a periodically correlated time series
+n=200
+b <- arima.sim(n = n, model = list(ar = c(0.5, 0.4), na = 0.5))
+period <- 12 
+x <- 5*cos(2 * pi /period * (1:n))+5*b * cos(2 * pi /period * (1:n))
+# Calculate the optimal block length for GSBB
+optimal_choice <- bopt_circy(x, period, parameter= "mean", method= "GSBB")
+print(optimal_choice)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-Patrice Bertail, Anna E. Dudek. \emph{Optimal choice of bootstrap block
-length for periodically correlated time series}. 2022. hal-03472199v2
+Bertail, P. and Dudek, A.E. (2024). Optimal choice of bootstrap block length
+for periodically correlated time series, \emph{ Bernoulli}, \bold{30}, 2521-2545.
 }
 \seealso{
-\code{\link{blockboot.seasonal}}
+\code{\link{blockboot.seasonal}}, \code{\link{embb.sample}}.
 }
-\keyword{#}
-\keyword{0.4),}
-\keyword{0.5))}
-\keyword{12}
-\keyword{200,}
-\keyword{<-}
-\keyword{=}
-\keyword{Assuming}
-\keyword{Bootstrap}
-\keyword{Calculate}
-\keyword{Generate}
-\keyword{a}
-\keyword{arima.sim(n}
+\keyword{"Bootstrap"}
+\keyword{"MSE"}
+\keyword{"Optimal}
+\keyword{"Periodically}
 \keyword{block}
-\keyword{bopt_circy(ts,}
-\keyword{c(0.5,}
-\keyword{correlated}
-\keyword{for}
-\keyword{length}
-\keyword{list(ar}
-\keyword{model}
-\keyword{monthly}
-\keyword{na}
-\keyword{optimal}
-\keyword{optimal_choice}
-\keyword{period}
-\keyword{period)}
-\keyword{periodically}
-\keyword{print(optimal_choice)}
-\keyword{series}
-\keyword{the}
-\keyword{time}
-\keyword{x}
+\keyword{correlated"}
+\keyword{length"}

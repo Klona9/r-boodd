@@ -34,7 +34,7 @@
 #'             Efron, B., Tibshirani, R. (1993). 
 #'             \emph{An Introduction to the Bootstrap}, Chapman and Hall.
 #' @seealso \code{\link{confint.boodd}}, \code{\link{summary.boodd}}.
-#' @keywords bootstrap, plotting
+#' @keywords Bootstrap, Plotting
 #' @export
 #' @examples
 #' B <- 299

@@ -20,56 +20,54 @@
 #' @param g A numeric function taking \code{length(XI)} arguments.
 #' @param B A positive integer; the number of bootstrap samples.
 #' @param order The order of the autoregressive sieve process (integer). 
-#'        If not specified, it defaults to 
-#'        \deqn{\left \lfloor  4 * (length(x) / log(length(x)))^{1/4}\right \rfloor.}
-#' @param kernel A character string specifying the smoothing kernel to use.
+#'        If not specified, it is set by default as
+#'        \deqn{\left \lfloor  4 * (length(x) \log(length(x)))^{1/4}\right \rfloor.}
+#' @param kernel A character string specifying the smoothing kernel. The possible choices are: 
+#' 'normal', 'box' and 'epanechnikov'.
 #' @param bandwidth The kernel bandwidth smoothing parameter.
 #' @details 
 #' The idea underlying the Aided Frequency Bootstrap is
 #' importance sampling. It was introduced by Kreiss and Paparoditis (2003) and
 #' allows to better mimic the asymptotic covariance structure of the
-#' periodogram in the bootstrap world. Kreiss and Paparoditis (\cite{KP2003})
+#' periodogram in the bootstrap world. Kreiss and Paparoditis (2003)
 #' considered a spectral density which is easy to estimate (typically based on
 #' a sieve AR representation of the time series), say \eqn{f_{AR}(\omega)}.
-#' Then putting
 #' The argument \code{x} is supposed to be a sample of a real valued zero-mean
 #' stationary time series.
-#' 
+#'
 #' The autoregressive sieve process of order \eqn{l=l(n)} is modelled as
-#' \deqn{X_{t}=\sum_{k=1}^{l}\psi_{k}X_{t-k}+\epsilon_{t}
-#' }
+#' \deqn{X_{t}=\sum_{k=1}^{l}\psi_{k}X_{t-k}+\epsilon_{t}}
 #' with \eqn{E(\epsilon_{t})=0, Var(\epsilon_{t})=\sigma^{2}(l)}.
-#' 
+#'
 #' We estimate functionals of the spectral density \eqn{T(f)} of the form
 #' \deqn{
-#'   T(f)=g(A(\xi,f))
+#'  T(f)=g(A(\xi,f))
 #' }
-#' where \eqn{g} is a third order differentiable function,\
-#' \deqn{A(\xi,f)=(  \int_{0}^{\pi}\xi_{1}(\omega)f(\omega)d\omega,\int_{0}^{\pi
+#' where \eqn{g} is a third order differentiable function,
+#' \deqn{A(\xi,f)=\left(  \int_{0}^{\pi}\xi_{1}(\omega)f(\omega)d\omega,\int_{0}^{\pi
 #' }\xi_{2}(\omega)f(\omega)d\omega,\dots,\int_{0}^{\pi}\xi_{p}(\omega
-#' )f(\omega)d\omega)
+#' )f(\omega)d\omega\right)
 #' }
 #' and
 #' \deqn{
-#'   \xi=(\xi_{1},\dots,\xi_{p}): [0,\pi] \rightarrow R^p.
-#' }
-#' 
-#' 
-#' If the \code{order} argument is not specified, its default value is 
-#' \eqn{\left \lfloor  (4*(n/log(n))^{1/4})\right \rfloor}.
-#' 
-#' The \code{kernel} argument has the same meaning as with the \code{\link{freqboot}}
+#'  \xi=(\xi_{1},\dots,\xi_{p}): [0,\pi] \rightarrow R^p.
+#' } 
+#'
+#' If the \code{order} argument is not specified, its default value is
+#' \eqn{l=\left \lfloor  (4*(n\log(n))^{1/4})\right \rfloor}, where \code{n} is the length of \code{x}.
+#'
+#' The \code{kernel} argument has the same meaning as in the \code{\link{freqboot}}
 #' function.
 #' @return \code{aidedboot} returns an object of class \code{boodd} 
 #' (see \link{class.boodd}).
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #'
 #' Kreiss, J.-P. and Paparoditis, E. (2003). Autoregressive aided
 #' periodogram bootstrap for time series. \emph{Ann. Stat.} \bold{31} 1923--1955.
 #' 
 #' @seealso \code{\link{freqboot}}.
-#' @keywords bootstrap, frequency domain, periodogram
+#' @keywords Bootstrap "Frequency domain" Periodogram
 #' @export
 #' @examples 
 #' n <- 200

@@ -16,83 +16,93 @@ blockboot(
 )
 }
 \arguments{
-\item{x}{A time series data.}
+\item{x}{A vector or a time series.}
 
 \item{func}{The function to apply to each sample.}
 
-\item{B}{A positive integer; the number of bootstrap samples.}
+\item{B}{A positive integer; the number of bootstrap replications.}
 
-\item{length.block}{A length of blocks.}
+\item{length.block}{The length of the blocks.}
 
-\item{method}{The block bootstrap method.}
+\item{method}{The block bootstrap method. The possible values of the \code{method} argument are:
+\emph{"movingblock"}, \emph{"nonoverlapping"},
+\emph{"circular"} or \emph{"stationary"}.
+If it is not specified, the default method is \emph{"movingblock"}.
+Method names may be abbreviated.}
 
-\item{moon}{Logical or NULL. When \code{moon = NULL} (default), \code{blockboot}
-performs a regular block bootstrap without subsampling, using the entire dataset.
-If \code{moon = TRUE}, the function instead performs a subsample bootstrap,
-drawing a subset of blocks defined by \code{moonsize}.
-Ensure that \code{moonsize} is specified and that it is less than
-\code{n - 5}, where \code{n} is the total length of the data.}
+\item{moon}{Integer or \code{NULL}. When \code{moon = NULL} (default), \code{blockboot}
+performs a regular block bootstrap without subsampling.
+If \code{moon} is equal to some integer value,
+the function creates block bootstrap samples of size \code{moon}, drawing blocks of
+length \code{length.block}.
+Ensure that \code{moon} is less than
+\code{n - 5}, where \code{n} is the size of the data.}
 
 \item{replace}{Logical. If \code{replace = TRUE} (default), the function performs block
-bootstrap with replacement. If \code{replace = FALSE}, it performs subsampling without replacement.}
+bootstrap with replacement. If \code{replace = FALSE}, it performs Block Bootstrap
+Subsampling without replacement. In this case \code{moon} should be specified.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-\code{blockboot} returns an object of class \code{boodd}.
+An object of class \code{boodd}.
 }
 \description{
 The function applies block bootstrap methods to a time series.
 
 This function allows the following block bootstrap methods to be
-used: the Moving Block Bootstrap (\cite{kunsch} and \cite{LiuSi92}),
-the Nonoverlapping Block Bootstrap (\cite{Carlstein1986}), the Circular
-Block Bootstrap (\cite{PolRom92}), the Stationary Bootstrap
-(\cite{PolRom94}) and the Generalized Seasonal Block Bootstrap
-(\cite{DLPP2014}).
+used: the Moving Block Bootstrap (Kunsch (1989), Liu and Singh (1992)),
+the Nonoverlapping Block Bootstrap (Carlstein (1986)), the Circular
+Block Bootstrap (Politis and Romano (1992)), and the Stationary Bootstrap
+(Politis and Romano (1994)).
 }
 \details{
-The possible values of the \code{method} argument are:
-\emph{"movingblock"}, \emph{"nonoverlapping"},
-\emph{"circular"} or \emph{"stationary"}.
-If it is not specified, the default method is \emph{"movingblock"}.
-Method names may be abbreviated.
+Nonoverlapping Block Bootstrap (NBB) consists in cutting the original time
+series into nonoverlapping blocks of fixed length \code{length.block} and in
+resampling these blocks to reconstruct a
+bootstrap time series.
+Moving Block Bootstrap (MBB) consists in drawing independently overlapping blocks
+of fixed size \code{length.block} to reconstruct a bootstrap time series of
+length of the original process.
+Circular Block Bootstrap (CBB) consists in wrapping the data on a circle and to
+create the corresponding overlapping blocks, so that each value of the time series
+appears globally the same number of times in all the blocks. This generally reduce the
+bias of the bootstrap distribution.
+Stationary Bootstrap (SB) is based on blocks with random length, which ensure that
+the bootstrap sample is stationary.
 }
 \examples{
-B <- 299
+B <- 999
 data(airquality)
 x <- airquality$Wind
 n <- length(x)
 b <- floor(sqrt(n))
 boo1 <- blockboot(x,mean,B,b,method="moving")
-plot(boo1,main="MBB")
+plot(boo1,main="MBB", nclass=30)
+confint(boo1, method="all")
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+#' Carlstein E. (1986). The use of subseries methods for
+estimating the variance of a general statistic from a stationary time series.
+\emph{Annals of Statist.}, \bold{14}, 1171-1179.
 
 Künsch, H. (1989). The jackknife and the bootstrap for
 general stationary observations. \emph{Ann. Statist.}, 17, 1217-1241.
 
 Liu, R. and Singh, K. (1992). Moving block jackknife and
-bootstrap capture weak dependence. Exploring the Limits of Bootstrap, Wiley
-Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 225-248.
+bootstrap capture weak dependence. \emph{Exploring the Limits of Bootstrap},
+Series in Probab. Math. Statist. Wiley, New York, pp 225-248.
 
 Politis, D.N. and Romano, J.P. (1994). The stationary
-bootstrap. \emph{J. Amer. Statist. Assoc.}, 89, 1303--1313.
+bootstrap. \emph{J. Amer. Statist. Assoc.}, \bold{89}, 1303--1313.
 
 Politis, D.N. and Romano, J.P. (1992).
 A circular block-resampling procedure for stationary data.
 \emph{Exploring the Limits of Bootstrap},
-Wiley Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 263-270.
-
-Dudek, A.E., Leśkow, J., Paparoditis, E. and Politis, D. (2014a). A
-generalized block bootstrap for seasonal time series. \emph{J. Time Ser.
-Anal.}, 35, 89-114.
-
-Carlstein E. (1986). The use of subseries methods for
-estimating the variance of a general statistic from a stationary time series.
-\emph{Annals of Statist.}, 14, 1171-1179.
+Series in Probab. Math. Statist. Wiley, New York, pp 263-270.
 }
 \seealso{
 {\code{\link{boots}},
@@ -102,4 +112,6 @@ estimating the variance of a general statistic from a stationary time series.
 \code{\link{fieldboot}},
 \code{\link{jackVarBlock}}}.
 }
-\keyword{bootstrap}
+\keyword{"Bootstrap"}
+\keyword{"Moving}
+\keyword{block"}

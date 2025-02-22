@@ -39,7 +39,7 @@
 #' Lahiri, S.N. (2003). \emph{Resampling Methods for Dependent Data}. Springer,
 #' New York.
 #' @seealso \code{\link{aidedboot}}.
-#' @keywords frequency domain, bootstrap, spectral analysis, time series
+#' @keywords "Frequency domain" Bootstrap "Spectral analysis" "Time series"
 #' @export
 #' @examples 
 #' set.seed(123)

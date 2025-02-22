@@ -33,7 +33,7 @@
 #'             of arbitrary order. \emph{Journal of the Royal Statistical Society},
 #'              Series B, 62, 461-477.
 #' @seealso \code{\link{freqboot}}, \code{\link{aidedboot}}.
-#' @keywords bootstrap, time series, autoregressive process
+#' @keywords Bootstrap "Time series" "Autoregressive process"
 #' @export
 #' @examples 
 #' n <- 200

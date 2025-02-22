@@ -4,7 +4,17 @@
 \alias{GetPseudoBlocks}
 \title{Computing the pseudo-regenerative blocks}
 \usage{
-GetPseudoBlocks(x, s, eps_opt, delta_opt, p_XiXip1)
+GetPseudoBlocks(
+  x,
+  s,
+  eps_opt,
+  delta_opt,
+  p_XiXip1,
+  m = min(x),
+  M = max(x),
+  func = sum,
+  ...
+)
 }
 \arguments{
 \item{x}{A numeric vector representing a Markov process.}
@@ -16,23 +26,35 @@ GetPseudoBlocks(x, s, eps_opt, delta_opt, p_XiXip1)
 \item{delta_opt}{A lower bound of the transition probability.}
 
 \item{p_XiXip1}{A vector of the estimated transition density kernel.}
+
+\item{m}{Optional numeric, the lower truncation threshold (default is min of
+\code{x}, no truncation of small value).}
+
+\item{M}{Optional numeric, the upper truncation threshold (default is max of
+\code{x}, no truncation of large value).}
+
+\item{func}{a function to be computed on pseudo-regeneration blocks, by default the sum.}
+
+\item{...}{Additional arguments passed to the function \code{func}.}
 }
 \value{
 Returns a list containing:
 \enumerate{
-\item A matrix with columns:
+\item A data frame with columns:
 \itemize{
-\item \code{x}: The values of the process \code{x}.
-\item \code{Bnumber}: A cumulative sum that effectively assigns a block number to each point in \code{x}.
-\item \code{regen}: If 1, it denotes the regeneration times.
+\item \code{x}: The values of the process.
+\item \code{Bnumber}: Block numbers assigned to each point in \code{x}.
+\item \code{regen}: Indicator (1 or 0) of regeneration times.
 }
 \item A matrix with columns:
 \itemize{
-\item Number of regenerations.
-\item Number of observations in each regenerative block.
-\item Maximum value of \code{x} in each regenerative block.
-\item First value of the process \code{x} in each regenerative block.
-\item Maximum value of \code{x} for each regenerative block, excluding the first element of the block. This is computed only if the block contains more than one element.
+\item Block number.
+\item Block length (number of observations).
+\item Truncated sum of \code{func} applied to block values.
+\item Total observations per block within truncation bounds.
+\item Winsorized sum of \code{func} on block values.
+\item Start index of the block.
+\item End index of the block.
 }
 \item Total number of regeneration times.
 }
@@ -69,7 +91,7 @@ f=fastNadaraya(X,h)
 eps = sm$epsilon
 delta = sm$delta
 m = sm$s
-Pseudo_blocks=GetPseudoBlocks(X, m, eps_opt = eps, delta_opt = delta, p_XiXip1 = f )
+Pseudo_blocks=GetPseudoBlocks(X, m, eps_opt = eps, delta_opt = delta, p_XiXip1 = f,func=sum)
 }
 \seealso{
 \code{\link{findBestEpsilon}},

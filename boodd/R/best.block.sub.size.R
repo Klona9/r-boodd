@@ -10,55 +10,32 @@
 #' @aliases best.block.sub.size
 #' @title Optimal Block Subsampling Size
 #' @description This function determines the optimal block size for subsampling 
-#' using a distance-based method. It applies the circular block bootstrap and 
+#' using a distance-based method. It applies the Circular Block Bootstrap and 
 #' calculates Kolmogorov distances to select the most suitable subsampling size.
 #' @param X A numeric vector or time series data.
-#' @param func A function to be applied to the blocks, estimating a statistic.
+#' @param func A function applied to the blocks.
 #' @param PLT Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
-#' versus subsampling sizes and intermediate regression results.
-#' @param qq A numeric value in the interval (0, 1). Determines the scaling 
+#' versus subsampling sizes.
+#' @param qq A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 #' factor for subsampling sizes. Higher values result in more subsampling 
-#' distributions being computed. Default is \code{0.75}.
+#' distributions being computed. Default is \eqn{0.75}.
 #' @param ... Optional additional arguments passed to the \code{func} function.
 #' @details The procedure relies on the method proposed by Bickel and Sakov (2008) 
 #' for determining optimal subsampling sizes. It computes a range of subsampling 
 #' distributions for sizes proportional to powers of \code{qq}. The function 
 #' then evaluates the Kolmogorov distance between consecutive subsampling 
 #' distributions to identify the optimal block size.
-#'
-#' The function uses the circular block bootstrap for generating subsamples.
-#' Ensure that \code{qq} is set such that \eqn{floor(-log(length(X))/log(qq)) >= 3}; 
-#' otherwise, the function will throw an error.
+#' The function uses the Circular Block Bootstrap for generating subsamples.
+#' Ensure that \code{qq} is set such that \eqn{\lfloor-\log(length(X))/\log(qq)\rfloor \leq 3}; 
+#' otherwise, the function will return an error.
 #' @return Returns the optimal block size for subsampling.
-#' If \code{PLT = TRUE}, a plot of Kolmogorov distances versus subsampling 
-#' sizes is also displayed. 
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' If \code{PLT = TRUE}, a plot of Kolmogorov distances between consecutive subsampling distributions
+#' versus subsampling sizes is also displayed. 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' Künsch, H. (1989). The jackknife and the bootstrap for
-#' general stationary observations. \emph{Ann. Statist.}, 17, 1217-1241.
-#' 
-#' Liu, R. and Singh, K. (1992). Moving block jackknife and
-#' bootstrap capture weak dependence. Exploring the Limits of Bootstrap, Wiley
-#' Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 225-248.
-#' 
-#' Politis, D.N. and Romano, J.P. (1994). The stationary
-#' bootstrap. \emph{J. Amer. Statist. Assoc.}, 89, 1303--1313.
-#' 
-#' Politis, D.N. and Romano, J.P. (1992).
-#' A circular block-resampling procedure for stationary data.
-#' \emph{Exploring the Limits of Bootstrap},
-#' Wiley Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 263-270.
-#' 
-#' 
-#' Dudek, A.E., Leśkow, J., Paparoditis, E. and Politis, D. (2014a). A
-#' generalized block bootstrap for seasonal time series. \emph{J. Time Ser.
-#' Anal.}, 35, 89-114.
-#' 
-#' Carlstein E. (1986). The use of subseries methods for
-#' estimating the variance of a general statistic from a stationary time series.
-#' \emph{Annals of Statist.}, 14, 1171-1179.
-#' 
+#' Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and 
+#' confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985. 
 #' @seealso {\code{\link{block.sub}},
 #' \code{\link{rate.sub}},
 #' \code{\link{rate.block.sub}}}.
@@ -67,10 +44,8 @@
 #' @examples 
 #'  set.seed(12345)
 #'  n = 1000 # sample size
-#'  # generating an AR(1) gaussian process with variance 1
+#'  # generating an AR(1) Gaussian process with variance 1
 #'  ts = arima.sim(n=n,model=list(ar=c(0.4)))*sqrt(1-0.4^2)
-#'  par(mfrow=c(2,1))
-#'  # subsampling blocks with estimated rate
 #'  bopt1=best.block.sub.size(ts,mean)
 ##
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/fieldbootP.R
 \name{fieldbootP}
 \alias{fieldbootP}
-\title{Bootstrap sample of the random field}
+\title{Bootstrap Sample from the Random Field}
 \usage{
 fieldbootP(
   arr,
@@ -11,56 +11,68 @@ fieldbootP(
 )
 }
 \arguments{
-\item{arr}{The data array, a multidimensional array representing the discrete
-random field.}
+\item{arr}{A multidimensional real-valued array; it represents a random field on a grid of dimension
+equals to dimension of the \code{arr}.}
 
-\item{length.block}{A scalar or a vector of block lengths for the bootstrap.}
+\item{length.block}{An integer or vector of integers; it specified the block lengths for blocks.
+If a scalar is provided, the same block length is used for all dimensions.}
 
-\item{method}{The method for array reconstruction, either \code{movingblock},
-\code{nonoverlapping}, or \code{circular}. Default is \code{movingblock}.}
+\item{method}{The method for array reconstruction:
+\itemize{
+\item \code{"movingblock"} - Moving Block Bootstrap,
+\item \code{"nonoverlapping"} - Nonoverlapping Block Bootstrap,
+\item \code{"circular"} - Circular Block Bootstrap (obtained by wrapping the field on the torus).
+Default is \code{"movingblock"}.
+}}
 }
 \value{
 Returns a bootstrap sample of given \code{arr}.
 }
 \description{
-Function returns a bootstrap sample of the random field using
-various block bootstrap methods such as Moving Block, Circular Block, or
-Nonoverlapping Block Bootstrap.
+Function returns a bootstrap sample of the random field on a lattice, using
+various block bootstrap methods such as moving block, circular block, or
+nonoverlapping block bootstrap.
 }
 \details{
 In the case of random fields, the blocks \eqn{B_{i}}'s are random matrices of size
-\eqn{(p,b)}. From the set \eqn{\mathcal{B}=\{B_{1},B_{2},\dots,B_{q}\},} we select
-randomly with replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}}. The
-probability of choosing any block is \eqn{1/q]}.
+\code{length.block}. From the set of all blocks
+\eqn{\mathcal{B}=\{B_{1},B_{2},\dots,B_{q}\},} we select
+randomly with replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}} and bind them together. The
+probability of choosing any block is \eqn{1/q}.
 }
 \examples{
 \dontrun{
-set.seed(123)
-arr <- array(rnorm(1000), dim = c(10, 10, 10))
-res <- fieldbootP(arr, length.block = c(2, 2, 2), method='circular')
-print(res)
+library(geoR)
+N=10
+n=N^2
+sim <- grf(n, grid="reg", cov.pars=c(1, .25), nsim=1)
+image(sim) 
+arr=array(sim$data,dim=c(N,N))
+mb=fieldbootP(arr,length.block=c(2,2),method="movingblock")
+simb=sim
+simb$data=as.vector(mb)
+image(simb)
 }
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-P. Bertail, D. N. Politis, N. Rhomari (2000). Subsampling continuous
+Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous
 parameter random fields and a Bernstein inequality,  \emph{Statistics},
-33(4), 367-392.
+\bold{33}, 367-392.
 
-D.J. Nordman, S.N. Lahiri (2004). On optimal spatial subsample size for
-variance estimation, \emph{The Annals of Statistics}, 32(5), 1981-2027.
+Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for
+variance estimation, \emph{The Annals of Statistics}, \bold{32}, 1981-2027.
 
-D.N.Politis, J.P.Romano (1993). Nonparametric Resampling for Homogeneous
-Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, 47(2),   301-328.
-
-D.N.Politis, J.P.Romano (1994). Large Sample Confidence Regions Based on
-Subsamples under Minimal Assumptions,  \emph{Ann. Statist.}, 22(4), 2031-2050.
+Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous
+Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, \bold{47}, 301-328.
 }
 \seealso{
-\code{\link{fieldboot}}, \code{\link{field.sub}}
+\code{\link{blockboot}},
+\code{\link{jackVarField}},
+\code{\link{field.sub}}, \code{\link{fieldboot}}.
 }
-\keyword{bootstrap,}
-\keyword{fields}
-\keyword{random}
+\keyword{"Bootstrap"}
+\keyword{"Random}
+\keyword{fields"}

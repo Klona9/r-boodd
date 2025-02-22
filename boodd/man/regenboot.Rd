@@ -4,7 +4,17 @@
 \alias{regenboot}
 \title{Regenerative Bootstrap.}
 \usage{
-regenboot(x, func, B, ..., atom, small = NULL, s = median(x), plotIt = FALSE)
+regenboot(
+  x,
+  func,
+  B,
+  ...,
+  atom,
+  small = NULL,
+  s = median(x),
+  plotIt = FALSE,
+  moon = length(x)
+)
 }
 \arguments{
 \item{x}{A vector representing a Markov chain.}
@@ -24,6 +34,9 @@ finite state Markov chains.}
 
 \item{plotIt}{(logical) TRUE if the function returns a plot of the optimal
 value of epsilon.}
+
+\item{moon}{An optional agument for moon bootstrap. By default it is equal to
+the length of process \code{x}.}
 }
 \value{
 returns an object of class \code{boodd} (see \link{class.boodd}).

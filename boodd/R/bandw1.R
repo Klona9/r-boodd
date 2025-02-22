@@ -3,22 +3,24 @@
 # 
 # "bandw1(y)" --
 # 
-# Compute the bandwidth for the Nadaraya-Watson estimators.
+# Compute the bandwidth for the kernel density estimators.
 # 
 # ------------------------------------------------------------------------
 ##
 #' @aliases bandw1
-#' @title Computing the bandwidth of the process
-#' @description The function compute the bandwidth for the process using the 
-#' Silverman's rule.
-#' @param y A numeric vector representing a Markov process.
-#' @details The function compute the optimal bandwidth of the given process \code{y}
+#' @title Computing the Bandwidth of the Kernel Density Estimators.
+#' @description The function computes the bandwidth of a smoothed kernel density estimators
+#'  using Silverman's rule.
+#' @param y A numeric vector representing a Markov process of a vector of points.
+#' @details The function compute the bandwidth 
 #' using the following formula: 
-#' \deqn{h=0.9An^{-1,5},}
-#' where \eqn{An=\min{sample standard deviation, (sample interquartile range)/1.34}}.
-#' @return A value of the optimal bandwidth. 
+#' \eqn{h=0.9An^{-1,5},}  
+#' where \eqn{A=\min{\left\{\hat{\sigma}; IRQ/1.34\right\}}}, where \eqn{\hat{\sigma}} is the empirical
+#' standard deviation of the data and \eqn{IRQ} is the empirical interquartile range.
+#' @return A value of the Silverman's rule of thumb bandwidth. 
 #' @seealso \code{\link{findBestEpsilon}},
-#' \code{\link{fastNadaraya}},
+#' \code{\link{fastNadaraya}}.
+#' @references Tsybakov, A. B. (2018). Introduction to Nonparametric Estimation. \emph{SpringerLink.}
 #' @keywords regenerative, bootstrap, Markov chains, small ensembles
 #' @export
 #' @examples 

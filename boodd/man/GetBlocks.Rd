@@ -4,39 +4,46 @@
 \alias{GetBlocks}
 \title{Compute Block Splitting for Atomic Markov Chains}
 \usage{
-GetBlocks(X, atom, m = quantile(X, 0.05), M = quantile(X, 0.95))
+GetBlocks(X, atom, m = min(X), M = max(X), func = sum, ...)
 }
 \arguments{
 \item{X}{A numeric vector representing a Markov process.}
 
 \item{atom}{An integer specifying an atom of the Markov chain.}
 
-\item{m}{Optional numeric, the lower truncation threshold (default is the 5th percentile of X).}
+\item{m}{Optional numeric, the lower truncation threshold (default is min of
+\code{X}, no truncation of small value).}
 
-\item{M}{Optional numeric, the upper truncation threshold (default is the 95th percentile of X).}
+\item{M}{Optional numeric, the upper truncation threshold (default is max of
+\code{X}, no truncation of large value).}
+
+\item{func}{A function to apply to each block (default is \code{sum}).}
+
+\item{...}{Additional arguments passed to the function \code{func}.}
 }
 \value{
 Returns a list containing:
 \enumerate{
-\item A data frame where:
+\item A data frame with the following columns:
 \itemize{
-\item Time of the observation.
+\item \code{Time}: The index of each observation.
 \item \code{X}: Values of the process.
 \item \code{Bnumber}: Block number assigned to each observation.
 \item \code{regen}: Indicator (1 or 0) of regeneration times.
 }
-\item A matrix detailing each block with columns for:
+\item A matrix summarizing block characteristics with the following columns:
 \itemize{
-\item Block number.
-\item Block length.
-\item Sum of observations in each block within thresholds.
-\item Total observations per block.
-\item Adjusted sum with truncation handling.
-\item Starting index of the block.
-\item Ending index of the block.
+\item \code{Block number}: The block index.
+\item \code{Block length}: Number of observations in the block.
+\item \code{Truncated sum}: The value of \code{func} applied to truncated observations in the block.
+\item \code{Valid points}: Number of observations within the truncation thresholds.
+\item \code{Winsorized value}: The Winsorized value of \code{func} applied to the block.
+\item \code{Start index}: The starting index of the block.
+\item \code{End index}: The ending index of the block.
 }
-\item Total count of regeneration times.
-}
+\item \code{Total blocks}: The total number of regeneration blocks.
+}#' @seealso \code{\link{findBestEpsilon}}, \code{\link{fastNadaraya}},
+\code{\link{regenboot}}, \code{\link{smallEnsemble}}
 }
 \description{
 Computes the splitting into pseudo-regenerative blocks for general
@@ -49,11 +56,9 @@ The function then assigns block numbers, counts observations, and calculates var
 }
 \examples{
 X = genMM1(1000, 1, 2)
-blocks = GetBlocks(X, 0)
-}
-\seealso{
-\code{\link{findBestEpsilon}}, \code{\link{fastNadaraya}},
-\code{\link{regenboot}}, \code{\link{smallEnsemble}}
+blocks = GetBlocks(X, 0, func=sum) # compute somme over all blocks (without truncation)
+blocks = GetBlocks(X, 0, func=sum,m=quantile(X,0.05),M=quantile(X,0.95)) 
+# compute somme over all blocks (with truncation over quantiles of order 5\% and 95\%)
 }
 \keyword{Markov}
 \keyword{bootstrap,}

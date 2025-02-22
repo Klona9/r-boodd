@@ -13,40 +13,41 @@ null hypothesis.}
 \item{alt_dist}{A numeric vector representing the distribution under an
 alternative hypothesis.}
 
-\item{alpha}{The significance level of the test (type I error rate).}
+\item{alpha}{A numeric value in \eqn{(0,1)}; type I error rate of the test.}
 }
 \value{
-A numeric value representing the power of the test.
+A numeric value estimating the power of the test.
 }
 \description{
 This function computes the power of a statistical test given
-the distributions under the null and alternative hypotheses and a specified
+the distributions under the null and alternative hypotheses for a specified
 significance level.
 }
 \details{
-The function calculates the proportion of the alternative
-distribution that falls beyond the critical values of the null distribution,
-defined by the significance level \code{alpha}. This proportion represents the
-power of the test, or the probability of correctly rejecting the null
-hypothesis when the alternative hypothesis is true.
+The function calculates the proportion of values of the alternative
+distribution that falls into the critical region determined by the distribution
+under the null for an error rate \code{alpha}.
 }
 \examples{
-# Example: Computing the power of a test
 # Generate two normally distributed samples as null and alternative distributions
 set.seed(123)
 null_dist <- rnorm(1000, mean = 0, sd = 1) # Null distribution
 alt_dist <- rnorm(1000, mean = 0.5, sd = 1) # Alternative distribution
 alpha <- 0.05 # Significance level
-
 # Compute the power of the test
 test_power <- compute_power(null_dist, alt_dist, alpha)
 print(test_power)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Beran, R. (1986). Simulated Power Functions. \emph{The Annals of Statistics}, \bold{14},
+151-173.
 }
 \seealso{
-\code{\link{pkc}}
+\code{\link{pkc}}, \code{\link{bootglm}}, \code{\link{bootsemi}}.
 }
-\keyword{bootstrap}
+\keyword{Bootstrap,}
+\keyword{Power.}
+\keyword{Test,}

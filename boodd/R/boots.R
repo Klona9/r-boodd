@@ -8,18 +8,29 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases boots
-#' @title Bootstrap for the iid case
-#' @description Bootstrap for the iid case.
+#' @title Bootstrap for the I.I.D. Case
+#' @description Generic function to bootstrap in the iid case.
 #' @param x A vector or a matrix.
 #' @param func The function to apply to each sample.
-#' @param B A positive integer; the number of bootstrap samples.
-#' @param smooth (logical) specify smooth bootstrap.
-#' @param moonsize A size for 'm out of n' bootstrap.
-#' @param mreplace (logical) TRUE if bootstrap is done with replacement in 
-#' 'm out of n'.
+#' @param B A positive integer; the number of bootstrap replications.
+#' @param smooth Logical. If \code{TRUE} use a smooth bootstrap.
+#' @param moonsize A value of m in the 'm out of n' bootstrap.
+#' @param mreplace Logical. If \code{TRUE}, bootstrap is done with replacement. 
+#' If \code{FALSE} the function performs subsampling. In that case, \code{moonsize}
+#' should be specified, else the function stops. 
 #' @param ... An optional additional arguments for the \code{func} function.
-#' @details The function \code{boots} performs a naive bootstrap in the iid 
-#' case. The \code{func} argument must be a function whose first argument is a 
+#' @details The function \code{boots} performs different versions of the bootstrap in the iid 
+#' case (see Davison and Hinkley (1997)). With default parameters it performs a
+#'  naive bootstrap (see Efron and Tibshirani (1993)).
+#' If \code{moonsize} is specified, the function performs the moon bootstrap (see Bickel et al.(1997))
+#' With \code{smooth=TRUE} the function performs a smooth bootstrap,
+#' based on a kernel density 
+#' estimator of the data, with a bandwidth chosen by cross-validation (see Efron 
+#' and Tibshirani (1993) and Falk and Reiss (1989)).
+#' Finally, when \code{mreplace=FALSE}, the function performs the subsampling method
+#' of the Politis and Romano (1994) with subsampling size equals to \code{moonsize}. 
+#' 
+#' The \code{func} must be a function whose first argument is a 
 #' vector and which returns either a single value or a vector.
 #'
 #' The \code{x} argument can be a vector or a matrix. In the case of a matrix,
@@ -30,36 +41,52 @@
 #' integer less than the length of \code{x} (or the number of rows if \code{x}
 #' is a matrix). The \code{mreplace} argument is a logical that indicates
 #' whether the bootstrap samples are drawn with or without replacement. 
+#' 
 #' @return An object of class \code{boodd} containing either a vector or a
 #' matrix, depending on whether the \code{func} function returns a single
 #'  value or a vector.
 #'  If the \code{func} function returns a vector of size \code{n}, then
 #'  \code{boots} returns a matrix of size \code{B x n}.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#'  
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' B. Efron, R. Tibshirani(1993). \emph{An Introduction to the
-#' Bootstrap}, Chapman and Hall.
+#' B. Efron, and Tibshirani, R. (1993). \emph{An Introduction to the
+#' Bootstrap}, Chapman and Hall/CRC Monographs on Statistics and Applied Probability.
+#' 
+#' Bickel, P. J., Götze, F. and van Zwet, W. R. (1997). 
+#' Resampling fewer than n observations: gains, losses, and remedies for losses. 
+#' \emph{Statistica Sinica}, \bold{7}, 1-31
 #' 
 #' A. C. Davison, D. Hinkley (1997). \emph{Bootstrap Methods and Their
 #'  Application}, Cambridge Series in Statistical and Probabilistic Mathematics.
+#'  
+#' Falk, M., & Reiss, R. D. (1989). 
+#' Bootstrapping the distance between smooth bootstrap and sample quantile distribution.
+#' \emph{Probability Theory and Related Fields}, \bold{82}, 177–186. 
+#'   
+#' Politis, D. N., & Romano, J. P. (1994). Large Sample Confidence Regions Based on Subsamples
+#'  under Minimal Assumptions. \emph{The Annals of Statistics}, \bold{22}. 2031-2050  
+#'  
+#'  
 #' @seealso \code{\link{plot.boodd}}, \code{\link{confint.boodd}}.
-#' @keywords bootstrap
+#' @keywords "Bootstrap"
 #' @export
 #' @examples 
-#' B <- 299
+#' B <- 999
 #' n <- 200
 #' x <- rnorm(n)
+#' # Naive bootstrap of the mean
 #' boo1 <- boots(x,mean,B)
 #' summary(boo1)
 #' plot(boo1)
 #' confint(boo1)
 #' confint(boo1,method="bperc")
 #' 
-#' # bootstrap of several statistics 
+#' # Naive bootstrap of a multidimentional statistic
 #' mv <- function(data) {c(mean(data),var(data))} # compute mean and variance
 #' boo2 <- boots(x,mv,B)
-#' # Compute percentile and t-percentile confidence intervals 
+#' # Confint can compute percentile and t-percentile confidence intervals 
 #' # when variance is bootstrapped
 #' confint(boo2,method="all")
 #' 
@@ -67,7 +94,6 @@
 #' sigma <- 0.2
 #' y <- x+rnorm(n)
 #' data <- as.matrix(data.frame(x,y))
-#' # the function of interest is here the coeff of the linear model
 #' nlm <- function(dat){lm(dat[,2]~dat[,1])$coefficient}
 #' boo3 <- boots(data,nlm,B)
 #' 
@@ -81,13 +107,11 @@
 #' # Moon bootstrap 
 #' n <- 10000
 #' x <- rnorm(n)
-#' # i.i.d bootstrap is not consistant for the max
+#' # i.i.d bootstrap is not consistent for the max
 #' boo6 <- boots(x,max,B) 
-#' # a reasonable approximation with moon bootstrap
+#' # Moon bootstrap of the max with a size equals to sqrt(n)
 #' boo7 <- boots(x,max,B,moonsize=sqrt(n)) 
-#' # quite similar with or without 
-#' # due to the fact that the probability to observe ties in a bootstrap sample
-#' # when moonsize=sqrt(n) is very small.
+#' # Subsampling with the moonsize equals to sqrt(n)
 #' boo8 <- boots(x,max,B,moonsize=sqrt(n),mreplace=TRUE) 
 
 boots <- function(x,func,B,smooth=FALSE,moonsize=NULL,mreplace=TRUE,...) {
@@ -106,6 +130,9 @@ boots <- function(x,func,B,smooth=FALSE,moonsize=NULL,mreplace=TRUE,...) {
   }
   # Moon ('m out of n') bootstrap parameters
   if (is.null(moonsize)) {
+    if (mreplace==FALSE){
+      stop("For subsampling (without replacement) moonsize should be specified.")
+    }
     m <- n
     repl <- TRUE
   } else {

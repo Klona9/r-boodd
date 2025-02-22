@@ -67,7 +67,9 @@ export(
     "rate.sub", 
     "rate.block.sub", 
     "best.sub.size.iid", 
-    "best.block.sub.size"
+    "best.block.sub.size", 
+    "f_PseudoBlocks", 
+    "thetaARBB"
 )
 
 S3method(plot,boodd)

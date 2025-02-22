@@ -11,29 +11,32 @@
 #' @title Calculate Confidence Intervals for \code{boodd} Objects.
 #' @description 
 #' #' Calculates confidence intervals for an object of class \code{boodd} returned 
-#' by bootstrap functions such as \code{boots}, \code{bootsemi}, \code{blockboot}, 
-#' or \code{regenboot}.
+#' by bootstrap functions such as \code{\link{boots}}, \code{\link{bootsemi}}, \code{\link{blockboot}}, 
+#' \code{\link{regenboot}}, etc.
 #' @param object An object of class \code{boodd}.
-#' @param alpha Error level for the confidence interval (default is 0.05).
+#' @param alpha Error level for the confidence interval. By default it equals `0.05`.
 #' @param method Method used to build the confidence interval. 
-#'        Choices include \code{perc} (percentile), \code{bperc} (basic percentile), 
-#'        \code{aboot} (asymptotic bootstrap), \code{tboot} (bootstrap-t), 
-#'        \code{tsymboot} (symmetric bootstrap-t), and \code{all} 
-#'        (all the previous methods). Default is \code{perc}.
-#' @param recenter (logical) TRUE if indicates whether to center the intervals 
-#'        on the mean value of the bootstrap samples. Relevant only for 
-#'        \code{tboot} or \code{tsymboot} methods.
+#'        Choices include:
+#'         * \code{perc} - percentile, 
+#'         * \code{bperc} - basic percentile, 
+#'         * \code{aboot} - asymptotic bootstrap, 
+#'         * \code{tboot} - bootstrap-t, 
+#'         * \code{tsymboot} - symmetric bootstrap-t, 
+#'         *  \code{all} - all the previous methods. 
+#'         Default is \code{perc}.
+#' @param recenter Logical. If `TRUE` it centers the intervals around
+#'        the mean value of the bootstrap samples. Relevant only for 
+#'        \code{tboot} or \code{tsymboot} methods. By default it equals `FALSE` 
+#'        unless the attribute kind of object `boodd` is `block`.
 #' @param ... Optional additional arguments.
 #' @details 
-#' This function provides confidence intervals using several methods, 
-#' offering flexibility depending on the desired approach. The \code{tboot} 
+#' This function provides confidence intervals using several methods, see
+#' Efron and Tibshirani (1993), Bertail and Dudek (2020) for description. 
+#' The \code{tboot} 
 #' and \code{tsymboot} methods require the function to which the bootstrap 
 #' method is applied to return an even number of values corresponding to 
-#' parameter estimates and their variances.
-#'
-#' The \code{recenter} argument is used only by the \code{tboot} and
-#' \code{tsymboot} methods and defaults to TRUE for block bootstrap methods 
-#' and FALSE otherwise.
+#' parameter estimates (first \eqn{k} columns for the parameter of size \eqn{k}) and their variances
+#' (columns \eqn{(k+1)} to \eqn{2k}).
 #' 
 #' @return If the \code{method} argument is not \code{all}, the function
 #' \code{confint.boodd} returns a two-column matrix representing the lower and
@@ -42,13 +45,14 @@
 #' \code{method} argument is \code{perc}. If the \code{method} argument is \code{all},
 #' the function \code{confint.boodd} returns a list with the confidence
 #' intervals for all supported methods.
+#' 
 #' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
 #' Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
 #'  Bootstrap}, Chapman and Hall.
 #' @seealso \code{\link{plot.boodd}},\code{\link{summary.boodd}}.
-#' @keywords bootstrap
+#' @keywords "Bootstrap" "Confidence intervals"
 #' @export
 #' @examples 
 #' B <- 299
@@ -58,7 +62,7 @@
 #' confint(boo1,method="bperc")
 #' 
 #' # bootstrap of several statistics 
-#' mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
+#' mv <- function(data) {c(mean(data),var(data)/length(data))} # compute both mean and variance
 #' boo2 <- boots(x,mv,B)
 #' # Compute both percentile and t-percentile confidence intervals when variance is bootstrapped
 #' confint(boo2,method="all")

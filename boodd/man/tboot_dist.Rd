@@ -86,4 +86,4 @@ Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 \seealso{
 \code{\link{boots}}
 }
-\keyword{bootstrap}
+\keyword{Bootstrap}

@@ -1,4 +1,3 @@
-
 ##
 # ------------------------------------------------------------------------
 #
@@ -9,53 +8,58 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases fieldboot
-#' @title Random Field Bootstrap
+#' @title Block Bootstrap of Random Field 
 #' @description 
-#' Performs a bootstrap analysis on a multidimensional array representing a discrete random 
-#' field using various block bootstrap methods such as Moving Block, Circular Block, or 
-#' Nonoverlapping Block Bootstrap.
-#' @param arr The data array, a multidimensional array representing the discrete 
-#' random field.
-#' @param func The function to apply to each bootstrap sample.
+#' Performs a bootstrap analysis of multidimensional array representing a random 
+#' field on a lattice, using various block bootstrap methods such as moving block, circular block, or 
+#' nonoverlapping block bootstrap.
+#' @param arr A multidimensional real-valued array; it represents a random field on a grid of dimension
+#' equals to dimension of the \code{arr}.
+#' @param func The function applied to each bootstrap sample.
 #' @param B A positive integer; the number of bootstrap samples.
-#' @param length.block A scalar or a vector of block lengths for the bootstrap.
-#' @param method The method for array reconstruction, either \code{movingblock}, \code{nonoverlapping}, 
-#' or \code{circular}. Default is \code{movingblock}.
+#' @param length.block 
+#' An integer or vector of integers; it specified the block lengths for blocks.
+#'  If a scalar is provided, the same block length is used for all dimensions.
+#' @param method The method for array reconstruction:
+#'  * \code{"movingblock"} - Moving Block Bootstrap,
+#'  * \code{"nonoverlapping"} - Nonoverlapping Block Bootstrap,
+#'  * \code{"circular"} - Circular Block Bootstrap (obtained by wrapping the field on the torus). 
+#'  Default is \code{"movingblock"}.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
-#' The \code{fieldboot} function applies the specified \code{func} to bootstrap samples of the 
+#' The \code{fieldboot} function resamples hyper-rectangles constructed using either
+#' moving blocks, nonoverlapping blocks or circular blocks to construct a bootstrap field of the same 
+#' dimension as the original one. Then it
+#' applies the specified \code{func} to bootstrap samples of the 
 #' provided data array. The \code{length.block} parameter determines the size of the blocks 
 #' used in the bootstrap method. The \code{method} parameter specifies the type of block 
 #' bootstrap to use. This function is useful for assessing the variability and distribution 
 #' properties of a statistic in the context of random fields.
 #' @return  
-#' Returns an object of class \code{boodd}, containing the bootstrap results and addition
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' Returns an object of class \code{boodd}.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' P. Bertail, D. N. Politis, N. Rhomari (2000). Subsampling continuous 
+#'  Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous 
 #' parameter random fields and a Bernstein inequality,  \emph{Statistics}, 
-#' 33(4), 367-392.
+#' \bold{33}, 367-392.
 #' 
-#' D.J. Nordman, S.N. Lahiri (2004). On optimal spatial subsample size for 
-#' variance estimation, \emph{The Annals of Statistics}, 32(5), 1981-2027.
+#' Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for 
+#' variance estimation, \emph{The Annals of Statistics}, \bold{32}, 1981-2027.
 #' 
-#' D.N.Politis, J.P.Romano (1993). Nonparametric Resampling for Homogeneous 
-#' Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, 47(2),   301-328.
-#' 
-#' D.N.Politis, J.P.Romano (1994). Large Sample Confidence Regions Based on 
-#' Subsamples under Minimal Assumptions,  \emph{Ann. Statist.}, 22(4), 2031-2050.
+#'Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous 
+#' Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, \bold{47}, 301-328.
 #' 
 #' @seealso \code{\link{blockboot}},
-#' \code{\link{jackVarBlock}},
-#' \code{\link{jackVarField}}
-#' @keywords random fields, bootstrap
+#' \code{\link{jackVarField}},
+#' \code{\link{field.sub}}, \code{\link{fieldbootP}}.
+#' @keywords "Bootstrap"  "Random fields"
 #' @examples 
 #' \dontrun{
 #' set.seed(123)
 #' arr <- array(rnorm(1000), dim = c(10, 10, 10))
 #' res <- fieldboot(arr, mean, B = 100, length.block = c(2, 2, 2))
-#' print(res)
+#' plot(res)
 #' }
 #' @export
 #' ##

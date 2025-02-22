@@ -59,5 +59,5 @@ Efron, B., Tibshirani, R. (1993).
 \seealso{
 \code{\link{confint.boodd}}, \code{\link{summary.boodd}}.
 }
-\keyword{bootstrap,}
-\keyword{plotting}
+\keyword{Bootstrap,}
+\keyword{Plotting}

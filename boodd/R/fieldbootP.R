@@ -8,46 +8,54 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases fieldbootP
-#' @title Bootstrap sample of the random field
-#' @description Function returns a bootstrap sample of the random field using 
-#' various block bootstrap methods such as Moving Block, Circular Block, or 
-#' Nonoverlapping Block Bootstrap.
-#' @param arr The data array, a multidimensional array representing the discrete 
-#' random field.
-#' @param length.block A scalar or a vector of block lengths for the bootstrap.
-#' @param method The method for array reconstruction, either \code{movingblock}, 
-#' \code{nonoverlapping}, or \code{circular}. Default is \code{movingblock}.
+#' @title Bootstrap Sample from the Random Field 
+#' @description Function returns a bootstrap sample of the random field on a lattice, using 
+#' various block bootstrap methods such as moving block, circular block, or 
+#' nonoverlapping block bootstrap.
+#' @param arr A multidimensional real-valued array; it represents a random field on a grid of dimension
+#' equals to dimension of the \code{arr}.
+#' @param length.block An integer or vector of integers; it specified the block lengths for blocks.
+#'  If a scalar is provided, the same block length is used for all dimensions.
+#' @param method The method for array reconstruction:
+#'  * \code{"movingblock"} - Moving Block Bootstrap,
+#'  * \code{"nonoverlapping"} - Nonoverlapping Block Bootstrap,
+#'  * \code{"circular"} - Circular Block Bootstrap (obtained by wrapping the field on the torus). 
+#'  Default is \code{"movingblock"}.
 #' @details In the case of random fields, the blocks \eqn{B_{i}}'s are random matrices of size
-#' \eqn{(p,b)}. From the set \eqn{\mathcal{B}=\{B_{1},B_{2},\dots,B_{q}\},} we select
-#' randomly with replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}}. The
-#' probability of choosing any block is \eqn{1/q]}.
+#' \code{length.block}. From the set of all blocks 
+#' \eqn{\mathcal{B}=\{B_{1},B_{2},\dots,B_{q}\},} we select 
+#' randomly with replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}} and bind them together. The
+#' probability of choosing any block is \eqn{1/q}.
 #' @return Returns a bootstrap sample of given \code{arr}.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' P. Bertail, D. N. Politis, N. Rhomari (2000). Subsampling continuous 
+#'  Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous 
 #' parameter random fields and a Bernstein inequality,  \emph{Statistics}, 
-#' 33(4), 367-392.
+#' \bold{33}, 367-392.
 #' 
-#' D.J. Nordman, S.N. Lahiri (2004). On optimal spatial subsample size for 
-#' variance estimation, \emph{The Annals of Statistics}, 32(5), 1981-2027.
+#' Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for 
+#' variance estimation, \emph{The Annals of Statistics}, \bold{32}, 1981-2027.
 #' 
-#' D.N.Politis, J.P.Romano (1993). Nonparametric Resampling for Homogeneous 
-#' Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, 47(2),   301-328.
-#' 
-#' D.N.Politis, J.P.Romano (1994). Large Sample Confidence Regions Based on 
-#' Subsamples under Minimal Assumptions,  \emph{Ann. Statist.}, 22(4), 2031-2050.
-#' 
-
-#' @seealso \code{\link{fieldboot}}, \code{\link{field.sub}}
-#' @keywords bootstrap, random fields
+#'Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous 
+#' Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, \bold{47}, 301-328.
+#' @seealso \code{\link{blockboot}},
+#' \code{\link{jackVarField}},
+#' \code{\link{field.sub}}, \code{\link{fieldboot}}.
+#' @keywords "Bootstrap" "Random fields"
 #' @export
 #' @examples 
 #' \dontrun{
-#' set.seed(123)
-#' arr <- array(rnorm(1000), dim = c(10, 10, 10))
-#' res <- fieldbootP(arr, length.block = c(2, 2, 2), method='circular')
-#' print(res)
+#' library(geoR)
+#' N=10
+#' n=N^2
+#' sim <- grf(n, grid="reg", cov.pars=c(1, .25), nsim=1)
+#' image(sim) 
+#' arr=array(sim$data,dim=c(N,N))
+#' mb=fieldbootP(arr,length.block=c(2,2),method="movingblock")
+#' simb=sim
+#' simb$data=as.vector(mb)
+#' image(simb)
 #' }
 
 fieldbootP <- function(arr,length.block,method=c("movingblock","nonoverlapping","circular")) {

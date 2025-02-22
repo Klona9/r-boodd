@@ -51,8 +51,8 @@ Series B, 62, 461-477.
 \seealso{
 \code{\link{freqboot}}, \code{\link{aidedboot}}.
 }
-\keyword{autoregressive}
-\keyword{bootstrap,}
-\keyword{process}
-\keyword{series,}
-\keyword{time}
+\keyword{"Autoregressive}
+\keyword{"Time}
+\keyword{Bootstrap}
+\keyword{process"}
+\keyword{series"}

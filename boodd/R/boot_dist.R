@@ -8,59 +8,46 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases boot_dist
-#' @title Bootstrap distribution
+#' @title Bootstrap Distribution
 #' @description This function computes the rescaled and recentered bootstrap
 #'  distribution from a given bootstrap object. It optionally plots this 
 #'  distribution and superimposes a normal approximation for comparison.
-#' @param boot_obj A bootstrap object containing the bootstrap samples.
-#' @param comp The index of the component of the vector to be plotted or analyzed.
-#' @param PLT (logical) TRUE if the function plots the distribution, 
-#'        otherwise it returns only the computed distribution.
-#' @param nn (logical) TRUE if a normal approximation is superimposed 
+#' @param boot_obj A bootstrap object of type \code{boodd}, containing the bootstrap samples.
+#' @param comp Integer. The index of the column of the bootstrap matrix to be plotted or analysed.
+#' @param PLT Logical. If TRUE (default), the function plots the distribution.
+#' @param nn Logical. If TRUE (default), a normal approximation is superimposed 
 #'        on the histogram.
-#' @param recenter (logical) TRUE if  the data is recentered.
-#' @param return_values (logical) TRUE if we want, that function return the vales 
-#' obtained using \code{boot_dist}.
-#' @details The function adjusts the bootstrap samples based on the \code{recenter} 
-#' parameter and computes a standardized version of the selected component of 
-#' the bootstrap samples. If \code{PLT} is \code{TRUE}, it generates a histogram of the 
+#' @param recenter Logical. If TRUE, the bootstrap distribution is recentered by
+#'  the bootstrap mean, else if FALSE (default)
+#' it is recentered by the original value of the estimator. 
+#' 
+#' @param return_values Logical. If TRUE the function returns the calculated values
+#' for the rescaled and recentered distribution. FALSE by default.
+#' @details The function modifies the bootstrap distribution by recentering it, 
+#' depending on value of  \code{recenter} 
+#' parameter and computes a standardized version of the selected component of the statistic.
+#'  If \code{PLT} is \code{TRUE}, it generates a histogram of the 
 #' standardized distribution with optional normal approximation overlay if \code{nn} 
 #' is \code{TRUE}.
 #' @returns  A numeric vector representing the rescaled and optionally recentered 
-#'         bootstrap distribution of the selected component.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' @seealso \code{\link{bootglm}}
-#' @keywords bootstrap
+#'         bootstrap distribution of the selected component of the statistic.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek). 
+#' @seealso \code{\link{plot.boodd}}.
+#' @keywords Bootstrap Recentering Rescaling "Normal approximation"
 #' @export
 #' @examples
-#' \dontrun{
-#' #m=0
-#' #n=30
-#' #alpha=0.75
-#' #X=rnorm(n,mean=m)
-#' #mv=function(X){
-#'  # dist=(abs(density(X)$x-quantile(X,alpha)));
-#'  # mm=min(dist);
-#'  # ind=which(dist==mm);
-#'  # v=density(X)$y[ind];
-#'  # return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
-#' ## the function mv computes the estimates of the mean and variance of the 
-#' ## quantile
-#' ## generate a Monte Carlo approximation of the true distribution of the 
-#' ## studentized quantile
-#' #dt=c()
-#' #trueqt=qnorm(alpha)+m
-#' #for (i in 1:9999){
-#'  # X0=rnorm(n,mean=m)
-#'  # est=mv(X0)
-#'  # dt[i]=(est[1]-trueqt)/sqrt(est[2])}
-#' #ressm=boots(X,mv,B=999,smooth=TRUE)
-#'  ## compute the smooth bootstrap distribution of the quantile and the 
-#'  ## variance of the quantile
-#' ## compare distributions
-#' #plot(ecdf(tboot_dist(ressm,1)),do.points=FALSE)
-#' #}
+#' n=30
+#' X=rnorm(n)
+#' fun = function(x){
+#' c(mean(x), var(x))}
+#' boo=boots(X, fun, B=999)
+#' # Recentered, rescaled bootstrap distribution of the first component - mean
+#' boot_dist(boo, comp=1, recenter = TRUE) 
+#' # Rescaled bootstrap distribution of the first component - variance
+#' boot_dist(boo, comp=2) 
+#' 
+#' 
 
 
 boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE, return_values=FALSE){

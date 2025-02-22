@@ -2,60 +2,56 @@
 % Please edit documentation in R/block.sub.R
 \name{block.sub}
 \alias{block.sub}
-\title{Block subsampling}
+\title{Block Subsampling}
 \usage{
 block.sub(x, func, length.block, method = c("movingblock", "circular"), ...)
 }
 \arguments{
 \item{x}{A numeric vector or time series data.}
 
-\item{func}{The function to apply to each sample.}
+\item{func}{The function to apply to each block.}
 
 \item{length.block}{A scalar or a vector indicating the lengths of the blocks.}
 
-\item{method}{method A character string specifying the type of block subsampling method.
+\item{method}{A character string specifying the type of block subsampling method.
 Can be \code{"movingblock"} or \code{"circular"}:
 \describe{
-\item{\code{"movingblock"}}{Divides the series into overlapping blocks, starting at each data point.}
-\item{\code{"circular"}}{Wraps around to the beginning of the series when reaching the end, creating circular blocks.}
+\item{\code{"movingblock"}}{divides the series into overlapping blocks.}
+\item{\code{"circular"}}{wraps the time series around a circle to create Circular Moving Blocks.}
 }}
 
-\item{...}{An optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-A matrix with rows corresponding to the results of applying \code{func} to
+A matrix containing, in rows, the value of \code{func} applied to
 each block. The number of columns in the matrix is equal to the length
 of the output of the \code{func} function.
 }
 \description{
-Block subsampling for time series using moving blocks.
+Block Subsampling for Time Series Using Blocks of Observations.
 }
 \details{
 This function performs block subsampling on time series data using
-the moving block method.
-It applies a specified function to each subsample defined by block lengths.
-\code{block.sub} divides the input time series \code{x} into overlapping
-blocks of size \code{length.block} and applies the function \code{func} to each
-block. The function \code{func} should be capable of handling a vector input and
-should return a single value or a vector of fixed length. The results from
-applying \code{func} to each block are compiled and returned as a matrix.
+the Moving or Circular Blocks methods.
+It applies the specified function \code{func} to each subsample block whose
+length are defined by \code{length.block}.
+The function \code{func} is applied to the vector \code{x} and may return either a real number or
+a vector.
 }
 \examples{
-# Generate a random time series of 100 elements
-set.seed(123) # Set seed for reproducibility
-data <- rnorm(100) # Generate random data
-# Define a simple function to apply - here, calculating the mean
-simpleFunc <- function(x) {
-  mean(x)
-}
-# Apply block.sub with block length of 5
-result <- block.sub(data, simpleFunc, length.block = 5, method="movingblock")
+set.seed(123) 
+data <- rnorm(100) 
+result <- block.sub(data, mean, length.block = 5, method="movingblock")
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Politis, D. N., Romano, J. P., & Wolf, M. (1999). Subsampling. \emph{Springer N.Y.}.
 }
 \seealso{
-\code{\link{fieldboot}}
+\code{\link{best.block.sub.size}}, \code{\link{rate.block.sub}}.
 }
-\keyword{bootstrap}
+\keyword{block.}
+\keyword{moving}
+\keyword{subsampling,}

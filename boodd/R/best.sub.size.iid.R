@@ -3,65 +3,45 @@
 #
 # best.sub.size.iid(X, func, B=999, PLT=TRUE, qq=0.75,rep=FALSE, ...) 
 #
-#
-#
 # ------------------------------------------------------------------------
 ##
 #' @aliases best.sub.size.iid
-#' @title Optimal Block Subsampling Size for IID Data
-#' @description TThis function determines the optimal block size for subsampling 
-#' using a distance-based method, specifically applying subsampling techniques 
+#' @title Optimal Block Subsampling or MOON Bootstrap Sizes for I.I.D. Data
+#' @description This function determines the optimal block size for subsampling 
+#' or moon bootstrap sizes 
+#' using a distance-based method, specifically applying undersampling techniques 
 #' for independent and identically distributed (i.i.d.) data. It computes 
-#' Kolmogorov distances between consecutive subsampling distributions to 
+#' Kolmogorov distances between consecutive subsampling (or moon bootstrap) distributions to 
 #' select the most suitable block size.
 #' @param X A numeric vector or data representing i.i.d. observations.
-#' @param func A function to be applied to the subsamples, estimating a statistic.
-#' @param B An integer; the number of bootstrap replications to be used for each subsample.
-#'  Default is 999.
+#' @param func A function pplied to the blocks.
+#' @param B An integer; the number of resampling replications.
+#'  Default is \eqn{999}.
 #' @param PLT Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
 #' versus subsampling sizes and intermediate regression results.
-#' @param qq A numeric value in the interval (0, 1). Determines the scaling 
+#' @param qq A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 #' factor for subsampling sizes. Higher values result in more subsampling 
-#' distributions being computed. Default is \code{0.75}.
+#' distributions being computed. Default is \eqn{0.75}.
 #' @param rep Logical. If \code{TRUE}, performs moon bootstrap (subsampling with replacement). 
 #' If \code{FALSE} (default), performs subsampling without replacement.
 #' @param ... Optional additional arguments passed to the \code{func} function.
 #' @details This function implements a procedure based on the method proposed by 
 #' Bickel and Sakov (2008) for determining optimal subsampling sizes. It computes 
-#' a range of subsampling distributions for sizes proportional to powers of \code{qq}. 
-#' The function then evaluates the Kolmogorov distance between consecutive distributions 
-#' to identify the optimal block size.
-#'
-#' The subsampling is done using either replacement (if \code{rep = TRUE}) or 
-#' without replacement (if \code{rep = FALSE}).
-#' @return Returns the optimal block size for subsampling. If \code{PLT = TRUE}, a plot of Kolmogorov 
-#' distances versus subsampling sizes is also displayed. 
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' a range of subsampling distributions or moon bootstrap distribution for sizes
+#'  proportional to powers of \code{qq}. 
+#' The function then evaluates the Kolmogorov distance between consecutive distributions. 
+#' The optimal block size is the value which minimises this distance.
+#' 
+#' Sometimes looking at the plot is more informative, especially when the distance 
+#' does not vary very much. In this case, the largest value in a stable zone will
+#' be a better choice than the minimiser of the distance.
+#' 
+#' @return Returns the optimal block size for subsampling or moon bootstrap.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' Künsch, H. (1989). The jackknife and the bootstrap for
-#' general stationary observations. \emph{Ann. Statist.}, 17, 1217-1241.
-#' 
-#' Liu, R. and Singh, K. (1992). Moving block jackknife and
-#' bootstrap capture weak dependence. Exploring the Limits of Bootstrap, Wiley
-#' Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 225-248.
-#' 
-#' Politis, D.N. and Romano, J.P. (1994). The stationary
-#' bootstrap. \emph{J. Amer. Statist. Assoc.}, 89, 1303--1313.
-#' 
-#' Politis, D.N. and Romano, J.P. (1992).
-#' A circular block-resampling procedure for stationary data.
-#' \emph{Exploring the Limits of Bootstrap},
-#' Wiley Ser. Probab. Math. Statist. Probab. Math. Statist. Wiley, New York, pp 263-270.
-#' 
-#' 
-#' Dudek, A.E., Leśkow, J., Paparoditis, E. and Politis, D. (2014a). A
-#' generalized block bootstrap for seasonal time series. \emph{J. Time Ser.
-#' Anal.}, 35, 89-114.
-#' 
-#' Carlstein E. (1986). The use of subseries methods for
-#' estimating the variance of a general statistic from a stationary time series.
-#' \emph{Annals of Statist.}, 14, 1171-1179.
+#' Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and 
+#' confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985.
 #' 
 #' @seealso {\code{\link{block.sub}},
 #' \code{\link{rate.sub}},
@@ -70,8 +50,10 @@
 #' @keywords bootstrap
 #' @export
 #' @examples 
-#'  #eample
-#'  #....
+#'  set.seed(12345)
+#'  n = 1000 # sample size
+#'  ts = rnorm(n)
+#'  bopt=best.sub.size.iid(ts,max)
 ##
 
 

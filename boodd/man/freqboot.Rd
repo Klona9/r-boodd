@@ -62,10 +62,10 @@ New York.
 \seealso{
 \code{\link{aidedboot}}.
 }
-\keyword{analysis,}
-\keyword{bootstrap,}
-\keyword{domain,}
-\keyword{frequency}
-\keyword{series}
-\keyword{spectral}
-\keyword{time}
+\keyword{"Frequency}
+\keyword{"Spectral}
+\keyword{"Time}
+\keyword{Bootstrap}
+\keyword{analysis"}
+\keyword{domain"}
+\keyword{series"}

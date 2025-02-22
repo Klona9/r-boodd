@@ -5,7 +5,7 @@
 # Compute the Extremal Index for Atomic Markov Chains Using Block Division
 #
 # ------------------------------------------------------------------------
-##'
+##
 
 #' @aliases thetaRB
 #' @title Compute the Extremal Index for Atomic Markov Chains Using Block Division.
@@ -30,10 +30,9 @@
 #' thetaB <- thetaRB(X, 0)
 
 
-
 thetaRB<-function(X,ato)
 {
-  RES=GetBlocks(X, ato)
+  RES=GetBlocks(X, ato, func=max)
   dataset=RES[[1]]
   Block=RES[[2]]
   l_n=RES[[3]]
@@ -45,8 +44,8 @@ thetaRB<-function(X,ato)
   Bnumber=Block[,1]
   lB=Block[,2]
   Submax=Block[,3]
-  First=Block[,4]
-  Submax_1=Block[,5]
+  #First=Block[,4]
+  #Submax_1=Block[,5]
   n=length(X)
   n_u=length(u)
   n_b=length(Submax)

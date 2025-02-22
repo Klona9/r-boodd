@@ -21,6 +21,8 @@
 #' @param small Optional, an object of class \code{smallEnsemble}.
 #' @param plotIt (logical) TRUE if the function returns a plot of the optimal 
 #'        value of epsilon.
+#' @param moon An optional agument for moon bootstrap. By default it is equal to 
+#' the length of process \code{x}.
 #' @details This function \code{regenboot} implements two different kinds of 
 #' regenerative bootstrap:
 #' \itemize{
@@ -97,7 +99,7 @@
 #' #confint(rboo)
 #' #}
 ##
-regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plotIt=FALSE) {
+regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plotIt=FALSE,moon=length(x)) {
   # Test the value returned by func
   y <- func(x,...)
   if (!is.vector(y)) {
@@ -108,12 +110,12 @@ regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plotIt=FALSE) {
   
   if (!missing(atom)) {
     # This is the atomic case
-    res <- regenboot.atom(x,func,B,atom=atom,...)
+    res <- regenboot.atom(x,func,B,atom=atom,m=moon,...)
   } else {
     if (is.null(small)) {
       small <- findBestEpsilon(x,s)
     }
-    res <- regenboot.smallEnsemble(x,func,B,small,...,plotIt=plotIt)
+    res <- regenboot.smallEnsemble(x,func,B,small,m=moon,...,plotIt=plotIt)
   }
   
   if (len == 1) {
@@ -132,13 +134,18 @@ regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plotIt=FALSE) {
 ##
 # ------------------------------------------------------------------------
 #
-# "regenboot.atom <- function(x,func,B,atom,...)" --
+# "regenboot.atom <- function(x,func,B,atom,m,...)" --
 #
 # Atomic regenerative bootstrap for finite states Markov chains.
 #
 # ------------------------------------------------------------------------
 ##
-regenboot.atom <- function(x,func,B,atom,...) {
+regenboot.atom <- function(x,func,B,atom,m=length(x),...) {
+  n <- length(x)
+  
+  if (m>n)  {
+    stop(" moon size must be much smaller than n")
+  }
   if (length(atom) != 1) {
     stop("atom must be a single value")
   }
@@ -149,7 +156,6 @@ regenboot.atom <- function(x,func,B,atom,...) {
   y <- func(x,...)
   len <- length(y)
   res <- matrix(nrow=B,ncol=len)
-  
   idx <- which(x==atom)
   li <- length(idx)
   starts <- idx+1
@@ -170,7 +176,7 @@ regenboot.atom <- function(x,func,B,atom,...) {
       nx[pos:(pos+len-1)] <- x[start:(start+len-1)]
       pos <- pos + len
     }
-    res[i,] <- func(nx[1:n],...)
+    res[i,] <- func(nx[1:m],...)
   }
   
   return(res)
@@ -180,13 +186,19 @@ regenboot.atom <- function(x,func,B,atom,...) {
 ##
 # ------------------------------------------------------------------------
 #
-# "regenboot.smallEnsemble <- function(x,func,B,small,...)" --
+# "regenboot.smallEnsemble <- function(x,func,B,small,m=length(x),...)" --
 #
 # Small ensemble regenerative bootstrap for homogeneous Markov chains.
 #
 # ------------------------------------------------------------------------
 ##
-regenboot.smallEnsemble <- function(x,func,B,small,...,plotIt=FALSE) {
+regenboot.smallEnsemble <- function(x,func,B,small,m=length(x),...,plotIt=FALSE) {
+  
+  n=length(x)
+  if (m>n)  {
+    stop("moon size must be much smaller than n")
+  }
+  
   if (class(small)[1] != "smallEnsemble") {
     stop("expecting an object of class 'smallEnsemble'.")
   }
@@ -199,7 +211,6 @@ regenboot.smallEnsemble <- function(x,func,B,small,...,plotIt=FALSE) {
   eps <- small$epsilon
   delta <- small$delta
   p_XiXip1 <- small$trans
-  n <- length(x)
   
   # Find indices of pairs (X_i,X_{i+1}) belonging to the small ensemble
   isInSmall <- (x[1:(n-1)]>=s-eps)*(x[1:(n-1)]<=s+eps)*(x[2:n]>=s-eps)*(x[2:n]<=s+eps)
@@ -257,6 +268,6 @@ regenboot.smallEnsemble <- function(x,func,B,small,...,plotIt=FALSE) {
       abline(v=b,lty=3,col="blue")
     }
   }
-  
-  return(res)
+  if (m==n) return(res)
+  else return(res[1:m,])
 }

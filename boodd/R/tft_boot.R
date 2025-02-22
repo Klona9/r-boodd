@@ -7,6 +7,7 @@
 # ------------------------------------------------------------------------
 ##
 
+
 # TFT bootstrap as decribed in Kirch and Politis (), see chapter 10, section 8
 # Three possible options "local" for local bootstrap resampling, "wild" for wild bootstrap and 
 #"res" for residuals of standardized periodogram
@@ -20,36 +21,46 @@
 
 #' @aliases tft_boot
 #' @title TFT Bootstrap.
-#' @description This function implements the TFT bootstrap for time series data.
-#' The TFT bootsrat are generated bootstrap samples based on the method
-#'  provided by \code{option} parameter.
-#' @param X A numeric vector representing the input time series.
-#' @param n An integer indicating the sample size used to compute the Fourier transform.
-#'  By default it is the length of \code{X}.
+#' @description This function implements the Time Frequency Toggle (TFT)-Bootstrap
+#' introduced in Kirch and Politis (2011).
+#' @param X A numeric vector representing a time series.
+#' @param n An integer; by default is the length of time series \code{X} but allow for a 
+#' smaller sample size m to perform moon bootstrap.
 #' @param func A function to be applied to each column of the TFT bootstrap samples.
-#' @param h A numeric value specifying the bandwidth used to compute kernel in case of local bootstrap. 
-#' By default it is equal \eqn{n^{-2/3}}.
+#' @param h A numeric value specifying the bandwidth used to compute the kernel estimator 
+#' in case of local bootstrap. 
+#' By default it is equal to \eqn{n^{-2/3}}.
 #' @param kernel An integer value indicating the kernel type. Use \code{0} 
-#' for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel.
+#' for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel 
+#' (by default).
 #' @param B An integer indicating the number of bootstrap replications.
 #' @param option A character string specifying the bootstrap method:
-#' \code{"local"} for local bootstrap, \code{"wild"} for wild bootstrap, and \code{"res"} for residual bootstrap.
+#' \code{"local"} for local bootstrap, \code{"wild"} for wild bootstrap, 
+#' and \code{"res"} for residual bootstrap.
 #' 
-#' @details The function performes TFT bootstrap. It generate boostrat samples, then computes 
-#' the specified function, `func`, on each bootstrap replicate. Depending on the `option`, different bootstrap 
+#' @details The function performs the Time Frequency Toggle (TFT)-Bootstrap. 
+#' Its basic idea is to bootstrap the Fourier coefficients of the observed
+#' time series, and then back-transforming them to obtain a bootstrap sample in the
+#' time domain (see Kirch and Politis (2011)).
+#' Then it computes 
+#' the specified function, `func`, on each bootstrap replicate.
+#'  Depending on the `option`, different bootstrap 
 #' methods are used to construct bootstrap samples:
 #' * `"local"` - local bootstrap.
 #' * `"wild"`-  wild bootstrap.
 #' * `"res"` - residual bootstrap.
 #' 
-#' @return A list of class `"boodd"` with elements:
-#' \describe{
-#'   \item{s}{A matrix where each column contains the result of applying `func` to a bootstrap sample.}
-#'   \item{Tn}{The result of applying `func` to the original data `X`.}
-#' }
-#' @seealso \code{\link{GetBlocks}}, \code{\link{fastNadaraya}},
-#' \code{\link{regenboot}}, \code{\link{smallEnsemble}}
-#' @keywords regenerative, bootstrap, Markov chains, small ensembles
+#' @return An object of class `"boodd"`.
+#' @author We are grateful to Claudia Kirch for providing the original code in \code{R}.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
+#'  domain to obtain replicates in the time domain, \emph{Annals of Statistics}, vol. 
+#'  \bold{39}, pp. 1427-1470
+#' @seealso \code{\link{boot_local}}, \code{\link{boot_res}},
+#' \code{\link{boot_wild}}.
+#' @keywords Bootstrap "Frequency and time domain" "Fast Fourier Transform"
 #' @export
 #' @examples 
 #' n=2000
@@ -58,14 +69,12 @@
 #' theta0=0
 #' q0=length(theta0)
 #' sim <- arima.sim(n , model=list(ar = phi0, ma = theta0))
-#' # The bfunction to be bootstrapped using tft_boot (both variance and acf of order 1)
+#' # The function to be bootstrapped using tft_boot (both variance and acf of order 1)
 #' vc<-function(X){return(c(var(X),acf(X,plot=FALSE)$acf[2]))}
 #' coeff=vc(sim)
-#' # tft bootstrap using local bootstrap 
 #' bb1=tft_boot(sim,n=n,func=vc,B=999,option="local")
 #' bb2=tft_boot(sim,n=n,func=vc,B=999,option="res")
 #' bb3=tft_boot(sim,n=n,func=vc,B=999,option="wild")
-
 
 
 tft_boot<-function(X,n=length(X),func,h=length(X)^{-2/3},kernel=1,B,option="local")
@@ -74,7 +83,7 @@ tft_boot<-function(X,n=length(X),func,h=length(X)^{-2/3},kernel=1,B,option="loca
   if (option %in% c("local","wild","res")) {
     if (option=="local") {bb=boot_local(X,n=n,h=h,kernel,B)}
     if (option=="wild") {bb=boot_wild(X,n=n,h=h,kernel,B)}
-    if (option=="res") {bb=boot_wild(X,n=n,h=h,kernel,B)}
+    if (option=="res") {bb=boot_res(X,n=n,h=h,kernel,B)}
   }
   
   else print(" Only local res or wild are valid for option")

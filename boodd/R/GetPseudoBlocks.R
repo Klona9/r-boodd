@@ -1,7 +1,7 @@
 ## 
 # ------------------------------------------------------------------------
 # 
-# "GetPseudoBlocks(x,s,eps_opt, delta_opt, p_XiXip1)" 
+# "GetPseudoBlocks(x,s,eps_opt, delta_opt, p_XiXip1,m=min(X),M=max(X),func=sum,...)" 
 # 
 # Compute the division into the blocks for the general Markov chains.
 #
@@ -18,6 +18,12 @@
 #' @param eps_opt A radius of the ensemble.
 #' @param delta_opt A lower bound of the transition probability.
 #' @param p_XiXip1 A vector of the estimated transition density kernel.
+#' @param m Optional numeric, the lower truncation threshold (default is min of 
+#' \code{x}, no truncation of small value).
+#' @param M Optional numeric, the upper truncation threshold (default is max of 
+#' \code{x}, no truncation of large value).
+#' @param func a function to be computed on pseudo-regeneration blocks, by default the sum.
+#' @param ... Additional arguments passed to the function \code{func}.
 #' @details The function begins by determining which elements of \code{x} are
 #'  within an interval \eqn{[s-esp,s+eps]}. For each point meeting this criterion 
 #'  we calculate a probability of regeneration 
@@ -27,23 +33,24 @@
 #'   and lengths are calculated.
 #' @return Returns a list containing:
 #' \enumerate{
-#'   \item A matrix with columns:
+#'   \item A data frame with columns:
 #'   \itemize{
-#'     \item \code{x}: The values of the process \code{x}.
-#'     \item \code{Bnumber}: A cumulative sum that effectively assigns a block number to each point in \code{x}.
-#'     \item \code{regen}: If 1, it denotes the regeneration times.
+#'     \item \code{x}: The values of the process.
+#'     \item \code{Bnumber}: Block numbers assigned to each point in \code{x}.
+#'     \item \code{regen}: Indicator (1 or 0) of regeneration times.
 #'   }
 #'   \item A matrix with columns:
 #'   \itemize{
-#'     \item Number of regenerations.
-#'     \item Number of observations in each regenerative block.
-#'     \item Maximum value of \code{x} in each regenerative block.
-#'     \item First value of the process \code{x} in each regenerative block.
-#'     \item Maximum value of \code{x} for each regenerative block, excluding the first element of the block. This is computed only if the block contains more than one element.
+#'     \item Block number.
+#'     \item Block length (number of observations).
+#'     \item Truncated sum of \code{func} applied to block values.
+#'     \item Total observations per block within truncation bounds.
+#'     \item Winsorized sum of \code{func} on block values.
+#'     \item Start index of the block.
+#'     \item End index of the block.
 #'   }
 #'   \item Total number of regeneration times.
 #' }
-
 #' @seealso \code{\link{findBestEpsilon}},
 #' \code{\link{fastNadaraya}},
 #' \code{\link{regenboot}},
@@ -67,9 +74,9 @@
 #' eps = sm$epsilon
 #' delta = sm$delta
 #' m = sm$s
-#' Pseudo_blocks=GetPseudoBlocks(X, m, eps_opt = eps, delta_opt = delta, p_XiXip1 = f )
+#' Pseudo_blocks=GetPseudoBlocks(X, m, eps_opt = eps, delta_opt = delta, p_XiXip1 = f,func=sum)
 
-GetPseudoBlocks <- function(x, s, eps_opt, delta_opt, p_XiXip1) {
+GetPseudoBlocks <- function(x, s, eps_opt, delta_opt, p_XiXip1,m=min(x),M=max(x),func=sum,...) {
   # Check if 'x' is a numeric vector
   
   # Check if 's', 'eps_opt', 'delta_opt', and 'p_XiXip1' are numeric and of length 1
@@ -101,6 +108,7 @@ GetPseudoBlocks <- function(x, s, eps_opt, delta_opt, p_XiXip1) {
   } else {
     NN = max(Bnumber) - 1
   }
+  if (NN<=0) stop(" Not enough regeneration blocks : check stationarity or the choice of the small-set")
   
   l_n = max(Bnumber)
   dataset = cbind(1:(n + 1), x, Bnumber, regen)
@@ -109,15 +117,19 @@ GetPseudoBlocks <- function(x, s, eps_opt, delta_opt, p_XiXip1) {
   lB = matrix(0, NN, 1)
   Submax_1 = matrix(0, NN, 1)
   First = matrix(0, NN, 1)
+  
+  debX=matrix(0,NN,1)
+  finX=matrix(0,NN,1)
+  
   for (i in 1:NN) {
     aux = matrix(dataset[dataset[, 3] == i, 1:2], ncol = 2)
-    First[i] = aux[1, 2]
-    Submax[i] = max(aux[, 2])
+    First[i]=sum((aux[,2]<=M)&(m<=aux[,2])) #number of non-truncated points outside [m,M]
+    Submax[i]=func(aux[(aux[,2]<=M)&(aux[,2]>=m),2])  # truncated version of function func on blocks  if m and M are different from min and max
+    Submax_1[i]=func(aux[(aux[,2]<=M)&(aux[,2]>=m),2])+func((aux[,2]>M)*M) +func((aux[,2]<m)*m) # winzorized value of the function func on blocks (large value replaced by M, small value replace by m)
     lB[i] = nrow(aux)
-    if (nrow(aux) > 1) { Submax_1[i] = max(aux[2:nrow(aux), 2]) }
-  }
-  # 
-  Block = cbind(1:NN, lB, Submax, First, Submax_1)
+    debX[i]=aux[1,1]
+    finX[i]=aux[nrow(aux),1]
+  }  
+  Block=cbind(1:NN,lB,Submax,First,Submax_1,debX,finX)
   return(list(dataset, Block, l_n))
 }
-
