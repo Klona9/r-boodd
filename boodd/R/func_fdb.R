@@ -8,50 +8,68 @@
 ##'
 
 #' @aliases func_fdb
-#' @title Functional bootstrap in the frequency domain (FDB)
+#' @title Functional Bootstrap in the Frequency Domain (FDB)
 #' @description Uses the Frequency Domain Bootstrap (FDB) to compute the bootstrap
 #'  spectral density, cumulative distribution function for the estimated spectral 
-#'  density, and the quantiles of the process.
-#' @param x A vector or time series representing the data.
-#' @param B A positive integer; the number of bootstrap samples.
-#' @param kernel A character string specifying the smoothing kernel. Valid values 
-#' are "normal" (default), "epanechnikov", and "box".
-#' @param bandwidth The kernel bandwidth smoothing parameter. If unspecified, an optimal 
-#' value is computed.
-#' @param p A vector of the quantiles to be calculated (default \code{p = 0.5}).
-#' @param PLT An argument specifying what to plot: \code{spec} for spectral density,
-#' \code{cdf} for cumulative distribution, or \code{NULL} for no plots. Default is \code{NULL}.
+#'  density, and the quantiles of the standardized distribution.
+#' @param x A vector or time series.
+#' @param B A positive integer; the number of bootstrap replications.
+#' @param kernel A character string specifying the smoothing kernel. The valid values 
+#' are:
+#' * \code{"normal"} - default,
+#' * \code{"epanechnikov"},
+#' * \code{"box"} - rectangular kernel.
+#' @param bandwidth  A real number; the kernel bandwidth smoothing parameter. 
+#' If unspecified, an optimal value is computed using formula \eqn{sd(x)*n^(-1/3)}, 
+#' which is smaller than the Silverman's rule-of-thumb bandwidth.
+#' @param p A vector of the quantiles to be calculated. Default is \code{p = 0.5}.
+#' @param PLT An argument specifying what to plot: 
+#' * \code{"spec"} - spectral density,
+#' * \code{"cdf"} - cumulative distribution,
+#' * \code{NULL} - no plots - default.
 #' @details The function performs a bootstrap in the frequency domain and computes 
-#' specified functionals. It estimates the spectral density using
+#' the specified functionals. It estimates the spectral density using
 #' a periodogram smoothed by the specified kernel and bandwidth. The function then
 #' computes the cumulative spectral density and quantiles based on this estimation.
 #' @return The function returns a list of two components:
 #' \enumerate{
 #'   \item The boodd object:
 #'     \itemize{
-#'       \item s: A matrix of size \eqn{B x (2n_0 + l_p)}, where 
+#'       \item \code{s}: A matrix of size \eqn{B \times (2n_0 + l_p)}, where 
 #'       \eqn{n_0 = \lfloor n/2 \rfloor} and \eqn{l_p} is the length of vector \code{p}.
 #'       The first \eqn{n_0} columns contain bootstrap values of the spectral density 
 #'       at the frequency \eqn{2\pi n_0}. The columns \eqn{n_0+1} up to \eqn{2n_0} contain values
 #'       of the cumulative distribution function corresponding to the bootstrap spectral density,
 #'       and the last \eqn{l_p} columns contain the estimated quantiles.
-#'       \item Tn: Estimated values of the spectral density, the estimated cumulative 
+#'       \item \code{Tn}: Estimated values of the spectral density, the estimated cumulative 
 #'       distribution of the spectral density, and the quantiles.
 #'     }
-#'   \item freqs: The vector of frequencies at which the functionals are computed for the process \code{x}.
+#'   \item \code{freqs}: The vector of frequencies at which the functionals are computed 
+#'   for the process \code{x}.
 #' }
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' P. Bertail and A.E. Dudek (2021). Consistency of the Frequency Domain
-#' Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, 15(1), 1-36.
+#' Bertail, P. and  Dudek, A.E. (2021). Consistency of the Frequency Domain
+#' Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, \bold{15}, 1-36.
 #' 
 #' Lahiri, S.N. (2003). \emph{Resampling Methods for Dependent Data}. Springer,
 #' New York.
-#' @seealso \code{\link{aidedboot}},\code{\link{fieldboot}} .
-#' @keywords frequency domain, bootstrap, spectral analysis, time series
+#' @seealso \code{\link{aidedboot}},\code{\link{tft_boot}}, \code{\link{aidedboot}}, 
+#' \code{\link{freqboot}}, \code{\link{per_boo}}.
+#' @keywords "Frequency Domain Bootstrap" "Spectral analysis" "Time series" 
 #' @export
+#' @examples
+#' \dontrun{
+#' # Choice of sample size 
+#' n <- 1000
+#' # Simulate AR(1) model with parameter 0.6
+#'  x <- arima.sim(list(order=c(1,0,0),ar=0.6),n=n)
+#'  n0=floor(n/2)
+#'  bf=func_fdb(x,199, PLT="spec")
+#'  }
 
+  
 func_fdb<-function (x,B, kernel = "normal", bandwidth,p=0.5,PLT=c("spec","cdf",NULL)) 
 {
     if (missing(PLT)) 

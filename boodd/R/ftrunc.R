@@ -8,52 +8,57 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases ftrunc
-#' @title Computes the mean size of the blocks, the mean , median, truncated and 
-#' winzorized mean based on blocks.
+#' @title Robust Estimators of the Mean Based on Regeneration Blocks.
 #' @description
 #' The function calculates various statistics (mean, median, truncated, and Winsorized mean)
-#' based on regeneration blocks obtained from the data. It also computes the mean block size 
-#' (taumean) and relies on block-based calculations for robust statistics.
-#' @param x A numeric vector representing the input data.
-#' @param atom_f An integer specifying an atom of the Markov chain.
-#' @param m Optional numeric, the lower truncation threshold 
-#' (by default is the 5th percentile of \code{x}).
-#' @param M Optional numeric, the upper truncation threshold 
-#' (by default is the 95th percentile of \code{x}).
-#' @param trunc A numeric value specifying the truncation threshold for the 
-#' truncated and Winsorized means.
-#' @details This function uses blocks obtained from the input data to compute 
+#' based on regeneration blocks obtained from the data. It also computes the mean block size. 
+#' It relies on block-based calculations for robust statistics by eliminating either too large blocks
+#' or too large values of the mean on a given block.
+#' @param x A vector or time series.
+#' @param atom_f A numeric value specifying an atom of the Markov chain.
+#' @param m A numeric value; the lower truncation threshold 
+#' Default is the 5th percentile of \code{x}.
+#' @param M A numeric value; the upper truncation threshold 
+#' Default is the 95th percentile of \code{x}.
+#' @param trunc A numeric value specifying the truncation threshold for computing the 
+#' truncated and Winsorized means of the block length.
+#' @details This function uses blocks obtained from the input data \code{x} to compute 
 #' several descriptive statistics, including the mean size of blocks, 
 #' overall mean, median, and robust estimates like truncated and Winsorized means. 
 #' The function internally uses \code{\link{GetBlocks}} to divide the input data 
-#' into regenerative blocks when the process hit \code{atom_f},
-#'  which are then used to compute the required statistics.
+#' into regenerative blocks when the process hits the atom \code{atom_f}.
 #' 
 #' The parameters \code{m} and \code{M} represent the lower and upper truncation 
 #' thresholds, respectively. By default, these are set to the 5th and 95th percentiles 
 #' of the input data, but they can be manually adjusted by the user to perform customized truncation.
 #' 
+#' The parameter \code{trunc} is used to eliminate blocks which lengths are greater than 
+#' \code{trunc}.
+#' 
 #' @return A numeric vector containing the following elements:
-#' \itemize{
-#'   \item \code{taumean} - The mean block size.
-#'   \item \code{fmean} - The mean of the input data.
-#'   \item \code{fmed} - The median of the input data.
-#'   \item \code{tmean} - The truncated mean of the blocks based on the truncation threshold.
-#'   \item \code{wmean} - The Winsorized mean of the blocks based on the truncation threshold.
-#' }
-#' @seealso \code{\link{GetBlocks}},
-#' \code{\link{regenboot}}
-#' @keywords regenerative, bootstrap, Markov chains, robust statistics
-#' @export
-#' @seealso \code{\link{GetBlocks}},
-#' \code{\link{regenboot}},
-#' @keywords regenerative, bootstrap, Markov chains
+#' 
+#'   * \code{"taumean"} - the mean block size,
+#'   * \code{"fmean"} - the mean of the input data,
+#'   * \code{"fmed"} - the median of the input data,
+#'   * \code{"tmean"} - the truncated mean of the blocks based on the truncation threshold,
+#'   * \code{"wmean"} - the Winsorized mean of the blocks based on the truncation threshold.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Bertail, P., Clémençon, S. and  Tressou, J. (2015). Bootstrapping Robust Statistics 
+#' for Markovian Data Applications to Regenerative R‐Statistics and L‐Statistics. 
+#' \emph{Journal of Time Series Analysis}, \bold{36}, 462–480. 
+#' 
+#' @seealso \code{\link{GetBlocks}}, \code{\link{findBestEpsilon}}, \code{\link{GetPseudoBlocks}}, 
+#' \code{\link{smallEnsemble}},
+#' \code{\link{regenboot}}.
+#' @keywords "Regenerative Block Bootstrap" "Markov chains" "Robust statistics"
 #' @export
 #' @examples 
 #' n=500 # the length of the process
 #' lambda=0.6 # arrival rate
 #' mu=0.8 # departure rat
-#' X = genMM1(n,lambda,mu) # generate random data
+#' X = genMM1(n,lambda,mu) # generate MM1 queue
 #' atom = 0 # specify the atom
 #' trunc = 30 # set truncation threshold
 #' result = ftrunc(x=X, atom_f=atom, m=0, trunc = trunc) # apply function

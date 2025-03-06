@@ -7,39 +7,40 @@
 genETARCH(n, alpha1, alpha2, beta)
 }
 \arguments{
-\item{n}{Length of the process to simulate.}
+\item{n}{An integer value; the length of the process to simulate.}
 
-\item{alpha1}{A parameter of the process, should be small.}
+\item{alpha1}{A numeric value; parameter of the process such that \eqn{|alpha1|<1}.}
 
-\item{alpha2}{A parameter of the process, should be small.}
+\item{alpha2}{A numeric value; parameter of the process driving the behaviour of the process
+for small values of \code{x}. \eqn{|alpha1+alpha2|} may be bigger than 1.}
 
-\item{beta}{A positive parameter of the process.}
+\item{beta}{A positive numeric value; parameter of the process driving the ARCH effect.}
 }
 \value{
-A numeric vector of length n+1, representing the simulated values
+A numeric vector of length \code{n+1}, containing the simulated values
 of the ETAR-ARCH process.
 }
 \description{
-Simulates an Exponential TAR (ETAR)-ARCH process for a given
-number of time steps.
+Simulates an Exponential Threshold Autoregressive (ETAR)-ARCH process.
 }
 \details{
 The ETAR-ARCH process is defined by the equation
-\eqn{X_{t+1} = \alpha_1 + \alpha_2 \exp(-X_t^2)X_t + \sqrt{1 + \beta X_t^2} Z_t},
-where \eqn{Z_t} is an i.i.d. error sequence. The parameters
-\code{alpha1}, \code{alpha2}, and \code{beta} influence the dynamics of the process.
+\deqn{X_{t+1} = \left(\alpha_1 + \alpha_2 \exp(-X_t^2)\right)X_t + \sqrt{1 + \beta X_t^2} Z_t},
+where \eqn{Z_t} is an i.i.d. error sequence.
 }
 \examples{
-\dontrun{
-#etarch = genETARCH(100,0.3,0.8,0.5) 
-#regenboot(etarch, mean, 100)
-#}
+etarch = genETARCH(100,0.3,0.8,0.5) 
+plot(etarch, type="l")
+
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 }
 \seealso{
-\code{\link{regenboot}}
+\code{\link{genMM1}}, \code{\link{zi_inar_process}}.
 }
-\keyword{Simulations}
+\keyword{"Conditional}
+\keyword{"Thresholds}
+\keyword{heteroscedasticity"}
+\keyword{models"}

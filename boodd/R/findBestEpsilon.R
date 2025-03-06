@@ -11,47 +11,53 @@
 # 
 # ------------------------------------------------------------------------
 #' @aliases findBestEpsilon
-#' @title Optimal Epsilon for Small Ensembles
+#' @title Optimal Size of Small Sets
 #' @description 
-#' Determines the optimal radius epsilon for truncatures in small ensembles. 
-#' Useful for identifying the ideal small ensemble radius in a Markov process.
-#' @param x A numeric vector representing a Markov process.
-#' @param s A real number specifying the center of the small ensemble. 
-#' Default is the median of x.
-#' @param plotIt (logical) TRUE if plots the number of regenerations as a 
-#' function of the small ensemble radius.
-#' @details The \code{findBestEpsilon} calculates the optimal radius epsilon and its 
-#' corresponding lower bound delta for small ensembles in a Markov process. 
-#' It utilizes the \code{fastNadaraya} function for estimating 
-#' the transition densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. 
-#' The function aims to maximize the number of regenerative blocks in the ensemble.
+#' Determines the optimal radius \eqn{\epsilon} of small sets, which maximizes the 
+#' expected number of regeneration blocks. 
+#' Useful for identifying the parameters for splitting a Markov chain into almost
+#' independent blocks.
+#' @param x A numeric vector representing a Markov chain.
+#' @param s A real number specifying the center of the small set. 
+#' Default is the median of \code{x}.
+#' @param plotIt Logical. If \code{TRUE} plots the estimated expected number of 
+#' regenerations as a 
+#' function of the radius \eqn{\epsilon}.
+#' @details The \code{findBestEpsilon} calculates the optimal radius \eqn{\epsilon} and the 
+#' corresponding lower bound \eqn{\delta} of the transition density for choosing the 
+#' optimal small set of a Markov chain given the center \code{s} of a small set. 
+#' It uses the \code{fastNadaraya} function to estimate
+#' the transition density \eqn{p_n(X_i,X_{i+1})} taken at points \eqn{(X_i,X_{i+1})}.
 #' 
 #' @return 
 #'  Returns an object of class \code{smallEnsemble}, which is a list containing:
 #'   \itemize{
-#'     \item \code{s}: Center of the small ensemble.
-#'     \item \code{epsilon}: Estimated optimal radius of the ensemble.
-#'     \item \code{delta}: Estimated lower bound of the transition probability.
-#'     \item \code{trans}: Estimated transition densities \eqn{p_n(X_i,X_{i+1})}.
+#'     \item \code{s}: the chosen center of the small set,
+#'     \item \code{epsilon}: estimated optimal radius of the small set,
+#'     \item \code{delta}: estimated lower bound of the transition density over the optimal 
+#'     small set,
+#'     \item \code{trans}: estimated values of \eqn{p_n(X_i,X_{i+1})}.
 #'   }
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' @seealso \code{\link{regenboot}}
-#' @keywords regenerative, bootstrap, Markov chains, small ensembles
+#' 
+#' Bertail, P. and Clémençon, S. (2006). Regenerative block bootstrap for Markov
+#'  chains. \emph{Bernoulli}, \bold{12}, 689-712. 
+#' 
+#' @seealso \code{\link{regenboot}}, \code{\link{fastNadaraya}}, \code{\link{naradamar}}, 
+#' \code{\link{GetBlocks}}, \code{\link{GetPseudoBlocks}}, \code{\link{smallEnsemble}}.
+#' @keywords "Regenerative Block Bootstrap" "Markov chains" "Optimal small set" 
 #' @export
 #' @examples
 #' \dontrun{
-#' #n=2000 # the length of the process
-#' ## Generating the AR(1) process
-#' #sigma=1
-#' #mu=0
-#' #coeff=0.75
-#'  #X=rep(0,n)
-#'   #for (i in 2:n-1){
-#'    #  X[i+1]=coeff*X[i]+rnorm(1,mu,sigma)}
-#'     #  # Find the small ensemble with the largest number of regeneration
-#'      #  sm <- findBestEpsilon(X,s=0,plotIt=FALSE)
-#'       # }
+#' n=200 # the length of the process
+#' # Generating the AR(1) process
+#' sigma=1
+#' coeff=0.75
+#' X=arima.sim(n=n,list(ar=coeff, sd=sigma))
+#' # Find the small ensemble with the largest number of regeneration
+#' sm <- findBestEpsilon(X,s=0,plotIt=FALSE)
+#' }
 ##
 findBestEpsilon <- function(x,s=median(x),plotIt=FALSE) {
   n <- length(x)-1

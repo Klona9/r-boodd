@@ -7,42 +7,46 @@
 genMM1(n, lambda, mu, out = NULL)
 }
 \arguments{
-\item{n}{Length of the process to simulate.}
+\item{n}{An integer value; the length of the process to simulate.}
 
-\item{lambda}{Rate parameter for the Poisson arrival process (arrival rate).}
+\item{lambda}{A positive numeric value; rate parameter for the Poisson
+arrival process.}
 
-\item{mu}{Rate parameter for the exponential service times (service rate).}
+\item{mu}{A positive numeric value; rate parameter for the exponential service times.}
 
-\item{out}{The value of the outlier which appears in the middle of the process.
-By default equal NULL value, what means that the process is generated without
-outlier value.}
+\item{out}{A positive numeric value; the value of an outlier appearing
+at time \eqn{floor(n/2)+1}.
+Default is \code{NULL}, this means that the process is generated without
+outlier.}
 }
 \value{
-A numeric vector of length n+1, representing the number of customers
-in the queue at each time step.
+A numeric vector of length \code{n+1}, representing the waiting time of
+customer \eqn{i} arriving at time \eqn{T_i}.
 }
 \description{
-Simulates an M/M/1 queue process for a given number of time steps.
+Simulates an M/M/1 queue process.
 The M/M/1 queue is a single-server queue with Poisson arrivals and
-exponential service times.
+exponential service times. Allows to introduce an artificial outlier.
 }
 \details{
-The M/M/1 queue is represented by the equation
-\eqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
+The M/M/1 waiting time is defined as follows
+\deqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
 where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with
 parameters \code{lambda} and \code{mu}, respectively.
 }
 \examples{
-\dontrun{
-#queue = genMM1(50,1,2) 
-#regenboot(queue, mean, 100)
-#}
+queue = genMM1(100,1,2) 
+plot(queue, type="l")
+
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Asmussen, S. (1987). \emph{Applied Probability and Queues}. Springer N.Y.
 }
 \seealso{
-\code{\link{regenboot}}
+\code{\link{genETARCH}}, \code{\link{zi_inar_process}}.
 }
-\keyword{Simulations}
+\keyword{"Queueing}
+\keyword{system"}

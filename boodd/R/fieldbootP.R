@@ -37,7 +37,7 @@
 #' Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for 
 #' variance estimation, \emph{The Annals of Statistics}, \bold{32}, 1981-2027.
 #' 
-#'Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous 
+#' Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous 
 #' Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, \bold{47}, 301-328.
 #' @seealso \code{\link{blockboot}},
 #' \code{\link{jackVarField}},

@@ -93,11 +93,11 @@ lam <- function(s){
 #' print(optimal_choice)
 #' @references 
 #' Politis, D.N., and White, H. (2004). Automatic block-length selection for the dependent bootstrap. 
-#' \emph{Econometric Reviews}, 23(1), 53-70. 
+#' \emph{Econometric Reviews}, \bold{23}, 53-70. 
 #' 
 #' Patton, A., Politis, D.N., and White, H. (2009). Correction to `Automatic
 #' Block-Length Selection for the Dependent Bootstrap' by D.N. Politis and H. White."
-#' \emph{Econometric Reviews},  28(4),  372-375.
+#' \emph{Econometric Reviews},  \bold{28},  372-375.
 #' @seealso \code{\link{blockboot}}, \code{\link{lam}}.
 #' @keywords blocks
 #' @export
