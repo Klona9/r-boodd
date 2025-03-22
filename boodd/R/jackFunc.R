@@ -7,10 +7,10 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases jackFunc
-#' @title Jackknife Function Constructor
+#' @title Jackknife Variance Function 
 #' @description 
 #' Creates a vector-valued function for computing both the statistic defined by \code{func} 
-#' and the estimated jackknife variance.
+#' and the estimated jackknife variance of the statistic.
 #' @param func The function used to compute the statistic on each sample.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
@@ -19,42 +19,44 @@
 #' This newly created function is useful in generic bootstrap procedures, particularly 
 #' for constructing bootstrap-t confidence intervals.
 #' 
-#' The jackknife method is a resampling technique used to estimate the bias and variance 
-#' of a statistical estimate.
 #' 
 #' @return 
-#' Returns a function object which, when applied to a vector, computes the specified statistic 
-#' and its jackknife variance.
+#' Returns an object, which is a function.
 #' 
 #' @references 
-#' Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package} 
-#' (by Bernard Desgraupes and Karolina Marek).
+#' Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' Efron, B. (1979). Bootstrap methods: another look at the jackknife, 
-#' \emph{Ann. Statist.}, 7, 1-26.
+#' Efron, B. (1979). Bootstrap methods: another look at the jackknife. 
+#' \emph{Ann. Statist.}, \bold{7}, 1-26.
 #' 
 #' Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}. 
 #' Marcel Dekker, New York.
 #' 
-#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series, 
-#' \emph{J. Roy. Statist. Soc., Ser. B}, 
-#' 11, 68-84.
+#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series. 
+#' \emph{J. Roy. Statist. Soc., Ser. B}, \bold{11}, 68-84.
 #' 
 #' @seealso 
-#' \code{\link{regenboot}}, 
-#' \code{\link{blockboot}},
-#' \code{\link{fieldboot}}.
+#' \code{\link{jackVar}}, 
+#' \code{\link{boots}},
+#' \code{\link{jackVarBlock}}, 
+#' \code{\link{jackFuncBlock}}, 
+#' \code{\link{jackFuncRegen}}.
 #' 
 #' @keywords 
-#' jackknife, resampling, statistical analysis
+#' Jackknife Resampling "Statistical analysis" "Variance estimation"
 #' 
 #' @export
 #' @examples 
-#' ## Create a function to compute both estimation and variance of the empirical skewness
-#' # func <- function(x) { mean((x - mean(x))^3) / (mean((x - mean(x))^2)^(3/2)) }
-#' # x <- arima.sim(list(order = c(1, 0, 4), ar = 0.5, ma = c(0.7, 0.4, -0.3, -0.1)), n = 101)
-#' # jf <- jackFunc(func)
-#' # boo1 <- boots(x, jf, 299)
+#' # Create a function to compute the empirical skewness
+#' func <- function(x) { mean((x - mean(x))^3) / (mean((x - mean(x))^2)^(3/2)) }
+#' x <- rnorm(100)
+#' # Create a function to compute the empirical skewness and its variance
+#' jf <- jackFunc(func)
+#' # Bootstrapping of the skewness and its variance allows to construct 
+#' # bootstrap-t confidence intervals
+#' boo1 <- boots(x, jf, 299)
+#' confint(boo1, method="all")
 ##
 
 

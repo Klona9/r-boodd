@@ -9,61 +9,64 @@ jackVar(x, func, ...)
 \arguments{
 \item{x}{A vector or a matrix representing the data.}
 
-\item{func}{The function to apply to each sample for calculating the statistic.}
+\item{func}{The function used to compute the statistic on each sample.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 }
 \value{
-Returns a scalar or a variance-covariance matrix, depending on whether the function \code{func}
+Returns a scalar or a covariance matrix, depending on whether the function \code{func}
 is univariate or multivariate. For a function returning a vector of length
-p, the variance-covariance matrix will be of size p x p.
+\emph{p}, the output will be a covariance matrix of size \emph{p x p}.
 }
 \description{
-Estimates the variance of a statistic applied to i.i.d data using the jackknife procedure.
+Estimates the variance of a statistic using the jackknife-variance procedure in the i.i.d case.
 }
 \details{
 When \code{x} is a vector of length \emph{n} or a matrix with \emph{n} rows,
-the function \code{func} is applied to \code{x} with each \emph{i}-th element removed,
-resulting in \deqn{T_{n-1}^{i} = func(x[-i])}. The jackknife variance is computed
-based on these recalculated statistics and the original statistic \deqn{T_n = func(x)}.
-The variance-covariance matrix is calculated according to the jackknife formula.
+the function \code{func}, having output size equal to \emph{p}, is applied to \code{x} with
+each \emph{i}-th row removed,
+resulting in \deqn{T_{n-1}^{i} = func(x[-i]).} The jackknife variance is computed
+based on these recalculated statistics and the original statistic \deqn{T_n = func(x).}
+The covariance matrix is calculated according to the jackknife formula.
 
 This method is used to estimate the variance of a statistic that is potentially
 biased due to the finite sample size.
 }
 \examples{
-# set.seed(1)
-# x <- rnorm(101)
-## Function returning a single value
-# func <- function(x) { sum(abs(x)) }
-# jackVar(x, func)
-## Function returning a vector with two elements
-# mfunc <- function(x) { c(mean(abs(x)), sd(x)) }
-# jackVar(x, mfunc)
-## Function with additional argument
-# funca <- function(x, p) { sum(abs(x)^p) }
-# jackVar(x, funca, 3)
+set.seed(1)
+x <- rnorm(101)
+func <- function(x) { mean(x^2) }
+jackVar(x, func)
+# Function returning a vector with the mean and standard deviation of x
+mfunc <- function(x) { c(mean(x), sd(x)) }
+jackVar(x, mfunc)
+# Function to compute the moment of order p with p as additional argument
+funca <- function(x, p) { mean((x-mean(x))^p)}
+jackVar(x, funca, 3)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020),
-\emph{Bootstrap for Dependent Data, with an R package}
-(by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-Efron, B. (1979). Bootstrap methods: another look at the jackknife,
-\emph{Ann. Statist.}, 7, 1-26.
+Efron, B. (1979). Bootstrap methods: another look at the jackknife.
+\emph{Ann. Statist.}, \bold{7}, 1-26.
 
 Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized Jackknife Statistics}.
 Marcel Dekker, New York.
 
-Quenouille, M.H. (1949). Approximate tests of correlation in time-series,
-\emph{J. Roy. Statist. Soc., Ser. B},
-11, 68-84.
+Quenouille, M.H. (1949). Approximate tests of correlation in time-series.
+\emph{J. Roy. Statist. Soc., Ser. B}, \bold{11}, 68-84.
 }
 \seealso{
-\code{\link{regenboot}},
-\code{\link{blockboot}}
+\code{\link{jackFunc}},
+\code{\link{boots}},
+\code{\link{jackVarBlock}},
+\code{\link{jackFuncBlock}},
+\code{\link{jackFuncRegen}}.
 }
-\keyword{estimation,}
-\keyword{jackknife,}
-\keyword{resampling}
-\keyword{variance}
+\keyword{"Statistical}
+\keyword{"Variance}
+\keyword{Jackknife}
+\keyword{Resampling}
+\keyword{analysis"}
+\keyword{estimation"}
