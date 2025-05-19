@@ -2,14 +2,14 @@
 % Please edit documentation in R/summary.boodd.R
 \name{summary.boodd}
 \alias{summary.boodd}
-\title{Summary for objects of class boodd}
+\title{Summary for Objects of Class boodd}
 \usage{
 \method{summary}{boodd}(object, ...)
 }
 \arguments{
 \item{object}{An object of class \code{boodd}.}
 
-\item{...}{An optional additional arguments for the \code{func} function.}
+\item{...}{Additional arguments affecting the summary produced.}
 }
 \value{
 The function \code{summary.boodd} returns the \code{kind} attribute
@@ -30,22 +30,24 @@ the values of the samples computed by the bootsrap functions.
 \examples{
 B <- 299
 x <- round(rnorm(15),3)
-boo1 <- boots(x,mean,B)
+boo1 <- blockboot(x,mean,B, method="circular")
 summary(boo1)
+
 
 # bootstrap of several statistics 
 mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
 boo2 <- boots(x,mv,B)
 summary(boo2)
+
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
 Bootstrap}, Chapman and Hall.
 }
 \seealso{
-\code{\link{confint.boodd}}.
+\code{\link{confint.boodd}}, \code{\link{boots}}, \code{\link{class.boodd}}.
 }
-\keyword{bootstrap}
+\keyword{Bootstrap}

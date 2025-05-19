@@ -100,7 +100,7 @@ genETARCH<-function(n,alpha1,alpha2,beta)
 ##
 # ------------------------------------------------------------------------
 #
-#  "zi_inar_process(n, p, alpha, Y = 1, pi, lamb)" -- ZI-INAR(p) - process
+#  "zi_inar_process(n, p, alpha, Y = 1, p2, lamb)" -- ZI-INAR(p) - process
 #
 #
 # ------------------------------------------------------------------------
@@ -108,58 +108,62 @@ genETARCH<-function(n,alpha1,alpha2,beta)
 #' @aliases zi_inar_process
 #' @title Generate a ZI-INAR Process
 #' @description Simulates a zero-inflated Poisson distributed (ZI)-INAR(p) process. 
-#' @param n Length of the process to simulate.
-#' @param p A possitive integer, the order of the process.
-#' @param alpha A parameter in thinning operator (for details, see below).
-#' @param Y A non-negative integer, the initial value of the process.
-#' @param pi A parameter of the Bernoulli distribution (for details, see below).
-#' @param lamb A parameter of the Poisson distribution (for details, see below).
+#' @param n A positive integer; the length of the simulated process.
+#' @param p A positive integer; the order of the simulated process.
+#' @param alpha A numeric vector whose components belong to the interval \eqn{(0,1)};
+#'  parameters of the thinning operator (see details below).
+#' @param Y A non-negative integer; the initial value of the process.
+#' @param p2 A numeric value between \eqn{0} and \eqn{1}; parameter
+#' of the Bernoulli distribution (see details below).
+#' @param lamb A positive numeric value; parameter of the Poisson distribution (see details below).
 #' @details The ZI-INAR process is defined by the equation 
-#' \deqn{Y_t=\sum_{i=1}^p \alpha_i\circ Y_{t-i} +V_t, \qquad t\in \mathbb{Z},}, 
-#' where the so colled thinning operator is defined as \deqn{\alpha\circ Y=\sum_{i=1}^Y Z_i,}
+#' \deqn{Y_t=\sum_{i=1}^p \alpha_i\circ Y_{t-i} +V_t, \qquad t\in \mathbb{Z},} 
+#' where the so called thinning operator is defined as \deqn{\alpha\circ Y=\sum_{i=1}^Y Z_i,}
 #'  where \eqn{\{Z_i\}_{i\in \mathcal{Z}}} is an i.i.d. sequence of random 
-#'  variables with Bernoulli distribution with parameter \eqn{\alpha}, and 
+#'  variables with Bernoulli distribution with parameter \eqn{\alpha} with
+#'  \eqn{\alpha_i\in[0,1]} for \eqn{i\in 1,\dots,p} and 
 #'  independent of \eqn{Y}. Additionally, \eqn{\{V_t\}_{t\in \mathcal{Z}}}
-#'   is an i.i.d. non-negative and integer valued sequence of random variables,
-#'    defined as innovations and \eqn{\alpha_i\in[0,1]} for \eqn{i\in 1,\dots,p}.
+#'   is an i.i.d. non-negative and integer valued sequence of random variables.
 #'    
 #'    Let \eqn{V} be a non-negative discrete random variable with parameters 
-#'    \eqn{\pi} and \eqn{\lambda}. We said that \eqn{V} follows a zero-inflated 
-#'    distribution and we denote it by \eqn{V\sim ZI(\pi,\lambda)}, if it can be express as 
+#'    \eqn{p2} and \eqn{\lambda}. We said that \eqn{V} follows a zero-inflated 
+#'    distribution and we denote it by \eqn{V\sim ZI(p2,\lambda)}, if it can be expressed as 
 #' \deqn{V=BU,\qquad \text{with }\qquad B \perp U,}
-#' where \eqn{B} has a Bernoulli distribution with mean \eqn{1-\pi}, 
-#' for \eqn{\pi\in[0,1)} and U is a non-negative discrete valued random
+#' where \eqn{B} has Bernoulli distribution with mean \eqn{1-p2}, 
+#' for \eqn{p2\in[0,1)} 
+#' and \eqn{U} is a non-negative discrete valued random
 #'  variable with finite variance and parameter vector \eqn{\lambda}. 
-#'  We consider the zero-inflated Poisson distribution (ZI-INAR(p)), 
-#'  when \eqn{U} has a Poisson distribution with mean \eqn{\lambda},
-#'   and we will label it as \eqn{\sim ZIP(\pi,\lambda)}. 
-#' @return  A numeric vector of length n.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#'  We consider the zero-inflated Poisson distribution (ZI-INAR(\eqn{p}))), 
+#'  when \eqn{U} has Poisson distribution with mean \eqn{\lambda}.
+#' @return  A numeric vector of length \code{n}.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' Patrice Bertail, Aldo Medina-Garay, Francyelle Medina, and Isaac Jales. \emph{A
+#' Bertail, P., Medina-Garay, A., De Lima-Medina, F. and Jales, I. (2024). A
 #' maximum likelihood and regenerative bootstrap approach for estimation and
-#' forecasting of inar (p) processes with zero-inated innovations}. hal-03148818,
-#' 2021
-#' @seealso \code{\link{regenboot}}, \code{\link{genETARCH}}, \code{\link{genMM1}}
-#' @keywords Simulations
+#' forecasting of inar (p) processes with zero-inated innovations. \emph{Statistics},
+#'  \bold{58}, 336-363.
+#'  
+#' @seealso \code{\link{regenboot}}, \code{\link{genETARCH}}, \code{\link{genMM1}}.
+#' @keywords "ZI-INAR process generation" "Integer autoregressive process" "Zero-inflated"
 #' @export
 #' @examples 
-#' X = zi_inar_process(70, 2, c(0.1,0.1), Y = 1, pi = 0.2, lamb = 0.7)
+#' X = zi_inar_process(70, 2, c(0.1,0.1), Y = 1, p2 = 0.2, lamb = 0.7)
+#' plot(X, type="l")
 ##
-zi_inar_process <- function(n, p, alpha, Y = 1, pi, lamb){
+zi_inar_process <- function(n, p, alpha, Y = 1, p2, lamb){
   if ( (p%%1!=0) || (p<0)) {
     stop("Parameter 'p' must be a natural, possitive number.")}
   if ( sum(alpha <0)+ sum(alpha>1)>0) {
     stop("Parameter 'alpha' must be a number between 0 and 1.")}
   if ( (Y%%1!=0) || (Y<0)) {
     stop("Parameter 'Y' must be a natural, positive number.")}
-  if ( (pi <0) || (pi>=1)) {
-    stop("Parameter 'pi' must be a number between 0 and 1.")}
+  if ( (p2 <0) || (p2>=1)) {
+    stop("Parameter 'p2' must be a number between 0 and 1.")}
   if ( (lamb<0) ) {
     stop("Parameter 'lamb' must be possitive.")}
   U = rpois(n = n, lambda = lamb)
-  B = rbinom(n, 1, 1-pi)
+  B = rbinom(n, 1, 1-p2)
   V = U*B
   Z = rep(0,n)
   for (i in seq(1:n)){

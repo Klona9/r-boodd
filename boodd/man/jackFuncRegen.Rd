@@ -10,7 +10,7 @@ jackFuncRegen(func, atom = atom, small = NULL, ...)
 \item{func}{A function for which the statistic and the jackknife variance
 are to be calculated.}
 
-\item{atom}{A numeric value; an atom of the Markov chain..}
+\item{atom}{A numeric value or a string; an atom of the Markov chain..}
 
 \item{small}{An optional object of class \code{\link{smallEnsemble}}. It can be
 created optimally using \code{\link{findBestEpsilon}}.}

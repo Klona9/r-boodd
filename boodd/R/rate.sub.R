@@ -8,46 +8,47 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases rate.sub
-#' @title Subsampling for the iid case with rate of convergence estimation.
-#' @description Performs subsampling with an estimated rate of convergence in the iid case. 
-#' The function constructs subsampling distributions from specified sizes 
-#' and provides estimates of the rate of convergence and asymptotic bias.
-#' @param X A vector of iid data.
-#' @param func The function to be estimated and subsampled.
+#' @title Subsampling for i.i.d. Data with Convergence Rate Estimation
+#' @description Performs subsampling for an i.i.d. data with an estimation of the convergence rate
+#' of a given statistic. 
+#' The function constructs subsampling distributions of specified sizes, estimates the convergence rate 
+#' and asymptotic bias, and provides optional diagnostic plots.
+#' @param X A numeric vector.
+#' @param func The function to be estimated using subsampling.
 #' @param B A positive integer; the number of subsampling replications.
-#' @param n_b An integer specifying the number of subsampling distributions to 
-#' be constructed, with subsampling sizes ranging approximately from \eqn{(N^{1/3})} 
-#' to \eqn{(N^{3/4})}.
-#' @param q A quantile in the interval \eqn{(0.5, 1)}; used to construct the interquantile 
-#' range as an estimator of the rate of convergence.
-#' @param PLT A logical value; if TRUE, plots graphics and intermediate regression results.
-#' @param ... Optional additional arguments for the \code{func} function.
-#' @details The function \code{rate.sub} estimates the rate of convergence \eqn{(n^\alpha)} 
-#' and bias rate \eqn{(\beta)} based on subsampling distributions for various subsampling sizes.
-#' The \code{q} parameter controls the quantile used in estimating the convergence rate, 
-#' while the \code{PLT} argument allows for visualization of the results.
-#'
-#' Subsampling distributions are created for each subsampling size in \code{l_b}, 
-#' and quantiles are used to calculate the interquantile range, providing a robust measure 
-#' of convergence rate.
+#' @param n_b A positive integer; the number of subsampling distributions to be constructed, 
+#' with subsampling sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to \eqn{\rfloor n^{3/4}\rfloor},
+#'  where \eqn{n} 
+#' is the sample size.
+#' @param q A numeric value in the interval \eqn{(0.5, 1)}; it is used to calculate the interquantile 
+#' range which estimates the rate of convergence.
+#' @param PLT A logical value; By default it is \code{TRUE}, plots graphics and intermediate 
+#' regression results.
+#' @param ... Additional arguments for the \code{func} function.
+#' @details The function \code{rate.block} performs subsampling, specifically 
+#' suited for i.i.d. data, estimates the convergence rate \eqn{n^{-\alpha}} and the approximation
+#' rate \eqn{n^{-\beta}} between the true distribution and the asymptotic one.
 #' @return A list containing:
 #' \item{alpha}{The estimated rate of convergence.}
-#' \item{beta}{The estimated bias rate of convergence.}
+#' \item{beta}{The estimated approximation rate.}
 #' \item{obj}{An object of class \code{boodd} with the optimized subsampling distribution.}
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references  Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#'             
+#' Bertail, P.,  Politis, D., Romano, J. (1999). 
+#' On Subsampling Estimators with Unknown Rate of Convergence.
 #' 
-#' B. Efron, R. Tibshirani(1993). \emph{An Introduction to the
-#' Bootstrap}, Chapman and Hall.
-#' 
-#' A. C. Davison, D. Hinkley (1997). \emph{Bootstrap Methods and Their
-#'  Application}, Cambridge Series in Statistical and Probabilistic Mathematics.
-#' @seealso \code{\link{plot.boodd}}, \code{\link{confint.boodd}}, 
-#' \code{\link{rate.block.sub}}, \code{\link{block.sub}}.
-#' @keywords bootstrap
+#' Politis, D. N., Romano, J. P., & Wolf, M. (1999). \emph{Subsampling}. Springer N.Y..
+#' @seealso \code{\link{rate.block.sub}}, \code{\link{best.block.sub.size}}, 
+#' \code{\link{best.sub.size.iid}}, \code{\link{block.sub}}, \code{\link{boots}}.
+#' @keywords Subsampling "Convergence rate estimation" 
 #' @export
 #' @examples 
-#' # some example
+#' #' set.seed(12345)
+#' n = 500 # sample size
+#' x = rnorm(n)
+#' # Subsampling with estimated rate
+#' reb=rate.sub(x,mean,PLT=TRUE, B=99)
 
 rate.sub<-function(X, func, B=999, n_b=99, q=0.75, PLT=TRUE, ...) {
   

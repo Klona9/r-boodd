@@ -56,7 +56,7 @@
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
 #' Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
-#'  domain to obtain replicates in the time domain, \emph{Annals of Statistics}, vol. 
+#'  domain to obtain replicates in the time domain. \emph{Annals of Statistics}, vol. 
 #'  \bold{39}, pp. 1427-1470
 #' @seealso \code{\link{boot_local}}, \code{\link{boot_res}},
 #' \code{\link{boot_wild}}.

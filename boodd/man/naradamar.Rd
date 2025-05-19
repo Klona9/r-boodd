@@ -7,51 +7,49 @@
 naradamar(Sx, Sy, x, bandwidth)
 }
 \arguments{
-\item{Sx}{A vector parameter of the first coordinate of the grid for which the
-Naradamar kernel will be computed.}
+\item{Sx}{A vector of the first coordinate of the grid for which the
+Nadaraya-Watson kernel estimator will be computed.}
 
-\item{Sy}{A vector parameter of the first coordinate of the grid for which the
-Naradamar kernel will be computed.}
+\item{Sy}{A vector of the second coordinate of the grid for which the
+Nadaraya-Watson kernel estimator will be computed.}
 
-\item{x}{A numeric vector representing of a process.}
+\item{x}{A numeric vector representing a Markov chain.}
 
-\item{bandwidth}{The kernel bandwidth smoothing parameter}
+\item{bandwidth}{A positive numeric value representing the kernel bandwidth smoothing parameter.}
 }
 \value{
-Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy} , containing
-the estimated transition densities for each state transition in the process \code{x}.
+Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy}, containing
+the estimated transition densities on the grid.
 }
 \description{
 Calculates the Nadaraya-Watson estimator for estimating the transition densities
-of the process.
+of a Markov chain.
 }
 \details{
 The \code{naradamar} function computes the estimated transition densities
-\eqn{f(x, y} of a proces \code{x}. It utilizes a Nadaraya kernel-type
-estimator for the transition density, with a bandwidth \code{bandwidth} provided by the user.
-to determine optimal bandwidths. The function employs kernel smoothing techniques
-to estimate the probability density function of the transitions .
+\eqn{f(x, y)} of a process \code{x} on a grid given by the \code{Sx} and \code{Sy}
+values. It utilizes a Nadaraya kernel-type
+estimator for the transition density, with a \code{bandwidth} provided by the user.
+}
+\examples{
+set.seed(12345)
+phi=0.4
+n=200
+X <- arima.sim(list(ar=phi),n=n)
+s=seq(quantile(X,0.01),quantile(X,0.99), length.out=50)
+h=bandw1(X)
+res=naradamar(s,s,X,h)
+persp(s,s,res)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
-Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
-
-P. Bertail and S. Clémençon.
-\emph{Regeneration-based statistics for Harris recurrent
-Markov chains}, pages 1--54.
-Number 187 in Lecture notes in Statistics. Springer.
-
-Radulović, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
 }
 \seealso{
-\code{\link{boots}},
-\code{\link{blockboot}},
-\code{\link{plot.boodd}},
-\code{\link{confint.boodd}}.
+\code{\link{bandw1}}.
 }
-\keyword{Markov}
-\keyword{bootstrap,}
-\keyword{chains}
-\keyword{regenerative,}
+\keyword{"Markov}
+\keyword{"Transition}
+\keyword{chains"}
+\keyword{density}
+\keyword{estimation"}

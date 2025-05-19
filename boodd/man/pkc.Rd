@@ -13,7 +13,8 @@ hypothesis.}
 \item{alt_dist}{Numeric vector representing the distribution under an
 alternative hypothesis.}
 
-\item{alpha}{Significance level of the test (type I error rate).}
+\item{alpha}{Numeric value between \eqn{[0,0.5]}; the significance level of the test
+(type I error rate).}
 }
 \value{
 Creates a plot showing the kernel density estimates of the null and
@@ -26,14 +27,14 @@ showing the acceptance region for a hypothesis test and highlighting
 the type II error against an alternative hypothesis.
 }
 \details{
-This function visualizes the kernel density estimates for two
+This function visualizes the kernel density estimates of two
 distributions:
-one under the null hypothesis and the other under an alternative hypothesis.
-It highlights the acceptance region of the test (defined by the significance
+one under the null hypothesis and the other one under an alternative hypothesis.
+It highlights the acceptance region of the test (using the significance
 level \code{alpha})
 and the region corresponding to type II error. This visual representation can
-be useful for understanding the behavior of hypothesis tests and the
-trade-offs between type I and type II errors.
+be useful for understanding the behaviour of bootstrapped test statistics and the
+trade-off between type I and type II errors.
 }
 \examples{
 # Example: Comparing null and alternative distributions
@@ -47,10 +48,14 @@ alpha <- 0.05 # Significance level
 pkc(null_dist, alt_dist, alpha)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Beran R. (1986).  Simulated Power Functions. \emph{Ann. Statist.}, \bold{14}, 151 - 173.
 }
 \seealso{
-\code{\link{compute_power}}
+\code{\link{compute_power}}.
 }
-\keyword{bootstrap}
+\keyword{"Bootstrap}
+\keyword{Power}
+\keyword{testing"}

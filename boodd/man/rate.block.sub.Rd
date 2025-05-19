@@ -2,63 +2,65 @@
 % Please edit documentation in R/rate.block.sub.R
 \name{rate.block.sub}
 \alias{rate.block.sub}
-\title{Block subsampling for time series with rate of convergence estimation}
+\title{Block Subsampling for Time Series with Convergence Rate Estimation}
 \usage{
 rate.block.sub(X, func, n_b = 99, q = 0.75, PLT = TRUE, ...)
 }
 \arguments{
-\item{X}{A vector of time series data.}
+\item{X}{A numeric vector or a time series.}
 
 \item{func}{The function to be estimated using block subsampling.}
 
-\item{n_b}{An integer specifying the number of subsampling distributions to be constructed,
-with block sizes approximately ranging from \eqn{N^{1/3}} to \eqn{N^{3/4}}.}
+\item{n_b}{A positive integer; the number of subsampling distributions to be constructed,
+with block sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to \eqn{\rfloor n^{3/4}\rfloor}, where \eqn{n}
+is the sample size.}
 
-\item{q}{A quantile in the interval \eqn{(0.5, 1)}; used to construct the interquantile
-range as an estimator of the rate of convergence.}
+\item{q}{A numeric value in the interval \eqn{(0.5, 1)}; it is used to calculate the interquantile
+range which estimates the rate of convergence.}
 
-\item{PLT}{A logical value; if TRUE, plots graphics and intermediate regression results.}
+\item{PLT}{A logical value; By default it is \code{TRUE}, plots graphics and intermediate
+regression results.}
 
 \item{...}{Additional arguments for the \code{func} function.}
 }
 \value{
 A list containing:
 \item{alpha}{The estimated rate of convergence.}
-\item{beta}{The estimated bias rate of convergence.}
+\item{beta}{The estimated approximation rate.}
 \item{obj}{An object of class \code{boodd} with the optimized subsampling distribution.}
 }
 \description{
-Performs block subsampling on time series data with an estimated rate of convergence.
+Performs block subsampling for a time series with an estimation of the convergence rate
+of a given statistic.
 The function constructs subsampling distributions of specified sizes, estimates the convergence rate
-and asymptotic bias, and provides optional visualization.
+and asymptotic bias, and provides optional diagnostic plots.
 }
 \details{
-TThe function \code{rate.block.sub} performs block subsampling, specifically
-suited for time series data, estimating the convergence rate \eqn{(n^\alpha)} and bias rate
-\eqn{(\beta)} based on the block size sequences.
-
-The parameter \code{q} specifies the quantile used in calculating the interquantile range
-to estimate the rate of convergence. If \code{PLT} is TRUE, intermediate regression results
-and diagnostic plots are displayed to visualize the rate estimation.
-
-The block subsampling sizes are chosen as a sequence of lengths, ranging from \eqn{N^{1/3}}
-to \eqn{N^{3/4}} based on the \code{n_b} parameter.
+The function \code{rate.block.sub} performs block subsampling, specifically
+suited for time series data, estimates the convergence rate \eqn{n^{-\alpha}} and the approximation
+rate \eqn{n^{-\beta}} between the true distribution and the asymptotic one.
 }
 \examples{
-#some example
+set.seed(12345)
+n = 500 # sample size
+ts = arima.sim(n=n,model=list(ar=c(0.4)))*sqrt(1-0.4^2) # Generating an AR(1) 
+# process with variance 1
+# Moon MBB without replacement with estimated rate
+reb=rate.block.sub(ts,mean,PLT=TRUE)
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
-B. Efron, R. Tibshirani(1993). \emph{An Introduction to the
-Bootstrap}, Chapman and Hall.
-
-A. C. Davison, D. Hinkley (1997). \emph{Bootstrap Methods and Their
-Application}, Cambridge Series in Statistical and Probabilistic Mathematics.
+Bertail, P.,  Politis, D., Romano, J. (1999).
+On Subsampling Estimators with Unknown Rate of Convergence.
+\emph{ Journal of the American Statistical Association}, \bold{94}, 569-579.
 }
 \seealso{
-\code{\link{plot.boodd}}, \code{\link{confint.boodd}},
-\code{\link{rate.sub}}, \code{\link{block.sub}}.
+\code{\link{rate.sub}}, \code{\link{best.block.sub.size}},
+\code{\link{best.sub.size.iid}}, \code{\link{block.sub}}, \code{\link{boots}}.
 }
-\keyword{bootstrap}
+\keyword{"Convergence}
+\keyword{Subsampling}
+\keyword{estimation"}
+\keyword{rate}

@@ -14,7 +14,7 @@
 #' and its jackknife variance estimator based on regenerative blocks for Markov chains.
 #' @param func A function for which the statistic and the jackknife variance 
 #'        are to be calculated.
-#' @param atom A numeric value; an atom of the Markov chain..
+#' @param atom A numeric value or a string; an atom of the Markov chain..
 #' @param small An optional object of class \code{\link{smallEnsemble}}. It can be
 #' created optimally using \code{\link{findBestEpsilon}}.
 #' @param ... Optional additional arguments for the \code{func} function.

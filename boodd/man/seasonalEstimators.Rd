@@ -1,4 +1,4 @@
-\name{seasonalMean}
+\name{seasonalMean, seasonalVar, seasonalACF }
 \alias{seasonalMean}
 \alias{seasonalVar}
 \alias{seasonalACF}
@@ -9,7 +9,7 @@
 \alias{seasonalVar.ts}
 \alias{seasonalACF.ts}
 
-\title{Characteristics of periodically correlated time series}
+\title{Computes time domain characteristics of periodically correlated time series}
 
 \description{
 	Calculate estimates of the seasonal means, variances and
@@ -31,17 +31,17 @@
 }
 
 \arguments{
-	\item{x}{A periodically correlated time series or a vector.}
-	\item{period}{A positive integer representing period length.}
-	\item{tau}{An integer or a vector of integers representing a single lag or a vector of lags (positive integers).}
-	\item{\dots}{Additional arguments.}
+	\item{x}{A vector or time series representing a periodically correlated time series.}
+	\item{period}{A positive integer; the period length. By default it is \code{frequency(x)}.}
+	\item{tau}{A vector of integers; a single lag or vector of lags.}
+	\item{\dots}{Optional additional arguments for the function.}
 }
 
 \details{
 The functions \code{seasonalMean} and \code{seasonalVar} calculate
 estimates of the seasonal means and variances respectively. The function
 \code{seasonalACF} calculates an estimator of the autocovariance for the given
-lags. Lags should be positive integers.
+lags.
 
 }
 
@@ -55,15 +55,17 @@ columns if \code{tau} is a vector.
 
 
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 
 Hurd, H.L., Miamee, A.G. (2007). \emph{Periodically Correlated Random Sequences: Spectral. Theory and Practice}. Wiley.
 }
 
-\seealso{\code{\link{blockboot}},
-\code{\link{seasonalMean.embb}},
-\code{\link{seasonalVar.embb}},
-\code{\link{seasonalACF.embb}}.
+\seealso{\code{\link{blockboot.seasonal}},
+\code{\link{meanCoeff}}, \code{\link{acfCoeff}},
+\code{\link{embb}},
+\code{\link{embb.sample}},
+\code{\link{bopt_circy}}.
 }
 
 \examples{
@@ -72,8 +74,7 @@ seasonalMean(nottem)  # The period is already in the time-series object nottem
 # Variances
 seasonalVar(nottem)
 # Autocovariances
-seasonalACF(nottem,0)
-seasonalACF(nottem,1)
+seasonalACF(nottem,c(0,1))
 }
 
-\keyword{seasonal, mean, variance, autocovariance}
+\keyword{Seasonal means, Seasonal variances, Seasonal autocovariances}

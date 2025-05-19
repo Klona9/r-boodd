@@ -85,6 +85,10 @@ Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 Bertail, P. and  Dudek, A.E. (2021). Consistency of the Frequency Domain
 Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, \bold{15}, 1-36.
 
+Hurvich, C. M. and Zeger, S. L. (1987). Frequency domain bootstrap
+methods for time series, Technical Report 87-115, Graduate School of Business
+Administration, New York Univ.
+
 Lahiri, S.N. (2003). \emph{Resampling Methods for Dependent Data}. Springer,
 New York.
 }

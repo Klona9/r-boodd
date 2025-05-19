@@ -8,28 +8,33 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases regenboot
-#' @title Regenerative Bootstrap.
-#' @description Performs regenerative bootstrap on a Markov chain, either in the atomic case 
-#'              or an approximate regenerative bootstrap in the general Harris case.
-#' @param x A vector representing a Markov chain.
+#' @title Regenerative and Approximative Regenerative Block Bootstrap.
+#' @description Performs regenerative block bootstrap and approximately regenerative
+#' block bootstrap on a Markov chain, either in the atomic case 
+#'              or in the general Harris case.
+#' @param x A numeric vector representing a Markov process.
 #' @param func The function to apply to each sample.
-#' @param B A positive integer; the number of bootstrap samples.
+#' @param B A positive integer; the number of bootstrap replications.
 #' @param ... Optional additional arguments for the \code{func} function.
-#' @param atom Either a real number or a string denoting the atom used to cut 
-#'        finite state Markov chains.
-#' @param s A real number representing the center of the small ensemble.
-#' @param small Optional, an object of class \code{smallEnsemble}.
-#' @param plotIt (logical) TRUE if the function returns a plot of the optimal 
-#'        value of epsilon.
-#' @param moon An optional agument for moon bootstrap. By default it is equal to 
-#' the length of process \code{x}.
+#' @param atom A numeric value or a string; an atom of the Markov chain in the atomic case.
+#' @param s A real number specifying the center of the small set. Default is the median of \code{x}.
+#' @param small An object of class \code{\link{smallEnsemble}}. 
+#' It can be created optimally using the function \code{\link{findBestEpsilon}}.
+#' @param plotIt Logical. If \code{TRUE} then the function returns a plot of the time 
+#' series with the approximative regenerative blocks. Does not plot anything in 
+#' the atomic case.
+#'  Default is \code{FALSE}.
+#' @param moon A positive integer. Default is length of \code{x}.
+#' \code{moon} should be smaller than the length of \code{x}, then it creates bootstrap 
+#' samples of size \code{moon}.  
+#' 
 #' @details This function \code{regenboot} implements two different kinds of 
 #' regenerative bootstrap:
 #' \itemize{
-#'   \item \emph{A regenerative atomic bootstrap} used for finite state Markov 
+#'   \item \emph{A regenerative block bootstrap} used for atomic Markov 
 #'   chains.
-#'   \item \emph{An approximate regenerative bootstrap} used to bootstrap 
-#'   continuous Markov chains 
+#'   \item \emph{An approximate regenerative block bootstrap} used to bootstrap 
+#'   Harris recurrent Markov chains 
 #'   based on a given small set of the form \eqn{[s-eps,s+eps]} where \emph{s} 
 #'   is the center and \emph{eps} the radius.
 #' }
@@ -38,66 +43,61 @@
 #' argument. In the first case, \code{atom} is the state used to split the
 #' Markov chain into blocks ending with the atom. In the second case,
 #' \code{small} is an object of class \code{smallEnsemble} representing the
-#' small ensemble (see the \emph{Value} section). Such objects are typically
+#' small ensemble. Such objects are typically
 #' obtained using the \code{findBestEpsilon} function but may also be constructed
-#' manually using the \code{smallEnsemble} function. By default, \code{s}
-#' is the median of the original vector.
+#' manually using the \code{smallEnsemble} function. 
 #' 
-#' The function \code{fastNadaraya} computes the estimated transition
-#' densities \eqn{p_n(X_i,X_{i+1})} of the Markov chain. It is used in
-#' particular by \code{findBestEpsilon}. It is a Nadaraya kernel type
-#' estimator of the transition density, with a bandwith \emph{h} provided by the
-#' user. The optimal \emph{h} is automatically computed inside the function
-#' \code{findBestEpsilon}.
-#' @return returns an object of class \code{boodd} (see \link{class.boodd}).
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @return returns an object of class \code{boodd}.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' Bertail, P., Clémençon, S. (2006a).\emph{Regenerative Block
-#'   Bootstrap for Markov Chains}. Bernoulli,  12(4):689--712.
+#' Bertail, P., Clémençon, S. (2006a). Regenerative Block
+#'   Bootstrap for Markov Chains. \emph{Bernoulli},  \bold{12}, 689-712.
 #' 
-#' P. Bertail and S. Clémençon.
-#' \emph{Regeneration-based statistics for Harris recurrent
-#'   Markov chains}, pages 1--54.
-#' Number 187 in Lecture notes in Statistics. Springer.
+#' Bertail, P. and Clémençon, S. (2006b).
+#' Regeneration-based statistics for Harris recurrent
+#'   Markov chains.  
+#' \emph{Lecture notes in Statistics}, vol. \bold{187}, pp. 1-54, Springer.
 #' 
-#' Radulović, D. Renewal type bootstrap for Markov chains. Test 13, 147-192.
+#' Radulović, D. (2004). Renewal type bootstrap for Markov chains. \emph{Test},
+#'  \bold{13}, 147-192.
 #' @seealso \code{\link{boots}},
 #' \code{\link{blockboot}},
 #' \code{\link{plot.boodd}},
-#' \code{\link{confint.boodd}}.
-#' @keywords Bootstrap
+#' \code{\link{confint.boodd}}, \code{\link{findBestEpsilon}},\code{\link{smallEnsemble}}.
+#' @keywords "Regenerative Block Bootstrap" "Atom" "Small set"
+#'  "Approximative Regenerative Block Bootstrap" "Markov chain"
 #' @export
 #' @examples 
 #' \dontrun{
-#' #B <- 299
-#' #n <- 200
+#' B <- 299
+#' n <- 200
 #' 
-#' ## Atomic Boostrap
-#' #acgt <- c("A","C","G","T")
-#' #probs <- c(.3,.1,.3,.3)
-#' #atom <- "C"
-#' #set.seed(1)
-#' #x <- sample(acgt,n,prob=probs,repl=TRUE)
-#' #propAtom <- function(x) {
-#' #  tbl <- as.vector(table(x))
-#' #  prop <- tbl[3]/length(x)
-#' #   return(prop)
-#' #}
-#' #boo <- regenboot(x,propAtom,B,atom=atom)
-#' #plot(boo)
+#' # Atomic Boostrap
+#' acgt <- c("A","C","G","T")
+#' probs <- c(.3,.1,.3,.3)
+#' atom <- "C"
+#' set.seed(1)
+#' x <- sample(acgt,n,prob=probs,repl=TRUE)
+#' propAtom <- function(x) {
+#'   tbl <- as.vector(table(x))
+#'   prop <- tbl[3]/length(x)
+#'    return(prop)
+#' }
+#' boo <- regenboot(x,propAtom,B,atom=atom)
+#' plot(boo)
 #' 
-#' ## Approximate regenerative bootstrap with estimated small set
-#' #ar <- arima.sim(list(c(1,0,0),ar=0.6),n=500)
-#' ## Find the small ensemble with the largest number of regenerations
-#' #sm <- findBestEpsilon(ar,s=0,plotIt=TRUE)
-#' ## Approximate regenerative bootstrap of the mean
-#' #rboo <- regenboot(ar,mean,small=sm,B=999)
-#' ## Plot the corresponding bootstrap distribution
-#' #plot(rboo)
-#' ## Compute the bootstrap percentile confidence interval
-#' #confint(rboo)
-#' #}
+#' # Approximate regenerative bootstrap with estimated small set
+#' ar <- arima.sim(list(c(1,0,0),ar=0.6),n=500)
+#' # Find the small ensemble with the largest number of regenerations
+#' sm <- findBestEpsilon(ar,s=0,plotIt=TRUE)
+#' # Approximate regenerative bootstrap of the mean
+#' rboo <- regenboot(ar,mean,small=sm,B=999, plotIt=TRUE)
+#' # Plot the corresponding bootstrap distribution
+#' plot(rboo)
+#' # Compute the bootstrap percentile confidence interval
+#' confint(rboo)
+#' }
 ##
 regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plotIt=FALSE,moon=length(x)) {
   # Test the value returned by func

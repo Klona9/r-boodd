@@ -9,29 +9,53 @@
 
 
 #' @aliases per_boo
-#' @title Bootstrap Periodogram Computation
-#' @description Computes periodograms at Fourier frequencies for a time series, smooths 
-#'              the periodogram to estimate the spectral density, and creates bootstrap 
-#'              periodogram samples.
-#' @param x Numeric vector representing the time series.
-#' @param B Integer specifying the number of bootstrap replications.
-#' @param taper0 Numeric value for the taper parameter in periodogram calculation (default is 0)
-#' @details The function first centers the input time series and calculates its periodogram 
+#' @title Bootstrap of Periodogram 
+#' @description Computes periodogram values at Fourier frequencies for a time series, smooths 
+#'              the periodogram to estimate the spectral density, and generates the bootstrap 
+#'              version of the periodogram.
+#' @param x A vector or a time series.
+#' @param B A positive integer; the number of bootstrap replications.
+#' @param taper0 A numeric value; specifies the proportion of data to taper. 
+#' The default value is 0, that is there is no tapering.
+#' @details The function first centers the input time series and calculates the values of
+#' the periodogram 
 #' at Fourier frequencies using \code{spec.pgram}. Spectral density is then estimated by applying 
 #' a kernel smoother to the periodogram values, with the smoothing bandwidth computed as 
-#' \eqn{sd(x) * n^(-1/3)}. Bootstrap resampling is then performed by creating resamples 
-#' of standardized residuals from the spectral density estimation.
+#' \eqn{sd(x) * n^(-1/3)}. Bootstrap is then performed by resampling periodogram ordinates.
+#' 
+#' The function outputs a graph of the histogram of the periodogram ordinates which should be close to
+#' an exponential density.
 #' @return A list containing:
 #' \itemize{
-#'   \item `obj`: A list with class "boodd" containing the bootstrap periodograms.
-#'   \item `freqs`: A vector of Fourier frequencies used in periodogram estimation.
+#'   \item `obj`: A list of class "boodd" containing the bootstrap periodograms.
+#'   \item `freqs`: A vector of Fourier frequencies used in the periodogram estimation.
 #' }
-#' @seealso \code{\link{tft_boot}}, \code{\link{boot_res}},
-#' \code{\link{boot_wild}}, \code{\link{boot_local}} 
-#' @keywords regenerative, bootstrap, Time Frequency Toggle 
+#' @references  Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Bertail, P. and  Dudek, A.E. (2021). Consistency of the Frequency Domain
+#' Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, \bold{15}, 1-36.
+#' 
+#' Hurvich, C. M. and Zeger, S. L. (1987). Frequency domain bootstrap 
+#' methods for time series, Technical Report 87-115, Graduate School of Business
+#' Administration, New York Univ.
+#' 
+#' Lahiri, S.N. (2003). \emph{Resampling Methods for Dependent Data}. Springer,
+#' New York.
+#' @seealso \code{\link{tft_boot}}, \code{\link{func_fdb}}, \code{\link{freqboot}}.
+#' @keywords "Frequency bootstrap" Periodogram "Periodogram ordinates"
 #' @export
 #' @examples 
-#' # add example
+#' set.seed(12345)
+#' x=arima.sim(model=list(ar=0.8),n=200)
+#' boo1=per_boo(x,99)
+#' 
+#' fn=length(boo1[[2]])
+#' spec.pgram(x, plot=TRUE)
+#' # Superimposed plots of 99 bootstrap periodograms
+#' for ( i in (1:99)) {
+#' lines(boo1[[2]],t(boo1[[1]]$s)[,i], type="l", col=i)
+#' }
 
 
 per_boo<-function (x, B, taper0=0) {

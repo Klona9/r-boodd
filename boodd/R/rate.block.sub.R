@@ -8,46 +8,48 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases rate.block.sub
-#' @title Block subsampling for time series with rate of convergence estimation
-#' @description Performs block subsampling on time series data with an estimated rate of convergence. 
+#' @title Block Subsampling for Time Series with Convergence Rate Estimation
+#' @description Performs block subsampling for a time series with an estimation of the convergence rate
+#' of a given statistic. 
 #' The function constructs subsampling distributions of specified sizes, estimates the convergence rate 
-#' and asymptotic bias, and provides optional visualization.
-#' @param X A vector of time series data.
+#' and asymptotic bias, and provides optional diagnostic plots.
+#' @param X A numeric vector or a time series.
 #' @param func The function to be estimated using block subsampling.
-#' @param n_b An integer specifying the number of subsampling distributions to be constructed, 
-#' with block sizes approximately ranging from \eqn{N^{1/3}} to \eqn{N^{3/4}}.
-#' @param q A quantile in the interval \eqn{(0.5, 1)}; used to construct the interquantile 
-#' range as an estimator of the rate of convergence.
-#' @param PLT A logical value; if TRUE, plots graphics and intermediate regression results.
+#' @param n_b A positive integer; the number of subsampling distributions to be constructed, 
+#' with block sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to \eqn{\rfloor n^{3/4}\rfloor}, where \eqn{n} 
+#' is the sample size.
+#' @param q A numeric value in the interval \eqn{(0.5, 1)}; it is used to calculate the interquantile 
+#' range which estimates the rate of convergence.
+#' @param PLT A logical value; By default it is \code{TRUE}, plots graphics and intermediate 
+#' regression results.
 #' @param ... Additional arguments for the \code{func} function.
-#' @details TThe function \code{rate.block.sub} performs block subsampling, specifically 
-#' suited for time series data, estimating the convergence rate \eqn{(n^\alpha)} and bias rate 
-#' \eqn{(\beta)} based on the block size sequences. 
-#'
-#' The parameter \code{q} specifies the quantile used in calculating the interquantile range 
-#' to estimate the rate of convergence. If \code{PLT} is TRUE, intermediate regression results 
-#' and diagnostic plots are displayed to visualize the rate estimation.
+#' @details The function \code{rate.block.sub} performs block subsampling, specifically 
+#' suited for time series data, estimates the convergence rate \eqn{n^{-\alpha}} and the approximation
+#' rate \eqn{n^{-\beta}} between the true distribution and the asymptotic one.
 #' 
-#' The block subsampling sizes are chosen as a sequence of lengths, ranging from \eqn{N^{1/3}} 
-#' to \eqn{N^{3/4}} based on the \code{n_b} parameter.
+#'
 #' @return A list containing:
 #' \item{alpha}{The estimated rate of convergence.}
-#' \item{beta}{The estimated bias rate of convergence.}
+#' \item{beta}{The estimated approximation rate.}
 #' \item{obj}{An object of class \code{boodd} with the optimized subsampling distribution.}
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#'             
+#' Bertail, P.,  Politis, D., Romano, J. (1999). 
+#' On Subsampling Estimators with Unknown Rate of Convergence.
+#' \emph{ Journal of the American Statistical Association}, \bold{94}, 569-579.
 #' 
-#' B. Efron, R. Tibshirani(1993). \emph{An Introduction to the
-#' Bootstrap}, Chapman and Hall.
-#' 
-#' A. C. Davison, D. Hinkley (1997). \emph{Bootstrap Methods and Their
-#'  Application}, Cambridge Series in Statistical and Probabilistic Mathematics.
-#' @seealso \code{\link{plot.boodd}}, \code{\link{confint.boodd}}, 
-#' \code{\link{rate.sub}}, \code{\link{block.sub}}.
-#' @keywords bootstrap
+#' @seealso \code{\link{rate.sub}}, \code{\link{best.block.sub.size}}, 
+#' \code{\link{best.sub.size.iid}}, \code{\link{block.sub}}, \code{\link{boots}}.
+#' @keywords Subsampling "Convergence rate estimation" 
 #' @export
 #' @examples 
-#' #some example
+#' set.seed(12345)
+#' n = 500 # sample size
+#' ts = arima.sim(n=n,model=list(ar=c(0.4)))*sqrt(1-0.4^2) # Generating an AR(1) 
+#' # process with variance 1
+#' # Moon MBB without replacement with estimated rate
+#' reb=rate.block.sub(ts,mean,PLT=TRUE)
 
 
 rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
@@ -76,7 +78,7 @@ rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
   diff=log(qq[,3]-qq[,2])
   rate_est=lm(diff~llb)
   if (PLT == TRUE) { 
-    par(mrow=c(1,2))
+    par(mfrow=c(1,2))
     plot(llb,diff)
     abline(rate_est$coeff,col="red")
     summary(rate_est)
@@ -122,7 +124,7 @@ rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
     ICdte = predict(reg,newdata=grille,interval="confidence",level=0.95)
     # confidence intervals for slope
     matlines(grille$xx,cbind(ICdte),lty=c(1,2,2),col=1) 
-    par(mrow=c(1,1))
+    par(mfrow=c(1,1))
   }
   # determination of the closest subsampling distribution, close to asymptotically optimal choice of b
   b_opt=N^(1/(2*abs(alpha)+1))

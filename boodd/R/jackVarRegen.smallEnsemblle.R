@@ -9,54 +9,58 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases jackVarRegen.smallEnsemble
-#' @title Jackknife Variance Estimation for Homogeneous Markov Chains
+#' @title Jackknife Variance Estimation for General Harris Markov Chains
 #' @description Estimates the jackknife variance of a function applied to
-#'  homogeneous Markov chains using a regenerative approach and a 
+#'  general Harris Markov chains using a regenerative approach and a 
 #'  \code{smallEnsemble} object.
-#' @param x A vector or matrix representing the data from a homogeneous Markov 
+#' @param x A vector or matrix representing the data from a general Harris Markov 
 #' chain.
-#' @param func A function to be applied to the data. The function should take a 
-#'        vector or matrix as input and return a scalar or vector.
-#' @param small An object of class \code{smallEnsemble}, used for the regenerative 
-#'        approach in jackknife variance estimation.
+#' @param func The function to apply to each sample.
+#' @param small An object of class \code{\link{smallEnsemble}}. It can be
+#' created optimally using \code{\link{findBestEpsilon}}.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 	The function uses a regenerative approach to estimate the 
-#' jackknife variance for functions applied to homogeneous Markov chains. 
+#' jackknife variance for functions applied to general Harris Markov chains. 
 #' It relies on a \code{smallEnsemble}  object to define the regenerative structure 
-#' of the data. The function is particularly useful in situations where the data
-#' exhibits regenerative properties, such as certain types of Markov chains or 
-#' queueing models.
-#' @return Returns a scalar or a variance-covariance matrix, depending on whether 
-#'         the function \code{func} is univariate or multivariate. If \code{func} returns 
-#'         a vector of length p, the resulting variance-covariance matrix 
-#'         will have dimensions p x p.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' of the data. It segments the chain using an estimated Nummelin splitting trick 
+#' to create almost independent blocks. The function \code{func}, having output size equal to \emph{p}, 
+#'  is applied to the data with each approximate regenerative block removed 
+#'  in turn to finally compute an empirical
+#' variance of the obtained values.
+#' @return Returns a scalar or a covariance matrix, depending on whether the function \code{func} 
+#' is univariate or multivariate. For a function returning a vector of length 
+#' \emph{p}, the output will be a covariance matrix of size \emph{p x p}.
+#' 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
 #' 
-#' Efron, B. (1979). Bootstrap methods: an other look at the jackknife,
-#' \emph{Ann. Statist.}, 7, 1-26.
-#'
-#' Gray, H., Schucany, W. and Watkins, T. (1972). 
-#' \emph{The Generalized Jackknife Statistics}. Marcel Dekker, New-York.
+#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series. 
+#' \emph{J. Roy. Statist. Soc., Ser. B}, \bold{11}, 68-84.
 #' 
-#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series,.
-#' @seealso \code{\link{regenboot}}, \code{\link{blockboot}}
-#' @keywords Jackknife
+#' @seealso \code{\link{jackVar}}, 
+#' \code{\link{jackFunc}},
+#' \code{\link{regenboot}},
+#' \code{\link{jackFuncRegen}}, 
+#' \code{\link{jackFuncBlock}},
+#' \code{\link{jackVarRegen}}.
+#' @keywords Jackknife "Variance estimation" "Regenerative processes" "Harris Markov chains"
 #' @export
 #' @examples
-#' #B=10000
-#' #bb=0*(1:B)
-#' #cc=0*(1:B)
-#' #dd=0*(1:B)
-#' #for (i in 1:B) {
-#' #   ts=genMM1(100,2,4)
-#' #   vv=function(ts){as.numeric(var(ts))}
-#' #   bb[i]=mean(ts)
-#' #   cc[i]=jackVarRegen.smallEnsemble(ts,mean, small= findBestEpsilon(ts))}
-#' #var(bb)  
-#' #mean(cc) 
-#' # Mont-Carlo simulations
-#' #mean(dd) 
+#' \dontrun{
+#' B=10
+#' bb=0*(1:B)
+#' cc=0*(1:B)
+#' dd=0*(1:B)
+#' for (i in 1:B) {
+#'   ts=arima.sim(list(ar=0.4),200)
+#'    vv=function(ts){as.numeric(var(ts))}
+#'    bb[i]=mean(ts)
+#'    cc[i]=jackVarRegen.smallEnsemble(ts,mean, small= findBestEpsilon(ts))}
+#' var(bb)  
+#' mean(cc) 
+#' # Monte Carlo simulations
+#' mean(dd) 
+#' }
 jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   if (class(small)[1] != "smallEnsemble") {
     stop("expecting an object of class 'smallEnsemble'.")

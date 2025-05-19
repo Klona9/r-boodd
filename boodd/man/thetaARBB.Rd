@@ -3,44 +3,59 @@
 \name{thetaARBB}
 \alias{thetaARBB}
 \alias{thetaARRB}
-\title{Compute the Extremal Index for non Atomic Markov Chains Using Pseudo-Blocks Division.}
+\title{Compute the Extremal Index for Non-Atomic Markov Chains Using Pseudo-Regenerative
+Blocks}
 \usage{
 thetaARBB(X)
 }
 \arguments{
-\item{X}{A numeric vector representing the Markov chain data.
-The Markov chain X is cut using  the \code{GetPseudoBlocks}
-function to segment the data into pseudo-blocks.}
+\item{X}{A numeric vector representing the Markov chain.}
 }
 \value{
-A numeric vector, \code{thetaB}, representing the extremal index at various quantile thresholds.
+A numeric vector representing the extremal index at various quantile thresholds.
 }
 \description{
-his function divides the input dataset into pseudo-blocks for a non atomic Markov chain
+This function divides the input dataset into pseudo-blocks for
+a non-atomic Markov chain
 using a Nummelin splitting trick with estimated parameters.
-We use he optimal subset function and and a Nadaraya-Watson estimator of the transition probability
-and calculates the extremal index using quantile-based thresholds.
+We use the optimal small set computed by \code{\link{findBestEpsilon}}
+function and calculates the extremal index using quantile-based thresholds.
 }
 \details{
-The function uses \code{PseudoGetBlocks} to divide \code{X} into blocks
+The function uses \code{\link{GetPseudoBlocks}} to divide \code{X} into blocks
 using to the estimated Nummelin splitting trick.
 High quantiles from \code{X} are generated and used as thresholds to compute
 statistics on each block, including sub-maximums
-and block indices. These statistics are then used to calculate the extremal index
-, a measure of extreme value clustering, across the blocks.
+and block indices. These statistics are then used to calculate the extremal index,
+a measure of extreme value clustering, across the blocks.
 }
 \examples{
+\dontrun{
 coeff=0.75
 X = arima.sim(n=200, list(ar = c(coeff)))
 thetaB <- thetaARBB(X)
+plot(thetaB)
+}
+}
+\references{
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Bertail, P. and Clémençon, S. (2006).
+Regeneration-based statistics for Harris recurrent
+Markov chains.
+\emph{Lecture notes in Statistics}, vol. \bold{187}, pp. 1-54, Springer.
 }
 \seealso{
-\code{\link{GetBlocks}}, \code{\link{fastNadaraya}},
-\code{\link{regenboot}}, \code{\link{smallEnsemble}}
+\code{\link{GetPseudoBlocks}}, \code{\link{fastNadaraya}},
+\code{\link{regenboot}}, \code{\link{smallEnsemble}},\code{\link{findBestEpsilon}}.
 }
-\keyword{Markov}
-\keyword{bootstrap,}
-\keyword{chains,}
-\keyword{ensembles}
-\keyword{regenerative,}
-\keyword{small}
+\keyword{"Approximate}
+\keyword{"Extremal}
+\keyword{"Markov}
+\keyword{"Small}
+\keyword{Block"}
+\keyword{Regenerative}
+\keyword{chains"}
+\keyword{index"}
+\keyword{set"}

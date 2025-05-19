@@ -8,26 +8,39 @@
 ##
 
 #' @aliases thetaRB
-#' @title Compute the Extremal Index for Atomic Markov Chains Using Block Division.
-#' @description his function divides the input dataset into blocks for an 
+#' @title Compute the Extremal Index for Atomic Markov Chains Using Regenerative
+#' Blocks
+#' @description This function divides the input dataset into blocks for an 
 #' atomic Markov chain and calculates the extremal index using quantile-based thresholds.
-#' @param X A numeric vector representing the Markov chain data.
-#' @param ato Am atom of the  Markov chain used by the \code{GetBlocks}
-#' function to segment the data into blocks.
+#' @param X A numeric vector representing the Markov chain.
+#' @param ato A numeric value; the atom of the Markov chain. 
 #' @details The function uses \code{GetBlocks} to divide \code{X} into blocks 
-#' according to the atomic criterion provided by \code{ato}. 
+#' according to the atom \code{ato}. 
 #' High quantiles from \code{X} are generated and used as thresholds to compute 
 #' statistics on each block, including sub-maximums 
-#' and block indices. These statistics are then used to calculate the extremal index
-#' , a measure of extreme value clustering, across the blocks.
-#' @return A numeric vector, `thetaB`, representing the extremal index at various quantile thresholds.
-#' @seealso \code{\link{GetBlocks}}, \code{\link{fastNadaraya}},
-#' \code{\link{regenboot}}, \code{\link{smallEnsemble}}
-#' @keywords regenerative, bootstrap, Markov chains, small ensembles
+#' and block indices. These statistics are then used to calculate the extremal index,
+#'  a measure of extreme value clustering, across the blocks.
+#' @return A numeric vector representing the extremal index at various quantile thresholds.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Bertail, P. and Clémençon, S. (2006).
+#' Regeneration-based statistics for Harris recurrent
+#'   Markov chains.  
+#' \emph{Lecture notes in Statistics}, vol. \bold{187}, pp. 1-54, Springer.
+#' 
+#' Bertail, P., Clémençon, S. and Tressou, J. (2009). Extreme values statistics for Markov chains 
+#' via the (pseudo-) regenerative method. \emph{Extremes}, \bold{12}, 327–360.
+#' 
+#' 
+#' @seealso \code{\link{GetBlocks}},
+#' \code{\link{regenboot}}.
+#' @keywords "Regenerative Block" "Markov chains" "Atom" "Extremal index"
 #' @export
 #' @examples 
 #' X = genMM1(1000, 1, 2)
-#' thetaB <- thetaRB(X, 0)
+#' thetaB <- thetaRB(X, ato=0)
+#' plot(thetaB)
 
 
 thetaRB<-function(X,ato)

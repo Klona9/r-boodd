@@ -2,7 +2,7 @@
 % Please edit documentation in R/qVar.R
 \name{qVar}
 \alias{qVar}
-\title{Quantile variance calculation.}
+\title{Estimating Variance of a Quantile}
 \usage{
 qVar(
   x,
@@ -12,41 +12,32 @@ qVar(
 )
 }
 \arguments{
-\item{x}{The input vector.}
+\item{x}{A numeric vector.}
 
-\item{alpha}{The probabilities for quantile calculation.}
+\item{alpha}{A numeric value from the interval \eqn{[0,1]} or a vector of probabilities.}
 
-\item{bandwidth}{The kernel bandwidth smoothing parameter.
-If NULL, bandwidth is estimated using unbiased cross-validation.}
+\item{bandwidth}{A positive numeric value representing the kernel bandwidth smoothing parameter.
+If \code{NULL}, bandwidth is estimated using unbiased cross-validation method.}
 
 \item{kernel}{A character string specifying the smoothing kernel to use:
-"gaussian", "epanechnikov", or "rectangular".}
+\code{"gaussian"}, \code{"epanechnikov"}, or \code{"rectangular"}.}
 }
 \value{
 A numeric vector containing the quantile variances.
 }
 \description{
 This function calculates the quantile variance using kernel density estimation.
-If \code{qa} is the quantile for \code{alpha}, the quantile
-variance is given by:
-\deqn{v = \frac{\alpha(1 - \alpha)}{fhat_{bandwidth}(qa)^2}}
-where
-\itemize{
-\item \eqn{fhat_{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
-}
-
-The argument \code{alpha} can be a scalar or a vector of probabilities.
 }
 \details{
-If \code{qa} is the quantile for \code{alpha}, the quantile
-variance is given by:
-\deqn{v = \frac{\alpha(1 - \alpha)}{\hat{bandwidth}(qa)^2}}
+If \code{qa} is the quantile of order \code{alpha}, the quantile
+variance \eqn{v} is given by:
+\deqn{v = \frac{\alpha(1 - \alpha)}{\hat{f}_{h}(qa)^2}}
 where
 \itemize{
-\item \eqn{\hat{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
+\item \eqn{ \hat{f}_{h}(x) = \frac{1}{n \cdot h} \sum_{i=1}^{n} K\left(\frac{x - X_i}{h}\right)},
+\item \eqn{h} is the bandwidth,
+\item \eqn{n} is the sample size.
 }
-
-The argument \code{alpha} can be a scalar or a vector of probabilities.
 }
 \examples{
 # Example usage of qVar function
@@ -54,7 +45,15 @@ data <- rnorm(100)
 qVar(data, 0.5)
 
 }
-\seealso{
-\code{\link{aidedboot}}
+\references{
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Maritz, J. S. and Jarrett, R. G. (1978). A note on estimating the variance of
+the sample median. \emph{Journal of the American Statistical Association}, \bold{73}, 194-196.
 }
+\seealso{
+\code{\link{boots}}, \code{\link{confint}}.
+}
+\keyword{Quantile}
 \keyword{Variance}

@@ -13,7 +13,7 @@ lam(s)
 A lag window for spectral estimation.
 }
 \description{
-The function lam() is used to construct a "flat-top" lag window
+The function \code{lam} is used to construct a "flat-top" lag window
 for spectral estimation based on Politis, D.N. and J.P. Romano (1995),
 "Bias-Corrected Nonparametric Spectral Estimation", Journal of Time Series
 Analysis, vol. 16, No. 1.
@@ -27,13 +27,13 @@ More details about the lag window and its usage can be found in the referenced p
 s <- seq(-1, 1, by = 0.1)
 # Calculate the lag window using the lam function
 lag_window <- lam(s)
-# Display the generated lag window
-print(lag_window)
+# Plot the generated lag window
+plot(lag_window, type="l")
 }
 \references{
-A. Patton, D.N. Politis, and H. White (2008, forthcoming),
-"CORRECTION TO `Automatic Block-Length Selection for the Dependent Bootstrap'
-by D.N. Politis and H. White".
+Patton, A., Politis, D.N. and  White, H. (2009).
+Correction to ``Automatic Block-Length Selection for the Dependent Bootstrap''
+by D. Politis and H. White, \emph{Econometric Reviews}, \bold{ 28}, 372-375.
 }
 \seealso{
 \code{\link{blockboot}}, \code{\link{b.star}}
@@ -44,4 +44,9 @@ by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris
 Politis for their assistance and feedback. Kindly report features,
 deficiencies, and improvements to \email{racinej@mcmaster.ca}.
 }
-\keyword{blocks}
+\keyword{"Optimal}
+\keyword{"Stationary}
+\keyword{block}
+\keyword{length"}
+\keyword{series"}
+\keyword{time}

@@ -2,61 +2,65 @@
 # 
 # "para.boot(X,func,rdist,param,B,...)" 
 # 
-# Parametric Bootstrap for Statistical Functions
+# Parametric Bootstrap
 #
 # ------------------------------------------------------------------------
 ##
 
 #' @aliases para.boot
-#' @title Parametric Bootstrap for Statistical Functions
-#' @description It is a flexible function for bootstrapping a specified statistical 
+#' @title Parametric Bootstrap for i.i.d. Data
+#' @description 
+#' This function performs a parametric bootstrap, a technique that resamples 
+#' data based on an assumed distribution with estimated parameter,
+#' rather than resampling the original data directly.
+#' @param X A numeric vector representing the data.
+#' @param func A function taking \code{X} as an argument,
+#' representing the statistic of interest to be bootstrapped.
+#'  It should returns a vector of size `p >= 1`.
+#' @param rdist  A parametric distribution generator that produces bootstrap data based on the
+#' data size and \code{param}. It should be a function with two arguments
+#' \code{n} - the size of the bootstrap sample and \code{par} - a vector 
+#' of the parameters.
+#' @param param Numeric vector. Values of parameters used to generate the bootstrap data. 
+#' These can be either the true parameter values for Monte Carlo approximation of the
+#'  true distribution, or the estimated parameters, typically obtained by the 
+#'  maximum likelihood method.
+#' @param B A positive integer; the number of bootstrap replications. By default it is 999.
+#' @param ... Optional additional arguments for the \code{func} function.
+#' @details 
+#' \code{para.boot} is a flexible function for bootstrapping a specified 
 #' function \code{func} using a parametric distribution \code{rdist} generated 
-#' with estimated parameters \code{param}. The function returns a \code{boodd}
+#' with estimated or true parameters \code{param}. The function returns a \code{boodd}
 #'  object containing the values of the function over all bootstrap samples and
 #'   the statistic computed over the original sample.
-#' @param X The numeric vector of the observed data.
-#' @param func The function, which is a statistic of interest to be bootstrapped.
-#'  It should returns a vector of size `p >= 1`.
-#' @param rdist  A parametric distribution generator that produces bootstrap data based on `n` 
-#' (size of data) and `\code{param} (distribution parameters).
-#' @param param Numeric vector. Values of parameters used to generate the bootstrap data. These can be:
 #' 
-#'   - the true parameter values for Monte Carlo approximation of the true distribution, or
-#' 
-#'   - estimated parameters, typically obtained by the maximum likelihood estimation (MLE) method.
-#' @param B Number of bootstrap replications. Default is 999.
-#' @param ... An additional arguments passed to \code{func}.
-#' @details Function performs a parametric bootstrap, a technique that resamples 
-#' data based on an assumed distribution rather than resampling the original data directly.
-#'  This function generates bootstrap samples by simulating from a parametric distribution
-#'  \code{rdist} with parameters \code{param} (either true or estimated).
-#' 
-#' The function \code{func} is computed on each bootstrap sample, generating a d
-#' istribution of the statistic of interest across \code{B} replications. 
-#' The resulting \code{boodd} object includes the computed statistic over the 
-#' original data (\code{Tn}) and a matrix \code{s} containing the statistic values
-#'  across bootstrap samples.
 #' 
 #' @return A \code{boodd} object containing:
 #'   - \code{s}: Matrix of bootstrap replicates of \code{func}, with dimensions \code{B x p}.
 #'   - \code{Tn}: Vector of \code{func} evaluated on the original data \code{X}.
-#' @seealso \code{\link{tft_boot}}, \code{\link{GetBlocks}},
-#' \code{\link{thetaRB}}
-#' @keywords bootstrap 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#'   Efron, B., Tibshirani, R. (1993). 
+#'   \emph{An Introduction to the Bootstrap}, Chapman and Hall.
+#' @seealso \code{\link{bootglm}}, \code{\link{boots}}.
+#' @keywords "Parametric bootstrap" "Monte Carlo simulation"
 #' @export
 #' @examples 
-#' # some example
+#' rn<-function(n,par) {rnorm(n,mean=par[1],sd=par[2])}
+#' set.seed(5)
+#' # Parametric bootstrap of the mean in a gaussian family
+#' X=rnorm(n=100,mean=2,sd=1)
+#' # simulate distribution with true parameter values (and a Monte-Carlo size 9999
+#' true1<-para.boot(X,mean,rn,param=c(2,1),B=9999)
+#' pb1<-para.boot(X,mean,rn,param=c(mean(X),sd(X)))
+#' plot(pb1)
+#' lines(density(true1$s),col="red")
+#' confint(true1,method="bperc")
+#' confint(pb1, method="all")
+#' 
 
 
-# a flexible function to bootstap a function func using a a random generator rdist with estimated parameters "param"
-# X : the data 
-# func : the statistics of iterest : should ve a vector of size p>=1
-# rdist : the parametric distribution used to generate the bootstrap data
-# rdist is a function of two parameter n =the size of the data, param= the values of all necessary parameters
-# param : value of the parameters used to generate the date (can be true value in that case the obtained distribution is a Monte-Carlo pproximation of the true distribution
-#                                                            or the estimated parameters typically by m.l.e. method)
-# B : number of replications
-# the function return a boodd object containing s the value of the function func over all bootstrap samples and Tn the statistics over the original sample. 
 para.boot<-function(X,func,rdist,param,B=999,...) {
   # Compute original function of X, of size p
   Tn=func(X)

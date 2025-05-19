@@ -11,35 +11,39 @@
 #' @aliases sieveboot
 #' @title Autoregressive Sieve Bootstrap
 #' @description Applies autoregressive sieve bootstrap to stationary time series.
-#'              The method estimates an AR(p) model, with a large order p, resamples
-#'              the centered estimated residuals, and reconstructs an AR(p)
-#'              bootstrap time series to compute a given statistic.
-#' @param x A vector of observations representing the time series.
-#' @param func The function to apply to each bootstrap sample.
-#' @param B A pA positive integer; the number of bootstrap samples.
-#' @param order A positive integer specifying the order of the autoregressive process.
-#'              If not provided, it is automatically determined.
+#' @param x A vector or time series.
+#' @param func The function applied to each bootstrap sample.
+#' @param B A  positive integer; the number of bootstrap replications.
+#' @param order A positive integer; represents the order of the sieve autoregressive process.
+#'              If not provided, it is automatically determined (see details below). 
 #' @param ... Optional additional arguments for the \code{func} function.
-#' @details The sieve bootstrap procedure approximates the data with an 
-#'          autoregressive process of large order. The method is particularly
-#'          effective for time series that admit a MA\eqn{(\infty)} representation. 
-#'          The default order, if not specified, is set to \eqn{4*(n^{1/4})/\log(n)^{1/2}}.
-#' @return Returns an object of class \code{boodd} containing the bootstrap results.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
-#'             Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @details The sieve bootstrap estimates an AR(\eqn{p}) 
+#'          model, with a large \code{order} equal to \eqn{p}, resamples
+#'              the centered estimated residuals, and reconstructs an AR(\eqn{p})
+#'              bootstrap time series to compute a given statistic. 
+#'          The default \code{order}, if not specified, is set to
+#'           \eqn{4*(n^{1/4})/\log(n)^{1/2}}, 
+#'           where \eqn{n} is the sample size.
+#' @return Returns an object of class \code{boodd}.
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
 #'             Bühlmann, P. (1997). Sieve Bootstrap for time series.
-#'              \emph{Bernoulli,} 3, 123-148.
+#'              \emph{Bernoulli,} \bold{3}, 123-148.
+#'              
 #'             Choi, E., Hall, P. (2000). Bootstrap confidence regions computed from autoregressions 
 #'             of arbitrary order. \emph{Journal of the Royal Statistical Society},
-#'              Series B, 62, 461-477.
-#' @seealso \code{\link{freqboot}}, \code{\link{aidedboot}}.
-#' @keywords Bootstrap "Time series" "Autoregressive process"
+#'              Series B, \bold{62}, 461-477.
+#'              
+#' @seealso  \code{\link{aidedboot}}.
+#' @keywords "Sieve bootstrap" "Time series" "Autoregressive process" 
 #' @export
 #' @examples 
 #' n <- 200
-#' B <- 299
+#' B <- 599
 #' x <- arima.sim(list(order=c(0,0,4),ma=c(0.7,0.4,-0.3,-0.1)),n=n)
-#' sieveboot(x,mean,B,order=10)
+#' b1 <- sieveboot(x,mean,B,order=10)
+#' plot(b1)
 ## 
 sieveboot <- function(x,func,B,order=NULL,...) {
   x <- as.vector(x)

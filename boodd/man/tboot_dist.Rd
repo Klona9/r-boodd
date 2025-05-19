@@ -2,7 +2,7 @@
 % Please edit documentation in R/tboot_dist.R
 \name{tboot_dist}
 \alias{tboot_dist}
-\title{t-Bootstrap Distribution Estimation}
+\title{Computation of the Bootstrap-t Distribution}
 \usage{
 tboot_dist(
   boot_obj,
@@ -15,75 +15,66 @@ tboot_dist(
 )
 }
 \arguments{
-\item{boot_obj}{A bootstrap object containing the bootstrap samples.}
+\item{boot_obj}{A \code{boodd} object containing the bootstrap values of eventually a
+multivariate statistic
+of size \eqn{p}
+(first \eqn{p} columns)
+and its variance (last \eqn{p} columns).}
 
-\item{comp}{The index of the component of the vector to be plotted or analyzed.}
+\item{comp}{The index of the component of the statistic to be plotted.}
 
-\item{PLT}{(logical) TRUE if the function plots the t-bootstrap
+\item{PLT}{Logical. If \code{TRUE} (default), then the function plots the bootstrap-t
 distribution, otherwise it only returns the computed distribution.}
 
-\item{nn}{(logical) TRUE if a normal approximation is superimposed
+\item{nn}{Logical. If \code{TRUE} (default), then a normal approximation is superimposed
 on the histogram.}
 
-\item{recenter}{(logical) TRUE if the data is recentered.}
+\item{recenter}{Logical. If \code{TRUE}, then the data is recentered by the bootstrap
+mean of the statistic. By default it is \code{FALSE}.}
 
-\item{return_values}{(logical) TRUE if we want, that function return the vales
-obtained using \code{tboot_dist}.}
+\item{return_values}{Logical. If \code{TRUE}, the function returns the values
+obtained using \code{tboot_dist}. By default it is \code{FALSE}.}
 
-\item{...}{A additional arguments which can be used to obtain better plot.}
+\item{...}{Additional arguments affecting the plot produced (e.g., nclass, main, ylim,...).}
 }
 \value{
-Returns a numeric vector representing the t-bootstrap distribution of
+Optionally returns a numeric vector representing the bootstrap-t distribution of
 the selected component.
 }
 \description{
-Computes and plots the t-bootstrap distribution of a statistic when an estimator of
-the variance is available. This function is useful for assessing the distribution of
-bootstrap estimates, particularly when comparing them to a normal approximation.
+Computes and plots the bootstrap-t distribution of a statistic when an estimator of
+the variance is available.
 }
 \details{
 The \code{tboot_dist} function is designed to work with bootstrap samples that
-include estimates of both the parameter of interest and its variance.
-The function calculates a standardized version of the bootstrap estimates
-(the t-bootstrap distribution) and optionally plots this distribution.
-
-If \code{PLT} is TRUE, the function generates a histogram of the t-bootstrap
-distribution with optional normal approximation overlay if \code{nn} is TRUE.
-The \code{recenter} parameter controls whether the distribution is centered
-around the mean of the bootstrap samples.
+include estimates of both the parameters of interest and their variances.
+The function calculates a studentized version of the bootstrap distribution
+(the bootstrap-t distribution) and optionally plots this distribution and the normal
+approximation.
 }
 \examples{
-\dontrun{
-#m=0
-#n=30
-#alpha=0.75
-#X=rnorm(n,mean=m)
-#mv=function(X){
- #   dist=(abs(density(X)$x-quantile(X,alpha)));
- #   mm=min(dist);
- #   ind=which(dist==mm);
- #   v=density(X)$y[ind];
- #   return(c(quantile(X,alpha),alpha*(1-alpha)/(v^2*n)))}
-## the function mv computes the estimates of the mean and variance of the 
-## quantile
-## generate a Monte Carlo approximation of the true distribution of the 
-## studentized quantile
-#dt=c()
-#trueqt=qnorm(alpha)+m
-#for (i in 1:9999){
- #   X0=rnorm(n,mean=m)
- #   est=mv(X0)
- #   dt[i]=(est[1]-trueqt)/sqrt(est[2])}
-#resb=boots(X,mv,B=999)
-## compare distributions
-#plot(ecdf(tboot_dist(resb,1)),do.points=FALSE)
-#}
+set.seed(5)
+m=0
+n=100
+X=rnorm(n,mean=m)
+mv=function(X){
+  c(mean(X), var(X)/length(X))}
+# the function mv computes the estimates of the mean and variance of the mean
+resb=boots(X,mv,B=999)
+# compare distributions
+tboot_dist(resb,1)
+
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
+Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
 Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+
+Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
+Bootstrap}, Chapman and Hall.
 }
 \seealso{
-\code{\link{boots}}
+\code{\link{boots}}, \code{\link{class.boodd}}, \code{\link{jackVar}},
+\code{\link{confint.boodd}}.
 }
-\keyword{Bootstrap}
+\keyword{"Bootstrap-t"}
+\keyword{Studentization}

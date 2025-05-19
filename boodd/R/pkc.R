@@ -15,22 +15,26 @@
 #' hypothesis.
 #' @param alt_dist Numeric vector representing the distribution under an 
 #' alternative hypothesis.
-#' @param alpha Significance level of the test (type I error rate).
-#' @details This function visualizes the kernel density estimates for two 
+#' @param alpha Numeric value between \eqn{[0,0.5]}; the significance level of the test 
+#' (type I error rate).
+#' @details This function visualizes the kernel density estimates of two 
 #' distributions:
-#' one under the null hypothesis and the other under an alternative hypothesis.
-#' It highlights the acceptance region of the test (defined by the significance
+#' one under the null hypothesis and the other one under an alternative hypothesis.
+#' It highlights the acceptance region of the test (using the significance
 #'  level \code{alpha}) 
 #' and the region corresponding to type II error. This visual representation can
-#'  be useful for understanding the behavior of hypothesis tests and the 
-#'  trade-offs between type I and type II errors.
+#'  be useful for understanding the behaviour of bootstrapped test statistics and the 
+#'  trade-off between type I and type II errors.
 #' @return Creates a plot showing the kernel density estimates of the null and 
 #' alternative distributions with the relevant regions highlighted. The function
 #'  does not return any values.
-#' @references Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for 
+#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
 #' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
-#' @seealso \code{\link{compute_power}}
-#' @keywords bootstrap
+#' 
+#' Beran R. (1986).  Simulated Power Functions. \emph{Ann. Statist.}, \bold{14}, 151 - 173. 
+#' 
+#' @seealso \code{\link{compute_power}}.
+#' @keywords "Bootstrap testing" Power
 #' @examples
 #' # Example: Comparing null and alternative distributions
 #' # Generate two normally distributed samples
@@ -74,6 +78,7 @@ pkc<- function(nul_dist,alt_dist, alpha) {
   
   
   # Add legend
-  legend("topleft", legend = c("Smoothed Bootstrap distribution under the null","Smoothed Bootstrap distribution under the alternative"),
+  legend("topleft", legend = c("Smoothed Bootstrap distribution under the null",
+                               "Smoothed Bootstrap distribution under the alternative"),
          fill =c("blue","red"), border = NA)
 }

@@ -15,48 +15,44 @@
 # ------------------------------------------------------------------------
 ##
 #' @aliases qVar
-#' @title  Quantile variance calculation.
+#' @title  Estimating Variance of a Quantile
 #' @description 
 #' This function calculates the quantile variance using kernel density estimation.
-#' If \code{qa} is the quantile for \code{alpha}, the quantile
-#' variance is given by:
-#' \deqn{v = \frac{\alpha(1 - \alpha)}{fhat_{bandwidth}(qa)^2}}
-#' where
-#' \itemize{
-#'   \item \eqn{fhat_{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
-#' }
 #'
-#' The argument \code{alpha} can be a scalar or a vector of probabilities.
 #'
-#' @param x The input vector.
-#' @param alpha The probabilities for quantile calculation.
-#' @param bandwidth The kernel bandwidth smoothing parameter.
-#'  If NULL, bandwidth is estimated using unbiased cross-validation.
+#' @param x A numeric vector.
+#' @param alpha A numeric value from the interval \eqn{[0,1]} or a vector of probabilities.
+#' @param bandwidth A positive numeric value representing the kernel bandwidth smoothing parameter.
+#'  If \code{NULL}, bandwidth is estimated using unbiased cross-validation method.
 #' @param kernel A character string specifying the smoothing kernel to use:
-#'  "gaussian", "epanechnikov", or "rectangular".
+#'  \code{"gaussian"}, \code{"epanechnikov"}, or \code{"rectangular"}.
 #'
 #' @return A numeric vector containing the quantile variances.
 #'
 #' @details 
-#' If \code{qa} is the quantile for \code{alpha}, the quantile
-#' variance is given by:
-#' \deqn{v = \frac{\alpha(1 - \alpha)}{\hat{bandwidth}(qa)^2}}
+#' If \code{qa} is the quantile of order \code{alpha}, the quantile
+#' variance \eqn{v} is given by:
+#' \deqn{v = \frac{\alpha(1 - \alpha)}{\hat{f}_{h}(qa)^2}}
 #' where
 #' \itemize{
-#'   \item \eqn{\hat{bandwidth}(x) = \frac{1}{n \cdot bandwidth} \sum_{i=1}^{n} K\left(\frac{x - X_i}{bandwidth}\right)}
+#'   \item \eqn{ \hat{f}_{h}(x) = \frac{1}{n \cdot h} \sum_{i=1}^{n} K\left(\frac{x - X_i}{h}\right)}, 
+#'   \item \eqn{h} is the bandwidth, 
+#'   \item \eqn{n} is the sample size.
 #' }
-#'
-#' The argument \code{alpha} can be a scalar or a vector of probabilities.
-
-#'
+#' @references 
+#'  Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' 
+#' Maritz, J. S. and Jarrett, R. G. (1978). A note on estimating the variance of 
+#' the sample median. \emph{Journal of the American Statistical Association}, \bold{73}, 194-196. 
 #' @examples
 #' # Example usage of qVar function
 #' data <- rnorm(100)
 #' qVar(data, 0.5)
 #'
 #' @seealso
-#' \code{\link{aidedboot}}
-#' @keywords Variance
+#' \code{\link{boots}}, \code{\link{confint}}.
+#' @keywords Variance Quantile
 #' @export
 
 
@@ -70,7 +66,7 @@ qVar <- function(x,alpha,bandwidth=NULL,kernel=c("gaussian","epanecbandwidthikov
     # Get the cross-validation bandwidth estimation
     s <- sd(x)
     bandwidth = bw.ucv(x,lower=s*0.000001,upper=s*2)
-    # The estimate provided by unbiased cross-validation is of order
+    # The estimate provided by the unbiased cross-validation method is of order
     # Cn^(-1/5). We multiply by n^(-2/15) because we need it to be of
     # order n^(-1/3).
     bandwidth <- bandwidth*n^(-2/15)
