@@ -27,8 +27,8 @@
 #' @return Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy}, containing 
 #' the estimated transition densities on the grid.
 #' 
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 #' 
 #' @seealso \code{\link{bandw1}}.
 #' @keywords "Transition density estimation" "Markov chains"

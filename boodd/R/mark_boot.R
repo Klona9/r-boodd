@@ -21,8 +21,8 @@
 #'  The transition density is estimated using some Gaussian kernel.
 #'  
 #' @return Returns an object of class \code{boodd}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 #' 
 #' Prakasa Rao, B. L. S. and Kulperger, R. J. (1989). Bootstrapping a
 #' finite state Markov chain. \emph{Sankhya - Series A}, \bold{51}, 178-191.

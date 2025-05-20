@@ -52,8 +52,8 @@
 #' 
 #' @return An object of class `"boodd"`.
 #' @author We are grateful to Claudia Kirch for providing the original code in \code{R}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
 #'  domain to obtain replicates in the time domain. \emph{Annals of Statistics}, vol. 

@@ -53,8 +53,8 @@ X = zi_inar_process(70, 2, c(0.1,0.1), Y = 1, p2 = 0.2, lamb = 0.7)
 plot(X, type="l")
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bertail, P., Medina-Garay, A., De Lima-Medina, F. and Jales, I. (2024). A
 maximum likelihood and regenerative bootstrap approach for estimation and

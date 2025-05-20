@@ -39,8 +39,8 @@ X <- arima.sim(list(order=c(1,0,0),ar=phi),n=n)
  confint(boo1,method="all")
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 
 Prakasa Rao, B. L. S. and Kulperger, R. J. (1989). Bootstrapping a
 finite state Markov chain. \emph{Sankhya - Series A}, \bold{51}, 178-191.

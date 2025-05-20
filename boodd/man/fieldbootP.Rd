@@ -55,8 +55,8 @@ image(simb)
 }
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous
 parameter random fields and a Bernstein inequality,  \emph{Statistics},

@@ -34,8 +34,8 @@
 #' Since it is not a \code{boodd} object, one cannot apply, for example, 
 #' the \code{confint} function to construct a confidence intervals (which depends on the rate of 
 #' convergence of the statistic of interest), see example below.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Politis, D.N. Romano, J.P. Wolf, M.  (1999). \emph{Subsampling}, Springer, New York.
 #' 

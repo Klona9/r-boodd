@@ -38,8 +38,8 @@
 #'
 #' @return Optionally returns a numeric vector representing the bootstrap-t distribution of 
 #'         the selected component.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
 #'  Bootstrap}, Chapman and Hall.

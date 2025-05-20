@@ -46,8 +46,8 @@ qVar(data, 0.5)
 
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 
 Maritz, J. S. and Jarrett, R. G. (1978). A note on estimating the variance of
 the sample median. \emph{Journal of the American Statistical Association}, \bold{73}, 194-196.

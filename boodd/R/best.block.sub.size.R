@@ -10,7 +10,7 @@
 #' @aliases best.block.sub.size
 #' @title Optimal Block Subsampling Size
 #' @description This function determines the optimal block size for subsampling 
-#' using a distance-based method. It applies the Circular Block Bootstrap and 
+#' using a distance-based method. It applies the Circular Block method and 
 #' calculates Kolmogorov distances to select the most suitable subsampling size.
 #' @param X A numeric vector or time series data.
 #' @param func A function applied to the blocks.
@@ -31,8 +31,8 @@
 #' @return Returns the optimal block size for subsampling.
 #' If \code{PLT = TRUE}, a plot of Kolmogorov distances between consecutive subsampling distributions
 #' versus subsampling sizes is also displayed. 
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and 
 #' confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985. 

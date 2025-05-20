@@ -10,7 +10,7 @@ bandw1(y)
 \item{y}{A numeric vector representing a Markov process of a vector of points.}
 }
 \value{
-A value of the Silverman's rule of thumb bandwidth.
+Value of the Silverman's rule of thumb bandwidth.
 }
 \description{
 The function computes the bandwidth of a smoothed kernel density estimators

@@ -15,7 +15,7 @@
 #' @param X A numeric vector representing a time series.
 #' @param n An integer; by default is the length of time series \code{X} but allow for a 
 #' smaller sample size m to perform moon bootstrap.
-#' @param h A numeric value specifying the bandwidth used to compute the kernel estimator 
+#' @param h A positive numeric value specifying the bandwidth used to compute the kernel estimator 
 #' in case of local bootstrap. 
 #' By default it is equal to \eqn{n^{-2/3}}.
 #' @param kernel An integer value indicating the kernel type. Use \code{0} 
@@ -28,8 +28,8 @@
 #' bandwidth \code{h}, which standardizes the residuals accordingly. These 
 #' standardized residuals are resampled with replacement to create bootstrap replicates.
 #' @return  A matrix where each column contains a bootstrap replicate of the time series \code{X}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
 #'  domain to obtain replicates in the time domain, \emph{Annals of Statistics}, vol.

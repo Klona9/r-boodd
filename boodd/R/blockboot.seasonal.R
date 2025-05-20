@@ -17,11 +17,11 @@
 #' @param x A vector or a time series.
 #' @param func A function to apply to each sample.
 #' @param B A positive integer; the number of bootstrap replications.
-#' @param length.block The length of the blocks ; 
+#' @param length.block A positive integer; the length of the blocks; 
 #'        if \code{NULL}, a default value is used based on the time series period.
 #'        The default value is \code{d+1}.
-#' @param method The bootstrap method to use; can be "GSBB" for Generalized Seasonal 
-#'        Block Bootstrap or "CGSBB" for Circular Generalized Seasonal Block Bootstrap.
+#' @param method The bootstrap method to use; can be \code{"GSBB"} for Generalized Seasonal 
+#'        Block Bootstrap or \code{"CGSBB"} for Circular Generalized Seasonal Block Bootstrap.
 #' @param d The length of the seasonal period in the time series.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details 
@@ -38,8 +38,8 @@
 #'
 #' @return An object of class \code{boodd} containing the results of the bootstrap 
 #'         procedure and the statistic computed by the \code{func} function on the original data.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Patrice Bertail, Anna E. Dudek. (2022). Optimal choice of bootstrap block 
 #' length for periodically correlated time series. \emph{Bernoulli}, \bold{30}, 2521-2545.
@@ -48,7 +48,7 @@
 #' A generalized block bootstrap for seasonal time series. \emph{J. Time Ser. Anal.}, 
 #' \bold{35}, 89-114.
 #' @seealso \code{\link{blockboot}}, \code{\link{bopt_circy}}.
-#' @keywords Bootstrap, Periodicaly correlated, Season.
+#' @keywords "Bootstrap" "Periodically correlated" "Season"
 #' @examples
 #' set.seed(54321)
 #' n <- 1000 # sample size

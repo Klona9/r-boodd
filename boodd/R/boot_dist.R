@@ -13,16 +13,15 @@
 #'  distribution from a given bootstrap object. It optionally plots this 
 #'  distribution and superimposes a normal approximation for comparison.
 #' @param boot_obj A bootstrap object of type \code{boodd}, containing the bootstrap samples.
-#' @param comp Integer. The index of the column of the bootstrap matrix to be plotted or analysed.
-#' @param PLT Logical. If TRUE (default), the function plots the distribution.
-#' @param nn Logical. If TRUE (default), a normal approximation is superimposed 
+#' @param comp A positive Integer; The index of the column of the bootstrap matrix to be plotted or analysed.
+#' @param PLT Logical. If \code{TRUE} (default), the function plots the distribution.
+#' @param nn Logical. If \code{TRUE} (default), a normal approximation is superimposed 
 #'        on the histogram.
-#' @param recenter Logical. If TRUE, the bootstrap distribution is recentered by
-#'  the bootstrap mean, else if FALSE (default)
+#' @param recenter Logical. If \code{TRUE}, the bootstrap distribution is recentered by
+#'  the bootstrap mean, else if \code{FALSE} (default)
 #' it is recentered by the original value of the estimator. 
-#' 
-#' @param return_values Logical. If TRUE the function returns the calculated values
-#' for the rescaled and recentered distribution. FALSE by default.
+#' @param return_values Logical. If \code{TRUE} the function returns the calculated values
+#' for the rescaled and recentered distribution. \code{FALSE} by default.
 #' @details The function modifies the bootstrap distribution by recentering it, 
 #' depending on value of  \code{recenter} 
 #' parameter and computes a standardized version of the selected component of the statistic.
@@ -31,8 +30,8 @@
 #' is \code{TRUE}.
 #' @returns  A numeric vector representing the rescaled and optionally recentered 
 #'         bootstrap distribution of the selected component of the statistic.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek). 
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted. 
 #' @seealso \code{\link{plot.boodd}}.
 #' @keywords Bootstrap Recentering Rescaling "Normal approximation"
 #' @export
@@ -46,8 +45,6 @@
 #' boot_dist(boo, comp=1, recenter = TRUE) 
 #' # Rescaled bootstrap distribution of the first component - variance
 #' boot_dist(boo, comp=2) 
-#' 
-#' 
 
 
 boot_dist=function(boot_obj,comp=1,PLT=TRUE,nn=TRUE,recenter=FALSE, return_values=FALSE){

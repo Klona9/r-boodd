@@ -26,8 +26,8 @@
 #' 
 #' @return A numeric vector of length \code{n+1}, representing the waiting time of 
 #' customer \eqn{i} arriving at time \eqn{T_i}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek). 
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted. 
 #' 
 #' Asmussen, S. (1987). \emph{Applied Probability and Queues}. Springer N.Y. 
 #' @seealso  \code{\link{genETARCH}}, \code{\link{zi_inar_process}}.
@@ -75,8 +75,8 @@ genMM1<-function(n,lambda,mu,out=NULL)
 #'
 #' @return  A numeric vector of length \code{n+1}, containing the simulated values 
 #' of the ETAR-ARCH process.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek). 
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek)  - submitted. 
 #' @seealso \code{\link{genMM1}}, \code{\link{zi_inar_process}}.
 #' @keywords "Thresholds models" "Conditional heteroscedasticity"
 #' @export
@@ -136,8 +136,8 @@ genETARCH<-function(n,alpha1,alpha2,beta)
 #'  We consider the zero-inflated Poisson distribution (ZI-INAR(\eqn{p}))), 
 #'  when \eqn{U} has Poisson distribution with mean \eqn{\lambda}.
 #' @return  A numeric vector of length \code{n}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bertail, P., Medina-Garay, A., De Lima-Medina, F. and Jales, I. (2024). A
 #' maximum likelihood and regenerative bootstrap approach for estimation and

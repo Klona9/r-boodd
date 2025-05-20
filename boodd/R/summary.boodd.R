@@ -22,8 +22,8 @@
 #' multicolumn) table with the quartiles, mean, min and max of the computed 
 #' values of the statistic. The number of columns is the size of the return 
 #' value of the function \code{func}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
 #'  Bootstrap}, Chapman and Hall.

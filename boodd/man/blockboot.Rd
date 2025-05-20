@@ -22,11 +22,11 @@ blockboot(
 
 \item{B}{A positive integer; the number of bootstrap replications.}
 
-\item{length.block}{The length of the blocks.}
+\item{length.block}{A positive integer; the length of the blocks.}
 
 \item{method}{The block bootstrap method. The possible values of the \code{method} argument are:
-\emph{"movingblock"}, \emph{"nonoverlapping"},
-\emph{"circular"} or \emph{"stationary"}.
+\code{"movingblock"}, \code{"nonoverlapping"},
+\code{"circular"} or \code{"stationary"}.
 If it is not specified, the default method is \emph{"movingblock"}.
 Method names may be abbreviated.}
 
@@ -82,10 +82,10 @@ plot(boo1,main="MBB", nclass=30)
 confint(boo1, method="all")
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
-#' Carlstein E. (1986). The use of subseries methods for
+Carlstein E. (1986). The use of subseries methods for
 estimating the variance of a general statistic from a stationary time series.
 \emph{Annals of Statist.}, \bold{14}, 1171-1179.
 
@@ -93,7 +93,7 @@ Künsch, H. (1989). The jackknife and the bootstrap for
 general stationary observations. \emph{Ann. Statist.}, 17, 1217-1241.
 
 Liu, R. and Singh, K. (1992). Moving block jackknife and
-bootstrap capture weak dependence. \emph{Exploring the Limits of Bootstrap},
+bootstrap capture weak dependence. \emph{Exploring the Limits of Bootstrap.},
 Series in Probab. Math. Statist. Wiley, New York, pp 225-248.
 
 Politis, D.N. and Romano, J.P. (1994). The stationary
@@ -101,7 +101,7 @@ bootstrap. \emph{J. Amer. Statist. Assoc.}, \bold{89}, 1303--1313.
 
 Politis, D.N. and Romano, J.P. (1992).
 A circular block-resampling procedure for stationary data.
-\emph{Exploring the Limits of Bootstrap},
+\emph{Exploring the Limits of Bootstrap.},
 Series in Probab. Math. Statist. Wiley, New York, pp 263-270.
 }
 \seealso{

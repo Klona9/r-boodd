@@ -29,8 +29,8 @@
 #' These probabilities are used to select random Fourier 
 #' coefficients, which are then transformed back to generate standardized bootstrap replicates.
 #' @return A matrix where each column contains a bootstrap replicate of the time series \code{X}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
 #'  domain to obtain replicates in the time domain, \emph{Annals of Statistics}, vol. 

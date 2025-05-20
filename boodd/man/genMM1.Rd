@@ -40,8 +40,8 @@ plot(queue, type="l")
 
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Asmussen, S. (1987). \emph{Applied Probability and Queues}. Springer N.Y.
 }

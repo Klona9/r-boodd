@@ -32,8 +32,8 @@
 #' \item{alpha}{The estimated rate of convergence.}
 #' \item{beta}{The estimated approximation rate.}
 #' \item{obj}{An object of class \code{boodd} with the optimized subsampling distribution.}
-#' @references  Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references  Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 #'             
 #' Bertail, P.,  Politis, D., Romano, J. (1999). 
 #' On Subsampling Estimators with Unknown Rate of Convergence.

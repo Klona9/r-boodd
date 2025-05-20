@@ -16,19 +16,19 @@ boot_dist(
 \arguments{
 \item{boot_obj}{A bootstrap object of type \code{boodd}, containing the bootstrap samples.}
 
-\item{comp}{Integer. The index of the column of the bootstrap matrix to be plotted or analysed.}
+\item{comp}{A positive Integer; The index of the column of the bootstrap matrix to be plotted or analysed.}
 
-\item{PLT}{Logical. If TRUE (default), the function plots the distribution.}
+\item{PLT}{Logical. If \code{TRUE} (default), the function plots the distribution.}
 
-\item{nn}{Logical. If TRUE (default), a normal approximation is superimposed
+\item{nn}{Logical. If \code{TRUE} (default), a normal approximation is superimposed
 on the histogram.}
 
-\item{recenter}{Logical. If TRUE, the bootstrap distribution is recentered by
-the bootstrap mean, else if FALSE (default)
+\item{recenter}{Logical. If \code{TRUE}, the bootstrap distribution is recentered by
+the bootstrap mean, else if \code{FALSE} (default)
 it is recentered by the original value of the estimator.}
 
-\item{return_values}{Logical. If TRUE the function returns the calculated values
-for the rescaled and recentered distribution. FALSE by default.}
+\item{return_values}{Logical. If \code{TRUE} the function returns the calculated values
+for the rescaled and recentered distribution. \code{FALSE} by default.}
 }
 \value{
 A numeric vector representing the rescaled and optionally recentered
@@ -57,12 +57,10 @@ boo=boots(X, fun, B=999)
 boot_dist(boo, comp=1, recenter = TRUE) 
 # Rescaled bootstrap distribution of the first component - variance
 boot_dist(boo, comp=2) 
-
-
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 }
 \seealso{
 \code{\link{plot.boodd}}.

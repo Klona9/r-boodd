@@ -22,8 +22,8 @@
 #' distribution that falls into the critical region determined by the distribution 
 #' under the null for an error rate \code{alpha}. 
 #' @return A numeric value estimating the power of the test.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Beran, R. (1986). Simulated Power Functions. \emph{The Annals of Statistics}, \bold{14}, 
 #' 151-173.

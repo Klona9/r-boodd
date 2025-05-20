@@ -6,7 +6,8 @@
 \usage{
 \method{confint}{boodd}(
   object,
-  alpha = 0.05,
+  parm = NULL,
+  level = 0.95,
   method = c("perc", "bperc", "aboot", "tboot", "tsymboot", "all"),
   recenter,
   ...
@@ -15,7 +16,9 @@
 \arguments{
 \item{object}{An object of class \code{boodd}.}
 
-\item{alpha}{Error level for the confidence interval. By default it equals \code{0.05}.}
+\item{parm}{Not used. Included for consistency with the generic \code{confint()} function.}
+
+\item{level}{Confidence level. Default is \code{0.95}.}
 
 \item{method}{Method used to build the confidence interval.
 Choices include:
@@ -32,7 +35,14 @@ the mean value of the bootstrap samples. Relevant only for
 \code{tboot} or \code{tsymboot} methods. By default it equals \code{FALSE}
 unless the attribute kind of object \code{boodd} is \code{block}.}
 
-\item{...}{Optional additional arguments.}
+\item{...}{Optional additional arguments.#' @details
+This function provides confidence intervals using several methods, see
+Efron and Tibshirani (1993), Bertail and Dudek (2025) for description.
+The \code{tboot}
+and \code{tsymboot} methods require the function to which the bootstrap
+method is applied to return an even number of values corresponding to
+parameter estimates (first \eqn{k} columns for the parameter of size \eqn{k}) and their variances
+(columns \eqn{(k+1)} to \eqn{2k}).}
 }
 \value{
 If the \code{method} argument is not \code{all}, the function
@@ -44,18 +54,9 @@ the function \code{confint.boodd} returns a list with the confidence
 intervals for all supported methods.
 }
 \description{
-#' Calculates confidence intervals for an object of class \code{boodd} returned
+Calculates confidence intervals for an object of class \code{boodd} returned
 by bootstrap functions such as \code{\link{boots}}, \code{\link{bootsemi}}, \code{\link{blockboot}},
 \code{\link{regenboot}}, etc.
-}
-\details{
-This function provides confidence intervals using several methods, see
-Efron and Tibshirani (1993), Bertail and Dudek (2020) for description.
-The \code{tboot}
-and \code{tsymboot} methods require the function to which the bootstrap
-method is applied to return an even number of values corresponding to
-parameter estimates (first \eqn{k} columns for the parameter of size \eqn{k}) and their variances
-(columns \eqn{(k+1)} to \eqn{2k}).
 }
 \examples{
 B <- 299
@@ -71,8 +72,8 @@ boo2 <- boots(x,mv,B)
 confint(boo2,method="all")
 }
 \references{
-Patrice Bertail and Anna Dudek (2020), \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
 Bootstrap}, Chapman and Hall.

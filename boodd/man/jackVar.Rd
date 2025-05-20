@@ -45,8 +45,8 @@ funca <- function(x, p) { mean((x-mean(x))^p)}
 jackVar(x, funca, 3)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Efron, B. (1979). Bootstrap methods: another look at the jackknife.
 \emph{Ann. Statist.}, \bold{7}, 1-26.

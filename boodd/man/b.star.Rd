@@ -9,11 +9,11 @@ b.star(data, mmax = NULL, Bmax = NULL, round = FALSE)
 \arguments{
 \item{data}{A time series or a matrix of time series data.}
 
-\item{mmax}{An integer constant representing the maximum lag (default
-determined by the data).}
+\item{mmax}{An integer constant representing the maximum lag. By default
+determined by the data.}
 
 \item{Bmax}{An integer constant representing the maximum block length
-(default determined by the data).}
+By default determined by the data.}
 
 \item{round}{A boolean indicating whether the resulting block lengths should be rounded.}
 }

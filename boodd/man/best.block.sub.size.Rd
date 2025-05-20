@@ -27,7 +27,7 @@ versus subsampling sizes is also displayed.
 }
 \description{
 This function determines the optimal block size for subsampling
-using a distance-based method. It applies the Circular Block Bootstrap and
+using a distance-based method. It applies the Circular Block method and
 calculates Kolmogorov distances to select the most suitable subsampling size.
 }
 \details{
@@ -48,8 +48,8 @@ otherwise, the function will return an error.
  bopt1=best.block.sub.size(ts,mean)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and
 confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985.

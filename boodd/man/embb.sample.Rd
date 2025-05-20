@@ -37,8 +37,8 @@ chosen observations.
 
 
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 A.E. Dudek (2015). Circular block bootstrap for coefficients of autocovariance function of almost periodically correlated time series, \emph{Metrika}, \bold{78},  313-335.
 

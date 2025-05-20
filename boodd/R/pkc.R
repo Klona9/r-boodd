@@ -28,8 +28,8 @@
 #' @return Creates a plot showing the kernel density estimates of the null and 
 #' alternative distributions with the relevant regions highlighted. The function
 #'  does not return any values.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 #' 
 #' Beran R. (1986).  Simulated Power Functions. \emph{Ann. Statist.}, \bold{14}, 151 - 173. 
 #' 

@@ -38,8 +38,8 @@
 #' @return A \code{boodd} object containing:
 #'   - \code{s}: Matrix of bootstrap replicates of \code{func}, with dimensions \code{B x p}.
 #'   - \code{Tn}: Vector of \code{func} evaluated on the original data \code{X}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 #' 
 #'   Efron, B., Tibshirani, R. (1993). 
 #'   \emph{An Introduction to the Bootstrap}, Chapman and Hall.

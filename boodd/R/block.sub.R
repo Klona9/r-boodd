@@ -21,7 +21,7 @@
 #'   }
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @details  This function performs block subsampling on time series data using
-#'  the Moving or Circular Blocks methods. 
+#'  the Moving or Circular Blocks methods (see Politis et al., 1999). 
 #' It applies the specified function \code{func} to each subsample block whose
 #'  length are defined by \code{length.block}.
 #' The function \code{func} is applied to the vector \code{x} and may return either a real number or 
@@ -29,8 +29,8 @@
 #' @return A matrix containing, in rows, the value of \code{func} applied to 
 #' each block. The number of columns in the matrix is equal to the length 
 #' of the output of the \code{func} function.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Politis, D. N., Romano, J. P., & Wolf, M. (1999). Subsampling. \emph{Springer N.Y.}. 
 #' 

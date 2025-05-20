@@ -25,8 +25,8 @@
 #' particularly useful in conjunction with functions like \code{regenboot} and 
 #' provides an alternative to block-based methods like \code{jackFuncBlock}.
 #' @return Returns an object which is a function.
-#' @references  Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references  Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Quenouille, M.H. (1949). Approximate tests of correlation in time-series. 
 #' \emph{J. Roy. Statist. Soc., Ser. B}, \bold{11}, 68-84.

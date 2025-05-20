@@ -42,8 +42,8 @@
 #'   * \code{"fmed"} - the median of the input data,
 #'   * \code{"tmean"} - the truncated mean of the blocks based on the truncation threshold,
 #'   * \code{"wmean"} - the Winsorized mean of the blocks based on the truncation threshold.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bertail, P., Clémençon, S. and  Tressou, J. (2015). Bootstrapping Robust Statistics 
 #' for Markovian Data Applications to Regenerative R‐Statistics and L‐Statistics. 

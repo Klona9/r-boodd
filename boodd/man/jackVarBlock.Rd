@@ -40,8 +40,8 @@ length.block <- 10
 V1 <- jackVarBlock(x, mean, length.block)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Carlstein, E. (1986). The use of subseries methods for estimating the variance
 of a general statistic from a stationary time series. \emph{Annals of Statist.},

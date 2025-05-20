@@ -48,8 +48,8 @@
 #'   }
 #'   \item \code{Total blocks} - the total number of regeneration blocks.
 #' }
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek). 
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted. 
 #' 
 #' @seealso \code{\link{findBestEpsilon}}, \code{\link{ftrunc}},
 #' \code{\link{regenboot}}, \code{\link{smallEnsemble}}.

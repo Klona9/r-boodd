@@ -32,7 +32,7 @@ Block Subsampling for Time Series Using Blocks of Observations.
 }
 \details{
 This function performs block subsampling on time series data using
-the Moving or Circular Blocks methods.
+the Moving or Circular Blocks methods (see Politis et al., 1999).
 It applies the specified function \code{func} to each subsample block whose
 length are defined by \code{length.block}.
 The function \code{func} is applied to the vector \code{x} and may return either a real number or
@@ -44,8 +44,8 @@ data <- rnorm(100)
 result <- block.sub(data, mean, length.block = 5, method="movingblock")
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Politis, D. N., Romano, J. P., & Wolf, M. (1999). Subsampling. \emph{Springer N.Y.}.
 }

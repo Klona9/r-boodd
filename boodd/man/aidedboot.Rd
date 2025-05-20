@@ -11,7 +11,7 @@ aidedboot(x, XI, g, B, order = NULL, kernel = "normal", bandwidth)
 
 \item{XI}{A list of functions defined on the interval \eqn{[0, \pi]}.}
 
-\item{g}{A numeric function taking \code{length(XI)} arguments.}
+\item{g}{A numeric function taking \code{length(XI)} as arguments.}
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
@@ -20,21 +20,24 @@ If not specified, it is set by default as
 \deqn{\left \lfloor  4 * (length(x) \log(length(x)))^{1/4}\right \rfloor.}}
 
 \item{kernel}{A character string specifying the smoothing kernel. The possible choices are:
-'normal', 'box' and 'epanechnikov'.}
+\code{"normal"}, \code{"box"} and \code{"epanechnikov"}.}
 
-\item{bandwidth}{The kernel bandwidth smoothing parameter.}
+\item{bandwidth}{The kernel bandwidth smoothing parameter. If missing, the bandwidth
+is automaticly computed by \code{\link{bandw1}}.}
 }
 \value{
 \code{aidedboot} returns an object of class \code{boodd}
 (see \link{class.boodd}).
 }
 \description{
-The Aided Frequency Bootstrap (AFB) estimates functionals of the spectral
-density by bootstrapping the periodograms using the quotient of two
-spectral densities.
-
-\eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}, the problem is to
-estimate this quantity to generate bootstrap values of the periodogram.
+The Aided Frequency Bootstrap (AFB) is a variation of the Frequency
+Domain Bootstrap (FDB). The idea is to fit a sieve AR(p) model and to generate
+the corresponding bootstrapped time series (by resampling centered residuals) with
+periodogram \eqn{I^{\ast}_{AR}}.
+Then the we estimate the quotient of the two
+spectral densities \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}} and generate
+bootstrap periodogram by multiplying \eqn{I^{\ast}_{AR}} by this quantity
+\eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}.
 }
 \details{
 The idea underlying the Aided Frequency Bootstrap is
@@ -79,10 +82,11 @@ XI <- list(cos,one)
 g <- function(x,y) {return(x/y)}
 ord <- 2*floor(n^(1/3))
 boo <- aidedboot(x,XI,g,B,order=ord) 
+plot(boo)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek)- submitted.
 
 Kreiss, J.-P. and Paparoditis, E. (2003). Autoregressive aided
 periodogram bootstrap for time series. \emph{Ann. Stat.} \bold{31} 1923--1955.

@@ -51,8 +51,8 @@ x = rnorm(n)
 reb=rate.sub(x,mean,PLT=TRUE, B=99)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 
 Bertail, P.,  Politis, D., Romano, J. (1999).
 On Subsampling Estimators with Unknown Rate of Convergence.

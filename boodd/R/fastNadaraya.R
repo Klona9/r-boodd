@@ -24,8 +24,8 @@
 #' to determine optimal small set for the Regenerative Block Bootstrap \code{\link{regenboot}}. 
 #' @return Returns a numeric vector of size \code{length(x) - 1}, containing 
 #' the estimated transition densities for each state transition in the Markov chain.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bertail, P., Clémençon, S. (2006a). Regenerative Block
 #' Bootstrap for Markov Chains. \emph{Bernoulli},  \bold{12}, 689-712.

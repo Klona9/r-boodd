@@ -75,8 +75,8 @@ bb2=tft_boot(sim,n=n,func=vc,B=999,option="res")
 bb3=tft_boot(sim,n=n,func=vc,B=999,option="wild")
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
 domain to obtain replicates in the time domain. \emph{Annals of Statistics}, vol.

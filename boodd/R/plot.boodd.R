@@ -26,8 +26,8 @@
 #' @return The function returns an invisible list containing the output of the
 #'           \code{hist} function.
 #'         In the case of multiple histograms, it returns a list of lists.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #'             
 #'  Efron, B., Tibshirani, R. (1993). 
 #'   \emph{An Introduction to the Bootstrap}, Chapman and Hall.

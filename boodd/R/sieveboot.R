@@ -25,8 +25,8 @@
 #'           \eqn{4*(n^{1/4})/\log(n)^{1/2}}, 
 #'           where \eqn{n} is the sample size.
 #' @return Returns an object of class \code{boodd}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #'             Bühlmann, P. (1997). Sieve Bootstrap for time series.
 #'              \emph{Bernoulli,} \bold{3}, 123-148.

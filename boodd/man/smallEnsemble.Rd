@@ -50,8 +50,8 @@ small_ensemble <- smallEnsemble(s, eps, delta, trans)
 
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bertail, P., Clémençon, S. (2006a). Regenerative Block
 Bootstrap for Markov Chains. \emph{Bernoulli},  \bold{12}, 689-712.

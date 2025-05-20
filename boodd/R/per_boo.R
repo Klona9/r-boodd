@@ -30,8 +30,8 @@
 #'   \item `obj`: A list of class "boodd" containing the bootstrap periodograms.
 #'   \item `freqs`: A vector of Fourier frequencies used in the periodogram estimation.
 #' }
-#' @references  Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references  Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 #' 
 #' Bertail, P. and  Dudek, A.E. (2021). Consistency of the Frequency Domain
 #' Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, \bold{15}, 1-36.

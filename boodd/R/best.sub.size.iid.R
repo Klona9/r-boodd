@@ -25,8 +25,8 @@
 #' @param rep Logical. If \code{TRUE}, performs moon bootstrap (subsampling with replacement). 
 #' If \code{FALSE} (default), performs subsampling without replacement.
 #' @param ... Optional additional arguments passed to the \code{func} function.
-#' @details This function implements a procedure based on the method proposed by 
-#' Bickel and Sakov (2008) for determining optimal subsampling sizes. It computes 
+#' @details This function implements a procedure based on the method proposed by Götze and Račkauskas (2001) and
+#' Bickel and Sakov (2008) for determining optimal subsampling sizes in i.i.d. case. It computes 
 #' a range of subsampling distributions or moon bootstrap distribution for sizes
 #'  proportional to powers of \code{qq}. 
 #' The function then evaluates the Kolmogorov distance between consecutive distributions. 
@@ -37,11 +37,16 @@
 #' be a better choice than the minimiser of the distance.
 #' 
 #' @return Returns the optimal block size for subsampling or moon bootstrap.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and 
 #' confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985.
+#' 
+#' Götze, F. and Račkauskas, A. (2001). 
+#'  Adaptive choice of bootstrap sample sizes. In \emph{State of the art in probability and statistics.}
+#'  Institute of Mathematical Statistics, 
+#' pp. 286-310.
 #' 
 #' @seealso {\code{\link{block.sub}},
 #' \code{\link{rate.sub}},

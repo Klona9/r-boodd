@@ -7,7 +7,7 @@
 boots(x, func, B, smooth = FALSE, moonsize = NULL, mreplace = TRUE, ...)
 }
 \arguments{
-\item{x}{A vector or a matrix.}
+\item{x}{A vector or a matrix representing the data.}
 
 \item{func}{The function to apply to each sample.}
 
@@ -100,8 +100,8 @@ boo7 <- boots(x,max,B,moonsize=sqrt(n))
 boo8 <- boots(x,max,B,moonsize=sqrt(n),mreplace=TRUE) 
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 B. Efron, and Tibshirani, R. (1993). \emph{An Introduction to the
 Bootstrap}, Chapman and Hall/CRC Monographs on Statistics and Applied Probability.

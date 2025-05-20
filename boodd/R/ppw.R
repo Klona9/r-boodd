@@ -64,15 +64,11 @@ lam <- function(s){
 #' Stationary Bootstrap, Nonoverlapping Block Bootstrap, Circular Block Bootstrap
 #' and Moving Block Bootstrap methods, based on the data provided.
 #' @param data A time series or a matrix of time series data.
-#' @param mmax An integer constant representing the maximum lag (default 
-#' determined by the data).
+#' @param mmax An integer constant representing the maximum lag. By default 
+#' determined by the data.
 #' @param Bmax  An integer constant representing the maximum block length
-#'  (default determined by the data).
+#'   By default determined by the data.
 #' @param round A boolean indicating whether the resulting block lengths should be rounded.
-#' @return A 2 x k matrix, where each column represents a time series and each row
-#' provides the optimal block length for the Moving Block Bootstrap or
-#' Circular Block Bootstrap (first row) and the Nonoverlapping Block Bootstrap or
-#' Stationary Bootstrap (second row).
 #' @details 
 #' A \code{b.star} computes optimal block lengths for bootstrapping time series data,
 #' utilizing autocorrelation and autocovariance measures. The function incorporates
@@ -80,6 +76,10 @@ lam <- function(s){
 #' block length calculations. The method involves a detailed analysis of the data's
 #' autocorrelation structure to identify the most suitable block lengths for
 #' bootstrapping procedures.
+#' @return A 2 x k matrix, where each column represents a time series and each row
+#' provides the optimal block length for the Moving Block Bootstrap or
+#' Circular Block Bootstrap (first row) and the Nonoverlapping Block Bootstrap or
+#' Stationary Bootstrap (second row).
 #' @author 
 #' Original code in Matlab by A. Patton.  
 #' R translation and modifications by C. Parmeter and J. Racine, \email{racinej@@mcmaster.ca}.  
@@ -299,8 +299,8 @@ b.star <- function(data,
 #' integer. For the `EMBB` and `CEMBB` the optimal block length can be of any length.
 #' @return 
 #' Returns the optimal block length (integer) for the chosen block bootstrap method.  
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bertail, P. and Dudek, A.E. (2024). Optimal choice of bootstrap block length 
 #' for periodically correlated time series, \emph{ Bernoulli}, \bold{30}, 2521-2545.

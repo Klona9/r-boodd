@@ -31,8 +31,8 @@
 #'  \emph{p}, the output will be a covariance matrix of size \emph{p x p}.
 #' 
 #' @references 
-#' Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Efron, B. (1979). Bootstrap methods: another look at the jackknife. 
 #' \emph{Ann. Statist.}, \bold{7}, 1-26.

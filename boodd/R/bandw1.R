@@ -17,7 +17,7 @@
 #' \eqn{h=0.9An^{-1,5},}  
 #' where \eqn{A=\min{\left\{\hat{\sigma}; IRQ/1.34\right\}}}, where \eqn{\hat{\sigma}} is the empirical
 #' standard deviation of the data and \eqn{IRQ} is the empirical interquartile range.
-#' @return A value of the Silverman's rule of thumb bandwidth. 
+#' @return Value of the Silverman's rule of thumb bandwidth. 
 #' @seealso \code{\link{findBestEpsilon}},
 #' \code{\link{fastNadaraya}}.
 #' @references Tsybakov, A. B. (2018). Introduction to Nonparametric Estimation. \emph{SpringerLink.}

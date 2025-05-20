@@ -18,7 +18,7 @@ bootsemi(
 )
 }
 \arguments{
-\item{x}{A vector or a time series.}
+\item{x}{A vector or a time series representing the data.}
 
 \item{func}{The function to apply to each sample.}
 
@@ -32,7 +32,7 @@ bootsemi(
 \item{model.fit}{A function fitting the parameters for the generic model (see below).
 By default \code{NULL}.}
 
-\item{model.sim}{A function simulating the data for the generic model(see below). By default
+\item{model.sim}{A function simulating the data for the generic model (see below). By default
 \code{NULL}.}
 
 \item{H0}{Logical. Only implemented for the ARIMA and GARCH models.
@@ -156,8 +156,8 @@ plot(boo1)
 }
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Lahiri, S. N. (2003). \emph{Resampling Methods for Dependent Data}. Springer N.Y..
 

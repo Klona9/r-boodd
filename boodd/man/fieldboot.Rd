@@ -21,7 +21,7 @@ equals to dimension of the \code{arr}.}
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{length.block}{An integer or vector of integers; it specified the block lengths for blocks.
+\item{length.block}{A positive integer or vector of integers; it specified the block lengths for blocks.
 If a scalar is provided, the same block length is used for all dimensions.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
@@ -61,8 +61,8 @@ plot(res)
 }
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous
 parameter random fields and a Bernstein inequality,  \emph{Statistics},

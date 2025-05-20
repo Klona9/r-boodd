@@ -23,8 +23,8 @@
 #' 
 #' @return \code{bootglm} returns an object of class \code{boodd} 
 #' (see \link{class.boodd}).
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek)- submitted.
 #' 
 #' Beran, R. (1997). Diagnosing Bootstrap Success, \emph{Annals of 
 #' the Institute of Statistical Mathematics}, \bold{49}, 1-24.
@@ -40,7 +40,8 @@
 #' glm_probit <- glm(y ~ x, family=binomial(link="probit"),data=data) 
 #' # Define the function to bootstrap: the mle in the probit model
 #' coeff <- function(data){gg=glm(y ~ x, family=binomial(link="probit"),data=data)$coeff}
-#' boo1 <- bootglm(glm_probit,data,coeff,B) # parametric bootstrap of the coeff of a probit model
+#' boo1 <- bootglm(glm_probit,data,coeff,B) 
+#' # parametric bootstrap of the coeffitients of a probit model
 #' plot(boo1,main=c("Boostrap of GLM : probit model","Coefficient"))
 #' 
 #' # coeffv : a function to return coeff and variance of coefficients 

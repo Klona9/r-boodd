@@ -41,8 +41,8 @@ b1 <- sieveboot(x,mean,B,order=10)
 plot(b1)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{        Bühlmann, P. (1997). Sieve Bootstrap for time series.
          \\emph\{Bernoulli,\} \\bold\{3\}, 123-148.

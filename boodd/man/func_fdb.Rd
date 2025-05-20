@@ -79,8 +79,8 @@ n <- 1000
  }
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bertail, P. and  Dudek, A.E. (2021). Consistency of the Frequency Domain
 Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, \bold{15}, 1-36.

@@ -12,7 +12,7 @@ boot_wild(X, n = length(X), h, kernel, t)
 \item{n}{An integer; by default is the length of time series \code{X} but allow for a
 smaller sample size m to perform moon bootstrap.}
 
-\item{h}{A numeric value specifying the bandwidth used to compute the kernel estimator
+\item{h}{A positive numeric value specifying the bandwidth used to compute the kernel estimator
 in case of local bootstrap.
 By default it is equal to \eqn{n^{-2/3}}.}
 
@@ -42,8 +42,8 @@ bootstrapped replicates.
 # see the mother function tft_boot
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
 domain to obtain replicates in the time domain, \emph{Annals of Statistics}, vol.

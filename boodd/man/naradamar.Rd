@@ -42,8 +42,8 @@ res=naradamar(s,s,X,h)
 persp(s,s,res)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
 }
 \seealso{
 \code{\link{bandw1}}.

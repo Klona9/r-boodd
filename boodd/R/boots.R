@@ -10,7 +10,7 @@
 #' @aliases boots
 #' @title Bootstrap for the I.I.D. Case
 #' @description Generic function to bootstrap in the iid case.
-#' @param x A vector or a matrix.
+#' @param x A vector or a matrix representing the data.
 #' @param func The function to apply to each sample.
 #' @param B A positive integer; the number of bootstrap replications.
 #' @param smooth Logical. If \code{TRUE} use a smooth bootstrap.
@@ -48,8 +48,8 @@
 #'  If the \code{func} function returns a vector of size \code{n}, then
 #'  \code{boots} returns a matrix of size \code{B x n}.
 #'  
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' B. Efron, and Tibshirani, R. (1993). \emph{An Introduction to the
 #' Bootstrap}, Chapman and Hall/CRC Monographs on Statistics and Applied Probability.

@@ -19,11 +19,11 @@
 #' @param x A vector or a time series.
 #' @param func The function to apply to each sample.
 #' @param B A positive integer; the number of bootstrap replications.
-#' @param length.block The length of the blocks.
+#' @param length.block A positive integer; the length of the blocks.
 #' @param ... Optional additional arguments for the \code{func} function.
 #' @param method The block bootstrap method. The possible values of the \code{method} argument are: 
-#'   \emph{"movingblock"}, \emph{"nonoverlapping"},
-#'  \emph{"circular"} or \emph{"stationary"}.
+#'   \code{"movingblock"}, \code{"nonoverlapping"},
+#'  \code{"circular"} or \code{"stationary"}.
 #'  If it is not specified, the default method is \emph{"movingblock"}.
 #'  Method names may be abbreviated.
 #' @param moon Integer or \code{NULL}. When \code{moon = NULL} (default), \code{blockboot}
@@ -50,10 +50,10 @@
 #' Stationary Bootstrap (SB) is based on blocks with random length, which ensure that 
 #' the bootstrap sample is stationary.
 #' @return An object of class \code{boodd}. 
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
-#' #' Carlstein E. (1986). The use of subseries methods for
+#' Carlstein E. (1986). The use of subseries methods for
 #' estimating the variance of a general statistic from a stationary time series.
 #' \emph{Annals of Statist.}, \bold{14}, 1171-1179.
 #' 
@@ -61,7 +61,7 @@
 #' general stationary observations. \emph{Ann. Statist.}, 17, 1217-1241.
 #' 
 #' Liu, R. and Singh, K. (1992). Moving block jackknife and
-#' bootstrap capture weak dependence. \emph{Exploring the Limits of Bootstrap},
+#' bootstrap capture weak dependence. \emph{Exploring the Limits of Bootstrap.},
 #' Series in Probab. Math. Statist. Wiley, New York, pp 225-248.
 #' 
 #' Politis, D.N. and Romano, J.P. (1994). The stationary
@@ -69,7 +69,7 @@
 #' 
 #' Politis, D.N. and Romano, J.P. (1992).
 #' A circular block-resampling procedure for stationary data.
-#' \emph{Exploring the Limits of Bootstrap},
+#' \emph{Exploring the Limits of Bootstrap.},
 #' Series in Probab. Math. Statist. Wiley, New York, pp 263-270.
 #' 
 #' 

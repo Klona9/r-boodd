@@ -50,7 +50,7 @@ These methods apply to objects of class \code{embb} typically obtained using the
 }
 
 \references{
-Bertail, P., & Dudek, A. (2020). \emph{Bootstrap for Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek). \cr
+Bertail, P., & Dudek, A. (2025). \emph{Bootstrap for Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted. \cr
 Dudek, A. E. (2015). Circular block bootstrap for coefficients of autocovariance function of almost periodically correlated time series. \emph{Metrika}, \bold{78}, 313-335. \cr
 Dudek, A. E. (2018). Block bootstrap for periodic characteristics of periodically correlated time series. \emph{Journal of Nonparametric Statistics}, \bold{30}, 87-124.
 }

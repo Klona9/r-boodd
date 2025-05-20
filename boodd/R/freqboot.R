@@ -35,8 +35,8 @@
 #' estimates to recompute the bootstrap values of the statistics of interest.
 #' @return 
 #' Returns an object of class \code{boodd}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Hurvich, C. M. and Zeger, S. L. (1987). Frequency domain bootstrap 
 #' methods for time series, Technical Report 87-115, Graduate School of Business

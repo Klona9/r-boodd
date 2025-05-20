@@ -70,8 +70,8 @@ optimal_choice <- bopt_circy(x, period, parameter= "mean", method= "GSBB")
 print(optimal_choice)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Bertail, P. and Dudek, A.E. (2024). Optimal choice of bootstrap block length
 for periodically correlated time series, \emph{ Bernoulli}, \bold{30}, 2521-2545.

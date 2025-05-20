@@ -12,7 +12,7 @@
 #' @title Semiparametric Bootstrap
 #' @description The function performs a semiparametric bootstrap for a general
 #' statistics, using a time-series model.
-#' @param x A vector or a time series.
+#' @param x A vector or a time series representing the data.
 #' @param func The function to apply to each sample.
 #' @param B A positive integer; the number of bootstrap replications.
 #' @param ... Optional additional arguments for the \code{func} function.
@@ -21,7 +21,7 @@
 #' @param params The parameters of the model (see below).
 #' @param model.fit A function fitting the parameters for the generic model (see below).
 #'  By default \code{NULL}.
-#' @param model.sim A function simulating the data for the generic model(see below). By default
+#' @param model.sim A function simulating the data for the generic model (see below). By default
 #' \code{NULL}.
 #' @param H0 Logical. Only implemented for the ARIMA and GARCH models.
 #'  If \code{H0 = TRUE}, the value(s) of the parameter(s) under the null
@@ -66,8 +66,8 @@
 #' 
 #' @return \code{bootsemi} returns an object of class \code{boodd} 
 #' (see \link{class.boodd}).
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Lahiri, S. N. (2003). \emph{Resampling Methods for Dependent Data}. Springer N.Y.. 
 #' 

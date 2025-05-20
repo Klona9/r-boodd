@@ -18,7 +18,7 @@
 #' @param func The function applied to each bootstrap sample.
 #' @param B A positive integer; the number of bootstrap samples.
 #' @param length.block 
-#' An integer or vector of integers; it specified the block lengths for blocks.
+#' A positive integer or vector of integers; it specified the block lengths for blocks.
 #'  If a scalar is provided, the same block length is used for all dimensions.
 #' @param method The method for array reconstruction:
 #'  * \code{"movingblock"} - Moving Block Bootstrap,
@@ -37,8 +37,8 @@
 #' properties of a statistic in the context of random fields.
 #' @return  
 #' Returns an object of class \code{boodd}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #'  Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous 
 #' parameter random fields and a Bernstein inequality,  \emph{Statistics}, 

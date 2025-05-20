@@ -25,8 +25,8 @@
 #' and block indices. These statistics are then used to calculate the extremal index,
 #' a measure of extreme value clustering, across the blocks.
 #' @return A numeric vector representing the extremal index at various quantile thresholds.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #' Bertail, P. and Clémençon, S. (2006).
 #' Regeneration-based statistics for Harris recurrent

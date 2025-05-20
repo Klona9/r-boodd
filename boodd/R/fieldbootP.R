@@ -27,8 +27,8 @@
 #' randomly with replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}} and bind them together. The
 #' probability of choosing any block is \eqn{1/q}.
 #' @return Returns a bootstrap sample of given \code{arr}.
-#' @references Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
 #'  Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous 
 #' parameter random fields and a Bernstein inequality,  \emph{Statistics}, 

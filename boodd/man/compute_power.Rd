@@ -39,8 +39,8 @@ test_power <- compute_power(null_dist, alt_dist, alpha)
 print(test_power)
 }
 \references{
-Bertail, P. and Dudek, A. (2020). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek).
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 
 Beran, R. (1986). Simulated Power Functions. \emph{The Annals of Statistics}, \bold{14},
 151-173.
