@@ -2,63 +2,75 @@
 ## 
 # ------------------------------------------------------------------------
 # 
-# "fieldbootP(arr,length.block,method)" --
+# "fieldboot_p(arr,length.block,method)" --
 # 
 # return a bootstrap sample of the random field 
 # ------------------------------------------------------------------------
 ##
-#' @aliases fieldbootP
-#' @title Bootstrap Sample from the Random Field 
-#' @description Function returns a bootstrap sample of the random field on a lattice, using 
-#' various block bootstrap methods such as moving block, circular block, or 
-#' nonoverlapping block bootstrap.
-#' @param arr A multidimensional real-valued array; it represents a random field on a grid of dimension
-#' equals to dimension of the \code{arr}.
-#' @param length.block An integer or vector of integers; it specified the block lengths for blocks.
-#'  If a scalar is provided, the same block length is used for all dimensions.
-#' @param method The method for array reconstruction:
-#'  * \code{"movingblock"} - Moving Block Bootstrap,
-#'  * \code{"nonoverlapping"} - Nonoverlapping Block Bootstrap,
-#'  * \code{"circular"} - Circular Block Bootstrap (obtained by wrapping the field on the torus). 
-#'  Default is \code{"movingblock"}.
-#' @details In the case of random fields, the blocks \eqn{B_{i}}'s are random matrices of size
-#' \code{length.block}. From the set of all blocks 
-#' \eqn{\mathcal{B}=\{B_{1},B_{2},\dots,B_{q}\},} we select 
-#' randomly with replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}} and bind them together. The
-#' probability of choosing any block is \eqn{1/q}.
-#' @return Returns a bootstrap sample of given \code{arr}.
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Bootstrap Sample from the Random Field
 #' 
-#'  Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous 
-#' parameter random fields and a Bernstein inequality,  \emph{Statistics}, 
+#' Function returns a bootstrap sample of the random field on a lattice, using
+#' various block bootstrap methods such as moving block, circular block, or
+#' nonoverlapping block bootstrap.
+#' 
+#' In the case of random fields, the blocks \eqn{B_{i}}'s are random matrices
+#' of size \code{length.block}. From the set of all blocks
+#' \eqn{\mathcal{B}=\{B_{1},B_{2},\dots,B_{q}\},} we select randomly with
+#' replacement blocks \eqn{B_{1}^{\ast},\dots,B_{l}^{\ast}} and bind them
+#' together. The probability of choosing any block is \eqn{1/q}.
+#' 
+#' @param arr A multidimensional real-valued array; it represents a random
+#' field on a grid of dimension equal to dimension of the \code{arr}.
+#' @param length.block An integer or vector of integers; it specifies the block
+#' lengths for blocks. If a scalar is provided, the same block length is used
+#' for all dimensions.
+#' @param method The method for array reconstruction: \itemize{ \item
+#' \code{"movingblock"} - Moving Block Bootstrap, \item \code{"nonoverlapping"}
+#' - Nonoverlapping Block Bootstrap, \item \code{"circular"} - Circular Block
+#' Bootstrap (obtained by wrapping the field on the torus). Default is
+#' \code{"movingblock"}. }
+#' @param fast.random Logical. Default is \code{FALSE}. If \code{TRUE}, uses a
+#' native random tile-fill path for numeric 2D and 3D arrays. This is an
+#' explicit opt-in because it changes the fixed-seed random trajectory.
+#' @return Returns a bootstrap sample of given \code{arr}.
+#' @seealso \code{\link{blockboot}}, \code{\link{jack_var_field}},
+#' \code{\link{field_sub}}, \code{\link{fieldboot}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
+#' 
+#' Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous
+#' parameter random fields and a Bernstein inequality, \emph{Statistics},
 #' \bold{33}, 367-392.
 #' 
-#' Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for 
+#' Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for
 #' variance estimation, \emph{The Annals of Statistics}, \bold{32}, 1981-2027.
 #' 
-#' Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous 
+#' Politis, D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous
 #' Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, \bold{47}, 301-328.
-#' @seealso \code{\link{blockboot}},
-#' \code{\link{jackVarField}},
-#' \code{\link{field.sub}}, \code{\link{fieldboot}}.
 #' @keywords "Bootstrap" "Random fields"
-#' @export
-#' @examples 
-#' \dontrun{
-#' library(geoR)
-#' N=10
-#' n=N^2
-#' sim <- grf(n, grid="reg", cov.pars=c(1, .25), nsim=1)
-#' image(sim) 
-#' arr=array(sim$data,dim=c(N,N))
-#' mb=fieldbootP(arr,length.block=c(2,2),method="movingblock")
-#' simb=sim
-#' simb$data=as.vector(mb)
-#' image(simb)
+#' @examples
+#' 
+#' \donttest{
+#' if (requireNamespace("geoR", quietly = TRUE)) {
+#'   N=10
+#'   n=N^2
+#'   sim <- geoR::grf(n, grid="reg", cov.pars=c(1, .25), nsim=1)
+#'   image(sim)
+#'   arr=array(sim$data,dim=c(N,N))
+#'   mb=fieldboot_p(arr,length.block=c(2,2),method="movingblock")
+#'   simb=sim
+#'   simb$data=as.vector(mb)
+#'   image(simb)
 #' }
+#' }
+#' 
+#' @export
 
-fieldbootP <- function(arr,length.block,method=c("movingblock","nonoverlapping","circular")) {
+fieldboot_p <- function(arr,length.block,method=c("movingblock","nonoverlapping","circular"),fast.random=FALSE) {
+  # Check the arguments
+  .boodd_check_data(arr,"arr",array.ok=TRUE)
+  .boodd_check_block(length.block,dim(arr),len=length(dim(arr)),strict=FALSE)
   
   # Data lengths n_1, n_2, ..., n_d
   dlens <- dim(arr)
@@ -99,6 +111,17 @@ fieldbootP <- function(arr,length.block,method=c("movingblock","nonoverlapping",
   if (method[1] == "circular") {
     # Ensure circularity
     arr <- completeArray(arr,blens)	
+  }
+
+  useNativeRandom <- isTRUE(fast.random) && is.numeric(arr) &&
+    ndims %in% c(2L, 3L) && is.loaded("boodd_fieldbootP_random_fill")
+  if (useNativeRandom) {
+    return(.Call("boodd_fieldbootP_random_fill", narr, arr,
+                 as.integer(dlens), as.integer(blens),
+                 as.integer(match(method[1], c("movingblock",
+                                               "nonoverlapping",
+                                               "circular"))),
+                 PACKAGE = "boodd"))
   }
   
   for (j in 1:tnum) {

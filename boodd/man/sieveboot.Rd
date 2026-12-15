@@ -4,7 +4,16 @@
 \alias{sieveboot}
 \title{Autoregressive Sieve Bootstrap}
 \usage{
-sieveboot(x, func, B, order = NULL, ...)
+sieveboot(
+  x,
+  func,
+  B,
+  order = NULL,
+  ...,
+  parallel = c("no", "multicore", "snow"),
+  ncpus = getOption("boodd.ncpus", 1L),
+  cl = NULL
+)
 }
 \arguments{
 \item{x}{A vector or time series.}
@@ -17,6 +26,19 @@ sieveboot(x, func, B, order = NULL, ...)
 If not provided, it is automatically determined (see details below).}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
+
+\item{parallel}{A character string; the type of parallel computation used to
+evaluate \code{func} on the bootstrap samples: \code{"no"} (default, sequential),
+\code{"multicore"} (forked processes) or \code{"snow"} (a socket cluster).
+\code{"snow"} works on all platforms; on Windows \code{"multicore"} is replaced
+by \code{"snow"}. See Details.}
+
+\item{ncpus}{A positive integer; the number of processes used in parallel
+computation. Default is \code{getOption("boodd.ncpus", 1L)}.}
+
+\item{cl}{An optional cluster created by \code{\link[parallel]{makeCluster}}, used
+when \code{parallel = "snow"}. If \code{NULL}, a cluster of \code{ncpus} local
+processes is created for the duration of the call.}
 }
 \value{
 Returns an object of class \code{boodd}.
@@ -25,13 +47,22 @@ Returns an object of class \code{boodd}.
 Applies autoregressive sieve bootstrap to stationary time series.
 }
 \details{
-The sieve bootstrap estimates an AR(\eqn{p})
-model, with a large \code{order} equal to \eqn{p}, resamples
-the centered estimated residuals, and reconstructs an AR(\eqn{p})
-bootstrap time series to compute a given statistic.
-The default \code{order}, if not specified, is set to
-\eqn{4*(n^{1/4})/\log(n)^{1/2}},
-where \eqn{n} is the sample size.
+The sieve bootstrap estimates an AR(\eqn{p}) 
+         model, with a large \code{order} equal to \eqn{p}, resamples
+             the centered estimated residuals, and reconstructs an AR(\eqn{p})
+             bootstrap time series to compute a given statistic. 
+         The default \code{order}, if not specified, is set to
+          \eqn{4*(n^{1/4})/\log(n)^{1/2}}, 
+          where \eqn{n} is the sample size.
+
+With \code{parallel = "multicore"} or \code{"snow"}, the evaluations of
+\code{func} are distributed over \code{ncpus} processes. The bootstrap samples
+are still generated in the main R session, so for a given seed the result is the
+same as with \code{parallel = "no"}, whatever the number of processes (provided
+\code{func} does not itself use random numbers). Parallel computation is
+worthwhile only when \code{func} is expensive to evaluate. With \code{"snow"},
+the packages and global objects needed by \code{func} must be available in the
+worker processes; see the Details of \code{\link{boots}}.
 }
 \examples{
 n <- 200
@@ -41,16 +72,15 @@ b1 <- sieveboot(x,mean,B,order=10)
 plot(b1)
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{        Bühlmann, P. (1997). Sieve Bootstrap for time series.
-         \\emph\{Bernoulli,\} \\bold\{3\}, 123-148.
-         
-        Choi, E., Hall, P. (2000). Bootstrap confidence regions computed from autoregressions 
-        of arbitrary order. \\emph\{Journal of the Royal Statistical Society\},
-         Series B, \\bold\{62\}, 461-477.
-}\if{html}{\out{</div>}}
+Bühlmann, P. (1997). Sieve Bootstrap for time series.
+\emph{Bernoulli,} \bold{3}, 123-148.
+             
+Choi, E., Hall, P. (2000). Bootstrap confidence regions computed from autoregressions 
+of arbitrary order. \emph{Journal of the Royal Statistical Society},
+Series B, \bold{62}, 461-477.
 }
 \seealso{
 \code{\link{aidedboot}}.

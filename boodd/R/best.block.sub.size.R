@@ -1,25 +1,26 @@
 ##
 # ------------------------------------------------------------------------
 #
-# best.block.sub.size(X, func, PLT=TRUE, qq=0.75, ...) 
+# best_block_sub_size(X, func, PLT=TRUE, qq=0.75, ...) 
 #
 # Optimal Block Subsampling Size
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases best.block.sub.size
+#' @aliases best_block_sub_size
 #' @title Optimal Block Subsampling Size
 #' @description This function determines the optimal block size for subsampling 
 #' using a distance-based method. It applies the Circular Block method and 
 #' calculates Kolmogorov distances to select the most suitable subsampling size.
-#' @param X A numeric vector or time series data.
+#' @param x A numeric vector or time series data.
 #' @param func A function applied to the blocks.
-#' @param PLT Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
+#' @param plot Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
 #' versus subsampling sizes.
 #' @param qq A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 #' factor for subsampling sizes. Higher values result in more subsampling 
 #' distributions being computed. Default is \eqn{0.75}.
 #' @param ... Optional additional arguments passed to the \code{func} function.
+#' @param X,PLT Former names of the arguments \code{x}, \code{plot} (deprecated, still accepted with a warning).
 #' @details The procedure relies on the method proposed by Bickel and Sakov (2008) 
 #' for determining optimal subsampling sizes. It computes a range of subsampling 
 #' distributions for sizes proportional to powers of \code{qq}. The function 
@@ -29,16 +30,16 @@
 #' Ensure that \code{qq} is set such that \eqn{\lfloor-\log(length(X))/\log(qq)\rfloor \leq 3}; 
 #' otherwise, the function will return an error.
 #' @return Returns the optimal block size for subsampling.
-#' If \code{PLT = TRUE}, a plot of Kolmogorov distances between consecutive subsampling distributions
+#' If \code{plot = TRUE}, a plot of Kolmogorov distances between consecutive subsampling distributions
 #' versus subsampling sizes is also displayed. 
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #' 
 #' Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and 
 #' confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985. 
-#' @seealso {\code{\link{block.sub}},
-#' \code{\link{rate.sub}},
-#' \code{\link{rate.block.sub}}}.
+#' @seealso {\code{\link{block_sub}},
+#' \code{\link{rate_sub}},
+#' \code{\link{rate_block_sub}}}.
 #' @keywords bootstrap
 #' @export
 #' @examples 
@@ -46,10 +47,18 @@
 #'  n = 1000 # sample size
 #'  # generating an AR(1) Gaussian process with variance 1
 #'  ts = arima.sim(n=n,model=list(ar=c(0.4)))*sqrt(1-0.4^2)
-#'  bopt1=best.block.sub.size(ts,mean)
+#'  bopt1=best_block_sub_size(ts,mean)
 ##
 
-best.block.sub.size<-function(X, func, PLT=TRUE, qq=0.75, ...)  {
+best_block_sub_size<-function(x, func, plot=TRUE, qq=0.75, ..., X, PLT)  {
+  # Former argument names (deprecated) are still accepted
+  if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
+  if (!missing(x)) X <- x
+  if (!missing(PLT)) { .boodd_deprecated_arg("PLT", "plot"); plot <- PLT }
+  PLT <- plot
+  # Check the arguments
+  .boodd_check_data(X,"x")
+  .boodd_check_func(func)
   
   N=length(X)                   
   if (floor(-log(N)/log(qq))<3)  stop("choose an higher value for qq<1 (default=0.75)")                 
@@ -61,7 +70,7 @@ best.block.sub.size<-function(X, func, PLT=TRUE, qq=0.75, ...)  {
   T_table=matrix(0,n_b,N) # matrix with subsampling distribution for subsampling sizes l_b
   
   for (i in 1:n_b) { # use circular block bootstrap (the number of replication is the same whatever the subsampling size)
-    T_table[i,]=block.sub(as.vector(X),func,l_b[i],method="circular")
+    T_table[i,]=.block_sub_values(as.vector(X),func,l_b[i],method="circular")
   }
   dist2= matrix(0,nrow=n_b-1, ncol=2)
   

@@ -1,13 +1,13 @@
 
 # ------------------------------------------------------------------------
 #
-# "block.sub<- function(x,func,length.block,method=c("movingblock","circular"),...) " --
+# "block_sub<- function(x,func,length.block,method=c("movingblock","circular"),...) " --
 #
 # Block subsampling for time series using blocks of observations.
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases block.sub
+#' @aliases block_sub
 #' @title Block Subsampling 
 #' @description Block Subsampling for Time Series Using Blocks of Observations.
 #' @param x A numeric vector or time series data.
@@ -26,27 +26,38 @@
 #'  length are defined by \code{length.block}.
 #' The function \code{func} is applied to the vector \code{x} and may return either a real number or 
 #' a vector. 
-#' @return A matrix containing, in rows, the value of \code{func} applied to 
-#' each block. The number of columns in the matrix is equal to the length 
-#' of the output of the \code{func} function.
+#' @return An object of class \code{boodd} (see \code{\link{class.boodd}}) with
+#' components \code{s}, the values of \code{func} on the blocks (a vector, or a
+#' matrix with one column per component of \code{func}), and \code{Tn}, the
+#' value of \code{func} on the whole data. The object has the attributes
+#' \code{kind}, \code{func}, \code{length.block} and \code{subsampling = TRUE}.
+#' The subsampling distribution must be rescaled with the rate of convergence
+#' of the statistic, so \code{confint} does not accept it (see the example).
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #' 
 #' Politis, D. N., Romano, J. P., & Wolf, M. (1999). Subsampling. \emph{Springer N.Y.}. 
 #' 
-#' @seealso \code{\link{best.block.sub.size}}, \code{\link{rate.block.sub}}.
-#' @keywords subsampling, moving block.
+#' @seealso \code{\link{best_block_sub_size}}, \code{\link{rate_block_sub}}.
+#' @keywords "Subsampling" "Moving block"
 #' @export
 #' @examples
 #' set.seed(123) 
 #' data <- rnorm(100) 
-#' result <- block.sub(data, mean, length.block = 5, method="movingblock")
+#' result <- block_sub(data, mean, length.block = 5, method="movingblock")
+#' summary(result)
+#' # Confidence interval for the mean, with the rate sqrt(n)
+#' n <- length(data); b <- 5
+#' conf <- mean(data) - (quantile(result$s,c(0.025,0.975)) - mean(data))*sqrt(b)/sqrt(n)
+#' conf[2:1]
 
 
 
 
-block.sub<- function(x,func,length.block,method=c("movingblock","circular"),...) 
+block_sub<- function(x,func,length.block,method=c("movingblock","circular"),...) 
   {
+  # Check the arguments
+  .boodd_check_data(x)
   
   if (!is.function(func)) {
     stop("Argument 'func' must be a valid function.")
@@ -56,20 +67,39 @@ block.sub<- function(x,func,length.block,method=c("movingblock","circular"),...)
     stop("Argument 'length.block' must be a positive numeric scalar or vector.")
   }
   method <- match.arg(method)  
-  
-  if (method[1]=="movingblock") 
-    res=block.sub.mb(x,func,length.block,...)
-  else 
-    res=block.sub.circular(x,func,length.block,...)
-  
-  return(res)
+  res <- .block_sub_values(x,func,length.block,method,...)
+  y <- func(x,...)
+  len <- length(y)
+  if (len == 1) {
+    res <- as.vector(res)
+  } else if (!is.null(names(y))) {
+    colnames(res) <- names(y)
+  }
+  # Object of class boodd (the values of func on the blocks are in $s)
+  obj <- list(s=res,Tn=y)
+  class(obj) <- "boodd"
+  attr(obj,"kind") <- paste("block subsampling",method)
+  attr(obj,"func") <- func
+  attr(obj,"length.block") <- length.block
+  attr(obj,"subsampling") <- TRUE
+  return(obj)
 } 
 
+# Matrix of the values of func on the blocks (used internally by
+# best_block_sub_size and rate_block_sub)
+.block_sub_values <- function(x,func,length.block,method=c("movingblock","circular"),...) {
+  method <- match.arg(method)
+  if (method=="movingblock") 
+    block_sub.mb(x,func,length.block,...)
+  else 
+    block_sub.circular(x,func,length.block,...)
+}
 
 
 
 
-block.sub.mb<- function(x,func,length.block,...) {
+
+block_sub.mb<- function(x,func,length.block,...) {
   n <- length(x)
   y <- func(x,...)
   b <- length.block
@@ -78,12 +108,6 @@ block.sub.mb<- function(x,func,length.block,...) {
   # Number of blocks
   q <- n-b+1
   res <- matrix(nrow=q,ncol=len)
-  
-  
-  # Number of sections
-  s <- ((n-1) %/% b)+1
-  # Bootstrapped series
-  nx <- numeric(s*b)
   
   for (idx in 1:q) {
     res[idx,] <- func(x[idx:(idx+b-1)],...)
@@ -97,7 +121,7 @@ block.sub.mb<- function(x,func,length.block,...) {
 #######################
 
 
-block.sub.circular<- function(x,func,length.block,...) {
+block_sub.circular<- function(x,func,length.block,...) {
   n <- length(x)
   y <- func(x,...)
   b <- length.block
@@ -110,20 +134,11 @@ block.sub.circular<- function(x,func,length.block,...) {
   
   # Circular blocks 
   x <- c(x, x[1:(b - 1)])
-  s <- ((n - 1)%/%b) + 1
-  nx <- numeric(s * b)
-  
-  # Number of sections
-  s <- ((n-1) %/% b)+1
-  # Bootstrapped series
-  nx <- numeric(s*b)
-  pos <- 1
   for (idx in 1:q) {
     res[idx, ] <- func(x[idx:(idx + b - 1)],...)
   }        
   return(res)
 } 
-
 
 
 

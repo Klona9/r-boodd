@@ -4,29 +4,30 @@
 \alias{freqboot}
 \title{Frequency Domain Bootstrap}
 \usage{
-freqboot(x, XI, g, B, kernel = "normal", bandwidth)
+freqboot(x, XI, g, B, kernel = "normal", bandwidth, fast.random = FALSE)
 }
 \arguments{
 \item{x}{A vector or time series.}
 
 \item{XI}{A list of functions defined on the interval \eqn{[0, \pi]}.}
 
-\item{g}{A numeric function accepting \code{length(XI)} arguments, used to compute
-the statistic of interest.}
+\item{g}{A numeric function accepting \code{length(XI)} arguments, used to
+compute the statistic of interest.}
 
 \item{B}{A positive integer; the number of bootstrap replications.}
 
-\item{kernel}{A character string specifying the smoothing kernel. The valid values
-are:
-\itemize{
-\item \code{"normal"} - default,
-\item \code{"epanechnikov"},
-\item \code{"box"} - rectangular kernel.
-}}
+\item{kernel}{A character string specifying the smoothing kernel. The valid
+values are: \itemize{ \item \code{"normal"} - default, \item
+\code{"epanechnikov"}, \item \code{"box"} - rectangular kernel. }}
 
-\item{bandwidth}{A real number; the kernel bandwidth smoothing parameter.
-If unspecified, an optimal value is computed using formula \eqn{sd(x)*n^(-1/3)},
-which is smaller than the Silverman's rule-of-thumb bandwidth.}
+\item{bandwidth}{A real number; the kernel bandwidth smoothing parameter. If
+unspecified, an optimal value is computed using formula
+\eqn{sd(x)*n^(-1/3)}, which is smaller than the Silverman's rule-of-thumb
+bandwidth.}
+
+\item{fast.random}{Logical. If \code{TRUE}, use an opt-in vectorized
+stochastic path for the bootstrap ordinates. The default keeps the original
+random-number trajectory.}
 }
 \value{
 Returns an object of class \code{boodd}.
@@ -35,17 +36,25 @@ Returns an object of class \code{boodd}.
 Implements the Frequency Domain Bootstrap (FDB) for time series data.
 }
 \details{
-The input series \code{x} is assumed to be a sample from a real-valued, zero-mean,
-stationary time series. The \code{XI} argument consists of functions \eqn{\xi_i} used
-to define linear functionals of the spectral density, say
-\eqn{A(\xi,f)=\int\xi_i(\omega)f(\omega)d\omega}. The statistic estimates \eqn{T(f)=g(A(\xi,f))}.
-The spectral density is estimated by smoothing the periodogram of the series, with
-the smoothing kernel specified by \code{kernel} and the smoothing parameter
-\code{bandwidth}.
-The FDB consists in resampling periodogram ordinates standardized by the spectral density
-estimates to recompute the bootstrap values of the statistics of interest.
+The input series \code{x} is assumed to be a sample from a real-valued,
+zero-mean, stationary time series. The \code{XI} argument consists of
+functions \eqn{\xi_i} used to define linear functionals of the spectral
+density, say \eqn{A(\xi,f)=\int_0^\pi\xi_i(\omega)f(\omega)d\omega}. The
+statistic estimates \eqn{T(f)=g(A(\xi,f))}. The integrals are approximated
+by the Riemann sums
+\eqn{\frac{2\pi}{n}\sum_{j}\xi_i(\lambda_j)I_n(\lambda_j)} over the positive
+Fourier frequencies \eqn{\lambda_j=2\pi j/n}, \eqn{0<\lambda_j<\pi}, where
+\eqn{I_n} is the periodogram. Since
+\eqn{\gamma(h)=2\int_0^\pi\cos(h\omega)f(\omega)d\omega}, the choice
+\eqn{\xi_i(\omega)=\cos(h\omega)} gives half of the autocovariance of order
+\eqn{h}. The spectral density is estimated by smoothing the periodogram of
+the series, with the smoothing kernel specified by \code{kernel} and the
+smoothing parameter \code{bandwidth}. The FDB consists in resampling
+periodogram ordinates standardized by the spectral density estimates to
+recompute the bootstrap values of the statistics of interest.
 }
 \examples{
+
 set.seed(123)
 n <- 120
 x <- arima.sim(list(order=c(1,0,0),ar=0.7),n=n)
@@ -56,24 +65,27 @@ g <- function(x,y) {return(x/y)}
 # This gives an estimate for the autocorrelation of order 1
 boo = freqboot(x,XI,g,B,"normal")
 plot(boo)
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
-Hurvich, C. M. and Zeger, S. L. (1987). Frequency domain bootstrap
-methods for time series, Technical Report 87-115, Graduate School of Business
+Hurvich, C. M. and Zeger, S. L. (1987). Frequency domain bootstrap methods
+for time series, Technical Report 87-115, Graduate School of Business
 Administration, New York Univ.
 
 Bertail, P. and Dudek, A. (2021). Consistency of the Frequency Domain
-Bootstrap for differentiable functionals, \emph{Electron. J. Statist.}, \bold{15}, 1-36.
+Bootstrap for differentiable functionals, \emph{Electron. J. Statist.},
+\bold{15}, 1-36.
 
 Lahiri, S.N. (2003). \emph{Resampling Methods for Dependent Data}. Springer,
 New York.
 }
 \seealso{
-\code{\link{aidedboot}}, \code{\link{func_fdb}}, \code{\link{per_boo}},
-\code{\link{tft_boot}}.
+\code{\link{aidedboot}}, \code{\link{func_fdb}},
+\code{\link{per_boo}}, \code{\link{tft_boot}}.
 }
 \keyword{"Frequency}
 \keyword{"Spectral}

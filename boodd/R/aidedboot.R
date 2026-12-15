@@ -13,7 +13,7 @@
 #' Domain Bootstrap (FDB). The idea is to fit a sieve AR(p) model and to generate
 #' the corresponding bootstrapped time series (by resampling centered residuals) with 
 #' periodogram \eqn{I^{\ast}_{AR}}.
-#' Then the we estimate the quotient of the two 
+#' Then we estimate the quotient of the two 
 #' spectral densities \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}} and generate 
 #' bootstrap periodogram by multiplying \eqn{I^{\ast}_{AR}} by this quantity 
 #' \eqn{q(\omega)=\frac{f(\omega)}{f_{AR}(\omega)}}.
@@ -28,7 +28,7 @@
 #' @param kernel A character string specifying the smoothing kernel. The possible choices are: 
 #' \code{"normal"}, \code{"box"} and \code{"epanechnikov"}.
 #' @param bandwidth The kernel bandwidth smoothing parameter. If missing, the bandwidth 
-#' is automaticly computed by \code{\link{bandw1}}.
+#' is automatically computed by \code{\link{bandw1}}.
 #' @details 
 #' The idea underlying the Aided Frequency Bootstrap is
 #' importance sampling. It was introduced by Kreiss and Paparoditis (2003) and
@@ -36,6 +36,12 @@
 #' periodogram in the bootstrap world. Kreiss and Paparoditis (2003)
 #' considered a spectral density which is easy to estimate (typically based on
 #' a sieve AR representation of the time series), say \eqn{f_{AR}(\omega)}.
+#' The integrals are approximated by the Riemann sums
+#' \eqn{\frac{2\pi}{n}\sum_{j}\xi_i(\lambda_j)I_n(\lambda_j)} over the positive
+#' Fourier frequencies \eqn{\lambda_j=2\pi j/n}, \eqn{0<\lambda_j<\pi}, where \eqn{I_n}
+#' is the periodogram. Since \eqn{\gamma(h)=2\int_0^\pi\cos(h\omega)f(\omega)d\omega},
+#' the choice \eqn{\xi_i(\omega)=\cos(h\omega)} gives half of the autocovariance
+#' of order \eqn{h}.
 #' The argument \code{x} is supposed to be a sample of a real valued zero-mean
 #' stationary time series.
 #'
@@ -65,7 +71,7 @@
 #' @return \code{aidedboot} returns an object of class \code{boodd} 
 #' (see \link{class.boodd}).
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek)- submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #'
 #' Kreiss, J.-P. and Paparoditis, E. (2003). Autoregressive aided
 #' periodogram bootstrap for time series. \emph{Ann. Stat.} \bold{31} 1923--1955.
@@ -85,6 +91,10 @@
 #' plot(boo)
 ##
 aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
+  # Check the arguments
+  .boodd_check_data(x)
+  .boodd_check_func(g,"g")
+  .boodd_check_count(B)
   n <- length(x)
   p <- length(XI)
   # Check the arguments
@@ -97,10 +107,10 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
     stop("g must be a numeric function with as many arguments as the length of XI (",p,")")
   }
   y <- do.call(g,as.list(rep(1,p)))
-  if (!is.vector(y)) {
+  if (!is.vector(y) || is.list(y)) {
     stop("Function 'g' must return a vector")
   }
-  if (missing(bandwidth)) {h <- bandw1(x)}
+  if (missing(bandwidth)) {h <- bandw1(x)} else {h <- bandwidth}
   if (is.null(order)) {
     #ln <- floor(n^0.25/sqrt(log(n)))
     ln <- floor(4*(n/log(n))^0.25)
@@ -119,7 +129,6 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
   n0 <- length(specs)
   P0 <- sum(x)^2/(2*pi*n)
   I_n <- c(rev(specs),P0,specs)
-  ljn <- c(-rev(freqs),0,freqs)
   
   # Precompute the \xi_i(\lambda_{jn})
   xiljn <- matrix(nrow=p,ncol=n0)
@@ -129,11 +138,17 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
   
   # Precompute the smoothing coefficients
   smc <- smoothingCoefficients(n,h,kernel)
+  smc_windows <- lapply(seq_len(n0), function(i) {
+    smc[(n0-i+1):(3*n0-i+1)]
+  })
   
   # Initial statistic
+  # Riemann sum (2*pi/n) * sum_j xi(lambda_j) I_n(lambda_j) approximating
+  # A(xi,f) = int_0^pi xi(w) f(w) dw (it was the mean of the terms before,
+  # i.e. the integral divided by pi)
   V <- numeric(p)
   for (i in 1:p) {
-    V[i] <- mean(xiljn[i,]*specs)
+    V[i] <- (2*pi/n)*sum(xiljn[i,]*specs)
   }
   y <- do.call(g,as.list(V))
   len <- length(y)
@@ -144,6 +159,14 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
   fit <- arima(x, order=c(ln,0,0))
   coeffs <- coef(fit)
   psi <- coeffs[1:ln]
+  J <- 1:ln
+  ar_transfer <- numeric(n0)
+  for (i in 1:n0) {
+    f <- freqs[i]
+    eijf <- complex(modulus=1,argument=-f*J)
+    ar_transfer[i] <- Mod(1-sum(psi*eijf))^(-2)
+  }
+  ar_transfer0 <- Mod(1-sum(psi))^(-2)
   eps_hat <- residuals(fit)
   # Remove the first ln values and center on the mean
   eps_hat <- eps_hat[-(1:ln)]
@@ -167,28 +190,22 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
     
     # Compute \hat{f} for the Fourier frequencies
     sigma2 <- sum(eps_star^2)/(n-ln)
-    fhat <- numeric(n0)
-    J <- 1:ln
-    for (i in 1:n0) {
-      f <- freqs[i]
-      eijf <- complex(modulus=1,argument=-f*J)
-      fhat[i] <- Mod(1-sum(psi*eijf))^(-2)*sigma2/(2*pi)
-    }
+    fhat <- ar_transfer*sigma2/(2*pi)
     # Complete fhat by symmetry
-    fhat0 <- Mod(1-sum(psi))^(-2)*sigma2/(2*pi)
+    fhat0 <- ar_transfer0*sigma2/(2*pi)
     fhat <- c(rev(fhat),fhat0,fhat)
     
     # Compute \hat{q} for the Fourier frequencies
     QIf <- I_n/fhat
     qhat <- numeric(n0)
     for (i in 1:n0) {
-      K <- smc[(n0-i+1):(3*n0-i+1)]
-      qhat[i] <- 2*pi*mean(K*QIf)/h
+      K <- smc_windows[[i]]
+      qhat[i] <- 2*pi*mean.default(K*QIf)/h
     }
     I_star <- I_star_tilde*qhat
     V <- numeric(p)
     for (i in 1:p) {
-      V[i] <- mean(xiljn[i,]*I_star)
+      V[i] <- (2*pi/n)*sum(xiljn[i,]*I_star)
     }
     res[j,] <- do.call(g,as.list(V))
   }

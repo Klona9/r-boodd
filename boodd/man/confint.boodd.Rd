@@ -16,49 +16,63 @@
 \arguments{
 \item{object}{An object of class \code{boodd}.}
 
-\item{parm}{Not used. Included for consistency with the generic \code{confint()} function.}
+\item{parm}{Not used. Included for consistency with the generic
+\code{confint()} function.}
 
 \item{level}{Confidence level. Default is \code{0.95}.}
 
-\item{method}{Method used to build the confidence interval.
-Choices include:
-* \code{perc} - percentile,
-* \code{bperc} - basic percentile,
-* \code{aboot} - asymptotic bootstrap,
-* \code{tboot} - bootstrap-t,
-* \code{tsymboot} - symmetric bootstrap-t,
-*  \code{all} - all the previous methods.
-Default is \code{perc}.}
+\item{method}{Method used to build the confidence interval. Choices include:
+* \code{perc} - percentile, \eqn{[q_{\alpha/2}, q_{1-\alpha/2}]}, where
+\eqn{q_p} is the \eqn{p}-quantile of the bootstrap distribution (the
+\code{"perc"} interval of \code{boot::boot.ci}), * \code{bperc} - basic
+percentile, \eqn{[2T_n - q_{1-\alpha/2}, 2T_n - q_{\alpha/2}]}, where
+\eqn{T_n} is the original statistic (the \code{"basic"} interval of
+\code{boot::boot.ci}), * \code{aboot} - asymptotic bootstrap, * \code{tboot}
+- bootstrap-t, * \code{tsymboot} - symmetric bootstrap-t, \eqn{T_n \pm \hat
+q_{1-\alpha}\hat\sigma_n}, where \eqn{\hat q_{1-\alpha}} is the
+\eqn{(1-\alpha)}-quantile of the absolute bootstrap pivot
+\eqn{|T_n^*-T_n|/\hat\sigma_n^*}, * \code{all} - all the previous methods.
+Several methods can be given, e.g. \code{c("perc", "bperc")}; a list of
+intervals, one per method, is then returned (as for \code{"all"}). Default
+is \code{perc}.}
 
-\item{recenter}{Logical. If \code{TRUE} it centers the intervals around
-the mean value of the bootstrap samples. Relevant only for
-\code{tboot} or \code{tsymboot} methods. By default it equals \code{FALSE}
-unless the attribute kind of object \code{boodd} is \code{block}.}
+\item{recenter}{Logical. If \code{TRUE} it centers the intervals around the
+mean value of the bootstrap samples. Relevant only for \code{tboot} or
+\code{tsymboot} methods. By default it equals \code{FALSE} unless the
+attribute kind of object \code{boodd} is \code{block}.}
 
-\item{...}{Optional additional arguments.#' @details
-This function provides confidence intervals using several methods, see
-Efron and Tibshirani (1993), Bertail and Dudek (2025) for description.
-The \code{tboot}
-and \code{tsymboot} methods require the function to which the bootstrap
-method is applied to return an even number of values corresponding to
-parameter estimates (first \eqn{k} columns for the parameter of size \eqn{k}) and their variances
-(columns \eqn{(k+1)} to \eqn{2k}).}
+\item{...}{Optional additional arguments.}
 }
 \value{
 If the \code{method} argument is not \code{all}, the function
 \code{confint.boodd} returns a two-column matrix representing the lower and
 upper bounds of the interval. Each row of the matrix corresponds to the
 variable to which the interval applies. The default value of the
-\code{method} argument is \code{perc}. If the \code{method} argument is \code{all},
-the function \code{confint.boodd} returns a list with the confidence
-intervals for all supported methods.
+\code{method} argument is \code{perc}. If the \code{method} argument is
+\code{all}, the function \code{confint.boodd} returns a list with the
+confidence intervals for all supported methods.
 }
 \description{
 Calculates confidence intervals for an object of class \code{boodd} returned
-by bootstrap functions such as \code{\link{boots}}, \code{\link{bootsemi}}, \code{\link{blockboot}},
-\code{\link{regenboot}}, etc.
+by bootstrap functions such as \code{\link{boots}}, \code{\link{bootsemi}},
+\code{\link{blockboot}}, \code{\link{regenboot}}, etc.
+}
+\details{
+This function provides confidence intervals using several methods, see Efron
+and Tibshirani (1993), Bertail and Dudek (2025) for description. The
+\code{tboot} and \code{tsymboot} methods require the function to which the
+bootstrap method is applied to return an even number of values corresponding
+to parameter estimates (first \eqn{k} columns for the parameter of size
+\eqn{k}) and their variances (columns \eqn{(k+1)} to \eqn{2k}). Subsampling
+results, i.e. objects returned by \code{\link{boots}} with \code{replace =
+FALSE} or by \code{\link{blockboot}} with \code{replace = FALSE} (they carry
+the attribute \code{subsampling = TRUE}), are not accepted: the subsampling
+distribution must first be rescaled by the rate of convergence of the
+statistic. Use \code{\link{rate_sub}} or \code{\link{rate_block_sub}}, which
+return a rescaled distribution to which \code{confint} can be applied.
 }
 \examples{
+
 B <- 299
 x <- round(rnorm(15),3)
 boo1 <- boots(x,mean,B)
@@ -70,13 +84,15 @@ mv <- function(data) {c(mean(data),var(data)/length(data))} # compute both mean 
 boo2 <- boots(x,mv,B)
 # Compute both percentile and t-percentile confidence intervals when variance is bootstrapped
 confint(boo2,method="all")
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
-Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
-Bootstrap}, Chapman and Hall.
+Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the Bootstrap},
+Chapman and Hall.
 }
 \seealso{
 \code{\link{plot.boodd}},\code{\link{summary.boodd}}.

@@ -12,7 +12,11 @@ blockboot(
   method = c("movingblock", "nonoverlapping", "circular", "stationary"),
   moon = NULL,
   replace = "TRUE",
-  ...
+  ...,
+  fast.random = FALSE,
+  parallel = c("no", "multicore", "snow"),
+  ncpus = getOption("boodd.ncpus", 1L),
+  cl = NULL
 )
 }
 \arguments{
@@ -24,52 +28,82 @@ blockboot(
 
 \item{length.block}{A positive integer; the length of the blocks.}
 
-\item{method}{The block bootstrap method. The possible values of the \code{method} argument are:
-\code{"movingblock"}, \code{"nonoverlapping"},
+\item{method}{The block bootstrap method. The possible values of the \code{method} argument are: 
+ \code{"movingblock"}, \code{"nonoverlapping"},
 \code{"circular"} or \code{"stationary"}.
 If it is not specified, the default method is \emph{"movingblock"}.
 Method names may be abbreviated.}
 
 \item{moon}{Integer or \code{NULL}. When \code{moon = NULL} (default), \code{blockboot}
-performs a regular block bootstrap without subsampling.
-If \code{moon} is equal to some integer value,
-the function creates block bootstrap samples of size \code{moon}, drawing blocks of
-length \code{length.block}.
-Ensure that \code{moon} is less than
-\code{n - 5}, where \code{n} is the size of the data.}
+performs a regular block bootstrap without subsampling. 
+           If \code{moon} is equal to some integer value, 
+           the function creates block bootstrap samples of size \code{moon}, drawing blocks of 
+           length \code{length.block}. 
+           Ensure that \code{moon} is less than 
+           \code{n - 5}, where \code{n} is the size of the data.}
 
-\item{replace}{Logical. If \code{replace = TRUE} (default), the function performs block
-bootstrap with replacement. If \code{replace = FALSE}, it performs Block Bootstrap
+\item{replace}{Logical. If \code{replace = TRUE} (default), the function performs block 
+bootstrap with replacement. If \code{replace = FALSE}, it performs Block Bootstrap 
 Subsampling without replacement. In this case \code{moon} should be specified.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
+
+\item{fast.random}{Logical. Default is \code{FALSE}. If \code{TRUE}, uses a
+native random block-fill path for selected numeric bootstrap methods. This
+is an explicit opt-in because it changes the fixed-seed random trajectory.}
+
+\item{parallel}{A character string; the type of parallel computation used to
+evaluate \code{func} on the bootstrap samples: \code{"no"} (default, sequential),
+\code{"multicore"} (forked processes) or \code{"snow"} (a socket cluster).
+\code{"snow"} works on all platforms; on Windows \code{"multicore"} is replaced
+by \code{"snow"}. See Details.}
+
+\item{ncpus}{A positive integer; the number of processes used in parallel
+computation. Default is \code{getOption("boodd.ncpus", 1L)}.}
+
+\item{cl}{An optional cluster created by \code{\link[parallel]{makeCluster}}, used
+when \code{parallel = "snow"}. If \code{NULL}, a cluster of \code{ncpus} local
+processes is created for the duration of the call.}
 }
 \value{
-An object of class \code{boodd}.
+An object of class \code{boodd}. When \code{replace = FALSE} (block subsampling),
+the object carries the attribute \code{subsampling = TRUE} and
+\code{\link{confint.boodd}} cannot be applied to it, because the subsampling
+distribution must first be rescaled by the rate of convergence (see
+\code{\link{rate_block_sub}}).
 }
 \description{
 The function applies block bootstrap methods to a time series.
 
 This function allows the following block bootstrap methods to be
-used: the Moving Block Bootstrap (Kunsch (1989), Liu and Singh (1992)),
+used: the Moving Block Bootstrap (Künsch (1989), Liu and Singh (1992)),
 the Nonoverlapping Block Bootstrap (Carlstein (1986)), the Circular
 Block Bootstrap (Politis and Romano (1992)), and the Stationary Bootstrap
 (Politis and Romano (1994)).
 }
 \details{
 Nonoverlapping Block Bootstrap (NBB) consists in cutting the original time
-series into nonoverlapping blocks of fixed length \code{length.block} and in
-resampling these blocks to reconstruct a
+series into nonoverlapping blocks of fixed length \code{length.block} and in 
+resampling these blocks to reconstruct a 
 bootstrap time series.
-Moving Block Bootstrap (MBB) consists in drawing independently overlapping blocks
-of fixed size \code{length.block} to reconstruct a bootstrap time series of
+Moving Block Bootstrap (MBB) consists in drawing independently overlapping blocks 
+of fixed size \code{length.block} to reconstruct a bootstrap time series of 
 length of the original process.
-Circular Block Bootstrap (CBB) consists in wrapping the data on a circle and to
-create the corresponding overlapping blocks, so that each value of the time series
-appears globally the same number of times in all the blocks. This generally reduce the
-bias of the bootstrap distribution.
-Stationary Bootstrap (SB) is based on blocks with random length, which ensure that
+Circular Block Bootstrap (CBB) consists in wrapping the data on a circle and to 
+create the corresponding overlapping blocks, so that each value of the time series 
+appears globally the same number of times in all the blocks. This generally reduces the 
+bias of the bootstrap distribution. 
+Stationary Bootstrap (SB) is based on blocks with random length, which ensure that 
 the bootstrap sample is stationary.
+
+With \code{parallel = "multicore"} or \code{"snow"}, the evaluations of
+\code{func} are distributed over \code{ncpus} processes. The bootstrap samples
+are still generated in the main R session, so for a given seed the result is the
+same as with \code{parallel = "no"}, whatever the number of processes (provided
+\code{func} does not itself use random numbers). Parallel computation is
+worthwhile only when \code{func} is expensive to evaluate. With \code{"snow"},
+the packages and global objects needed by \code{func} must be available in the
+worker processes; see the Details of \code{\link{boots}}.
 }
 \examples{
 B <- 999
@@ -82,8 +116,8 @@ plot(boo1,main="MBB", nclass=30)
 confint(boo1, method="all")
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 
 Carlstein E. (1986). The use of subseries methods for
 estimating the variance of a general statistic from a stationary time series.
@@ -110,7 +144,7 @@ Series in Probab. Math. Statist. Wiley, New York, pp 263-270.
 \code{\link{plot.boodd}},
 \code{\link{confint.boodd}},
 \code{\link{fieldboot}},
-\code{\link{jackVarBlock}}}.
+\code{\link{jack_var_block}}}.
 }
 \keyword{"Bootstrap"}
 \keyword{"Moving}

@@ -1,12 +1,12 @@
 ##
 # ------------------------------------------------------------------------
 #
-#  "genMM1(n,lambda,mu)" -- Queuing system 
+#  "gen_mm1(n,lambda,mu)" -- Queuing system 
 #
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases genMM1
+#' @aliases gen_mm1
 #' @title Generate an M/M/1 Queue Process
 #' @description Simulates an M/M/1 queue process.
 #'  The M/M/1 queue is a single-server queue with Poisson arrivals and 
@@ -27,28 +27,41 @@
 #' @return A numeric vector of length \code{n+1}, representing the waiting time of 
 #' customer \eqn{i} arriving at time \eqn{T_i}.
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted. 
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted. 
 #' 
 #' Asmussen, S. (1987). \emph{Applied Probability and Queues}. Springer N.Y. 
-#' @seealso  \code{\link{genETARCH}}, \code{\link{zi_inar_process}}.
+#' @seealso  \code{\link{gen_etarch}}, \code{\link{zi_inar_process}}.
 #' @keywords "Queueing system"
 #' @export
 #' @examples 
-#' queue = genMM1(100,1,2) 
+#' queue = gen_mm1(100,1,2) 
 #' plot(queue, type="l")
 #' 
 ##
-genMM1<-function(n,lambda,mu,out=NULL)
+gen_mm1<-function(n,lambda,mu,out=NULL)
 {
-  X=matrix(0,n+1,1)
   n2=floor(n/2)+1
-  X[1]=0;
   U=-log(runif(n))/mu
   DT=-log(runif(n))/lambda
-  for (i in 1:n)
-  {
-    X[i+1]=max(0,(X[i]+U[i]-DT[i]))
-    if (is.null(out)==FALSE) {if (i==n2) X[n2+1]=out}
+  if (is.loaded("boodd_genmm1_path")) {
+    X <- .Call("boodd_genmm1_path", U, DT,
+               if (is.null(out)) NULL else as.numeric(out),
+               as.integer(n2), PACKAGE="boodd")
+  } else {
+    X=matrix(0,n+1,1)
+    X[1]=0;
+    if (is.null(out)) {
+      for (i in 1:n)
+      {
+        X[i+1]=max(0,(X[i]+U[i]-DT[i]))
+      }
+    } else {
+      for (i in 1:n)
+      {
+        X[i+1]=max(0,(X[i]+U[i]-DT[i]))
+        if (i==n2) X[n2+1]=out
+      }
+    }
   }
   return(X)
 }
@@ -56,12 +69,12 @@ genMM1<-function(n,lambda,mu,out=NULL)
 ##
 # ------------------------------------------------------------------------
 #
-#  "genETARCH(n,alpha1,alpha2,beta)" -- ETAR-ARCH -model
+#  "gen_etarch(n,alpha1,alpha2,beta)" -- ETAR-ARCH -model
 #
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases genETARCH
+#' @aliases gen_etarch
 #' @title Generate an Exponential TAR-ARCH Process
 #' @description Simulates an Exponential Threshold Autoregressive (ETAR)-ARCH process.
 #' @param n An integer value; the length of the process to simulate.
@@ -76,24 +89,29 @@ genMM1<-function(n,lambda,mu,out=NULL)
 #' @return  A numeric vector of length \code{n+1}, containing the simulated values 
 #' of the ETAR-ARCH process.
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek)  - submitted. 
-#' @seealso \code{\link{genMM1}}, \code{\link{zi_inar_process}}.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted. 
+#' @seealso \code{\link{gen_mm1}}, \code{\link{zi_inar_process}}.
 #' @keywords "Thresholds models" "Conditional heteroscedasticity"
 #' @export
 #' @examples 
-#' etarch = genETARCH(100,0.3,0.8,0.5) 
+#' etarch = gen_etarch(100,0.3,0.8,0.5) 
 #' plot(etarch, type="l")
 #' 
 ##
-genETARCH<-function(n,alpha1,alpha2,beta)
+gen_etarch<-function(n,alpha1,alpha2,beta)
 {
   #alpha1 should be small #alpha+alpha2 can be bigger  than 1
   #beta is positive
-  X=matrix(0,n+1,1)
-  X[1]=0
   Z=rnorm(n)
-  for (i in 1:n)
-  {    X[i+1]=(alpha1+alpha2*exp(-X[i]^2))*X[i]+(1+beta*X[i]^2)^0.5*Z[i]}
+  if (is.loaded("boodd_genetarch_path")) {
+    X <- .Call("boodd_genetarch_path", Z, as.numeric(alpha1),
+               as.numeric(alpha2), as.numeric(beta), PACKAGE="boodd")
+  } else {
+    X=matrix(0,n+1,1)
+    X[1]=0
+    for (i in 1:n)
+    {    X[i+1]=(alpha1+alpha2*exp(-X[i]^2))*X[i]+(1+beta*X[i]^2)^0.5*Z[i]}
+  }
   return(X)
 }
 
@@ -126,25 +144,25 @@ genETARCH<-function(n,alpha1,alpha2,beta)
 #'   is an i.i.d. non-negative and integer valued sequence of random variables.
 #'    
 #'    Let \eqn{V} be a non-negative discrete random variable with parameters 
-#'    \eqn{p2} and \eqn{\lambda}. We said that \eqn{V} follows a zero-inflated 
+#'    \eqn{p2} and \eqn{\lambda}. We say that \eqn{V} follows a zero-inflated 
 #'    distribution and we denote it by \eqn{V\sim ZI(p2,\lambda)}, if it can be expressed as 
 #' \deqn{V=BU,\qquad \text{with }\qquad B \perp U,}
 #' where \eqn{B} has Bernoulli distribution with mean \eqn{1-p2}, 
 #' for \eqn{p2\in[0,1)} 
 #' and \eqn{U} is a non-negative discrete valued random
 #'  variable with finite variance and parameter vector \eqn{\lambda}. 
-#'  We consider the zero-inflated Poisson distribution (ZI-INAR(\eqn{p}))), 
+#'  We consider the zero-inflated Poisson distribution (ZI-INAR(\eqn{p})), 
 #'  when \eqn{U} has Poisson distribution with mean \eqn{\lambda}.
 #' @return  A numeric vector of length \code{n}.
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #' 
 #' Bertail, P., Medina-Garay, A., De Lima-Medina, F. and Jales, I. (2024). A
 #' maximum likelihood and regenerative bootstrap approach for estimation and
-#' forecasting of inar (p) processes with zero-inated innovations. \emph{Statistics},
+#' forecasting of inar (p) processes with zero-inflated innovations. \emph{Statistics},
 #'  \bold{58}, 336-363.
 #'  
-#' @seealso \code{\link{regenboot}}, \code{\link{genETARCH}}, \code{\link{genMM1}}.
+#' @seealso \code{\link{regenboot}}, \code{\link{gen_etarch}}, \code{\link{gen_mm1}}.
 #' @keywords "ZI-INAR process generation" "Integer autoregressive process" "Zero-inflated"
 #' @export
 #' @examples 
@@ -165,14 +183,8 @@ zi_inar_process <- function(n, p, alpha, Y = 1, p2, lamb){
   U = rpois(n = n, lambda = lamb)
   B = rbinom(n, 1, 1-p2)
   V = U*B
-  Z = rep(0,n)
-  for (i in seq(1:n)){
-    temp=0
-    for (idx in seq(1:p)){
-      thin_oper <- sum(rbinom(idx, 1, alpha[idx])) 
-      temp = temp + thin_oper
-    }
-    Z[i]=temp}  
+  probs <- rep(alpha[seq_len(p)], times = seq_len(p))
+  Z <- rowSums(matrix(rbinom(n * length(probs), 1, rep(probs, n)),
+                      nrow = n, byrow = TRUE))
   res <- V + Z
   return(res)}
-

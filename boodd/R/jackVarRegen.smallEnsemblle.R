@@ -1,52 +1,51 @@
 ## 
 # ------------------------------------------------------------------------
 # 
-# "jackVarRegen.smallEnsemble(x,func,small,...)" --
+# "jack_var_regen_small_ensemble(x,func,small,...)" --
 # 
 # Regenerative jackknife estimator of the variance of function
 # 'func' for homogeneous Markov chains.
 # 
 # ------------------------------------------------------------------------
 ##
-#' @aliases jackVarRegen.smallEnsemble
-#' @title Jackknife Variance Estimation for General Harris Markov Chains
-#' @description Estimates the jackknife variance of a function applied to
-#'  general Harris Markov chains using a regenerative approach and a 
-#'  \code{smallEnsemble} object.
-#' @param x A vector or matrix representing the data from a general Harris Markov 
-#' chain.
+#' Jackknife Variance Estimation for General Harris Markov Chains
+#' 
+#' Estimates the jackknife variance of a function applied to general Harris
+#' Markov chains using a regenerative approach and a \code{small_ensemble}
+#' object.
+#' 
+#' The function uses a regenerative approach to estimate the jackknife variance
+#' for functions applied to general Harris Markov chains. It relies on a
+#' \code{small_ensemble} object to define the regenerative structure of the
+#' data. It segments the chain using an estimated Nummelin splitting trick to
+#' create almost independent blocks. The function \code{func}, having output
+#' size equal to \emph{p}, is applied to the data with each approximate
+#' regenerative block removed in turn to finally compute an empirical variance
+#' of the obtained values.
+#' 
+#' @param x A vector or matrix representing the data from a general Harris
+#' Markov chain.
 #' @param func The function to apply to each sample.
-#' @param small An object of class \code{\link{smallEnsemble}}. It can be
-#' created optimally using \code{\link{findBestEpsilon}}.
+#' @param small An object of class \code{\link{small_ensemble}}. It can be
+#' created optimally using \code{\link{find_best_epsilon}}.
 #' @param ... Optional additional arguments for the \code{func} function.
-#' @details 	The function uses a regenerative approach to estimate the 
-#' jackknife variance for functions applied to general Harris Markov chains. 
-#' It relies on a \code{smallEnsemble}  object to define the regenerative structure 
-#' of the data. It segments the chain using an estimated Nummelin splitting trick 
-#' to create almost independent blocks. The function \code{func}, having output size equal to \emph{p}, 
-#'  is applied to the data with each approximate regenerative block removed 
-#'  in turn to finally compute an empirical
-#' variance of the obtained values.
-#' @return Returns a scalar or a covariance matrix, depending on whether the function \code{func} 
-#' is univariate or multivariate. For a function returning a vector of length 
-#' \emph{p}, the output will be a covariance matrix of size \emph{p x p}.
+#' @return Returns a scalar or a covariance matrix, depending on whether the
+#' function \code{func} is univariate or multivariate. For a function returning
+#' a vector of length \emph{p}, the output will be a covariance matrix of size
+#' \emph{p x p}.
+#' @seealso \code{\link{jack_var}}, \code{\link{jack_func}},
+#' \code{\link{regenboot}}, \code{\link{jack_func_regen}},
+#' \code{\link{jack_func_block}}, \code{\link{jack_var_regen}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
 #' 
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
-#' 
-#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series. 
+#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series.
 #' \emph{J. Roy. Statist. Soc., Ser. B}, \bold{11}, 68-84.
-#' 
-#' @seealso \code{\link{jackVar}}, 
-#' \code{\link{jackFunc}},
-#' \code{\link{regenboot}},
-#' \code{\link{jackFuncRegen}}, 
-#' \code{\link{jackFuncBlock}},
-#' \code{\link{jackVarRegen}}.
-#' @keywords Jackknife "Variance estimation" "Regenerative processes" "Harris Markov chains"
-#' @export
+#' @keywords "Harris "Regenerative "Variance Jackknife Markov chains" estimation" processes"
 #' @examples
-#' \dontrun{
+#' 
+#' \donttest{
 #' B=10
 #' bb=0*(1:B)
 #' cc=0*(1:B)
@@ -55,13 +54,18 @@
 #'   ts=arima.sim(list(ar=0.4),200)
 #'    vv=function(ts){as.numeric(var(ts))}
 #'    bb[i]=mean(ts)
-#'    cc[i]=jackVarRegen.smallEnsemble(ts,mean, small= findBestEpsilon(ts))}
+#'    cc[i]=jack_var_regen_small_ensemble(ts,mean, small= find_best_epsilon(ts))}
 #' var(bb)  
 #' mean(cc) 
 #' # Monte Carlo simulations
 #' mean(dd) 
 #' }
-jackVarRegen.smallEnsemble <- function(x,func,small,...) {
+#' 
+#' @export
+jack_var_regen_small_ensemble <- function(x,func,small,...) {
+  # Check the arguments
+  .boodd_check_data(x)
+  .boodd_check_func(func)
   if (class(small)[1] != "smallEnsemble") {
     stop("expecting an object of class 'smallEnsemble'.")
   }
@@ -69,7 +73,7 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   #func <- match.fun(func)
 
   Tn <- func(x,...)
-  if (!is.vector(Tn)) {
+  if (!is.vector(Tn) || is.list(Tn)) {
     stop("Function 'func' must return a vector")
   }
   n <- length(x)
@@ -99,14 +103,14 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
   }
   nbTn <- nb*Tn
   if (nb>0){
-    data <- cbind(1:n,blocknums)
     # S: start index of block - L: block length
     S <- numeric(nb)
     L <- numeric(nb)
+    block_indices <- split(seq_along(blocknums), blocknums)
     for (i in 1:nb) {
-      aux <- subset(data,data[,2]==i,1)
-      S[i] <- aux[1]
-      L[i] <- nrow(aux)
+      idx <- block_indices[[as.character(i)]]
+      S[i] <- idx[1]
+      L[i] <- length(idx)
     }
     
     J <- matrix(nrow=nb,ncol=p)
@@ -132,6 +136,6 @@ jackVarRegen.smallEnsemble <- function(x,func,small,...) {
     if (p == 1) {V <- as.vector(V)}
     return(V)}
   else{
-    print("There is no regenerative blocks, the variance is 0")
+    message("There is no regenerative blocks, the variance is 0")
     return(0)}
 }

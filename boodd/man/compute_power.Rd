@@ -7,10 +7,10 @@
 compute_power(null_dist, alt_dist, alpha)
 }
 \arguments{
-\item{null_dist}{A numeric vector representing the distribution under the
+\item{null_dist}{A numeric vector representing the distribution under the 
 null hypothesis.}
 
-\item{alt_dist}{A numeric vector representing the distribution under an
+\item{alt_dist}{A numeric vector representing the distribution under an 
 alternative hypothesis.}
 
 \item{alpha}{A numeric value in \eqn{(0,1)}; type I error rate of the test.}
@@ -19,13 +19,13 @@ alternative hypothesis.}
 A numeric value estimating the power of the test.
 }
 \description{
-This function computes the power of a statistical test given
-the distributions under the null and alternative hypotheses for a specified
+This function computes the power of a statistical test given 
+the distributions under the null and alternative hypotheses for a specified 
 significance level.
 }
 \details{
-The function calculates the proportion of values of the alternative
-distribution that falls into the critical region determined by the distribution
+The function calculates the proportion of values of the alternative 
+distribution that fall into the critical region determined by the distribution 
 under the null for an error rate \code{alpha}.
 }
 \examples{
@@ -39,15 +39,15 @@ test_power <- compute_power(null_dist, alt_dist, alpha)
 print(test_power)
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 
-Beran, R. (1986). Simulated Power Functions. \emph{The Annals of Statistics}, \bold{14},
+Beran, R. (1986). Simulated Power Functions. \emph{The Annals of Statistics}, \bold{14}, 
 151-173.
 }
 \seealso{
 \code{\link{pkc}}, \code{\link{bootglm}}, \code{\link{bootsemi}}.
 }
-\keyword{Bootstrap,}
+\keyword{Bootstrap}
 \keyword{Power.}
-\keyword{Test,}
+\keyword{Test}

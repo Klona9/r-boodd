@@ -1,13 +1,13 @@
-\name{seasonalMean, seasonalVar, seasonalACF }
-\alias{seasonalMean}
-\alias{seasonalVar}
-\alias{seasonalACF}
-\alias{seasonalMean.default}
-\alias{seasonalVar.default}
-\alias{seasonalACF.default}
-\alias{seasonalMean.ts}
-\alias{seasonalVar.ts}
-\alias{seasonalACF.ts}
+\name{seasonal_mean, seasonal_var, seasonal_acf }
+\alias{seasonal_mean}
+\alias{seasonal_var}
+\alias{seasonal_acf}
+\alias{seasonal_mean.default}
+\alias{seasonal_var.default}
+\alias{seasonal_acf.default}
+\alias{seasonal_mean.ts}
+\alias{seasonal_var.ts}
+\alias{seasonal_acf.ts}
 
 \title{Computes time domain characteristics of periodically correlated time series}
 
@@ -17,17 +17,17 @@
 }
 
 \usage{
-	seasonalMean(x,period,\dots)
-	seasonalVar(x,period,\dots)
-	seasonalACF(x,tau,period,\dots)
+	seasonal_mean(x,period,\dots)
+	seasonal_var(x,period,\dots)
+	seasonal_acf(x,tau,period,\dots)
 
-\method{seasonalMean}{default}(x,period,\dots)
-\method{seasonalVar}{default}(x,period,\dots)
-\method{seasonalACF}{default}(x,tau,period,\dots)
+\method{seasonal_mean}{default}(x,period,\dots)
+\method{seasonal_var}{default}(x,period,\dots)
+\method{seasonal_acf}{default}(x,tau,period,\dots)
 
-\method{seasonalMean}{ts}(x,period=frequency(x),\dots)
-\method{seasonalVar}{ts}(x,period=frequency(x),\dots)
-\method{seasonalACF}{ts}(x,tau,period=frequency(x),\dots)
+\method{seasonal_mean}{ts}(x,period=frequency(x),\dots)
+\method{seasonal_var}{ts}(x,period=frequency(x),\dots)
+\method{seasonal_acf}{ts}(x,tau,period=frequency(x),\dots)
 }
 
 \arguments{
@@ -38,17 +38,17 @@
 }
 
 \details{
-The functions \code{seasonalMean} and \code{seasonalVar} calculate
+The functions \code{seasonal_mean} and \code{seasonal_var} calculate
 estimates of the seasonal means and variances respectively. The function
-\code{seasonalACF} calculates an estimator of the autocovariance for the given
+\code{seasonal_acf} calculates an estimator of the autocovariance for the given
 lags.
 
 }
 
 \value{
-The \code{seasonalMean} and  \code{seasonalVar} functions return a vector of length \code{period}.
+The \code{seasonal_mean} and  \code{seasonal_var} functions return a vector of length \code{period}.
 
-\code{seasonalACF} returns either a vector of length \code{period} if a single
+\code{seasonal_acf} returns either a vector of length \code{period} if a single
 lag \code{tau} is specified, or a matrix with \code{length(tau)} rows and \code{period}
 columns if \code{tau} is a vector.
 }
@@ -56,25 +56,27 @@ columns if \code{tau} is a vector.
 
 \references{
 Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 
-Hurd, H.L., Miamee, A.G. (2007). \emph{Periodically Correlated Random Sequences: Spectral. Theory and Practice}. Wiley.
+Hurd, H.L., Miamee, A.G. (2007). \emph{Periodically Correlated Random Sequences: Spectral Theory and Practice}. Wiley.
 }
 
-\seealso{\code{\link{blockboot.seasonal}},
-\code{\link{meanCoeff}}, \code{\link{acfCoeff}},
+\seealso{\code{\link{blockboot_seasonal}},
+\code{\link{mean_coeff}}, \code{\link{acf_coeff}},
 \code{\link{embb}},
-\code{\link{embb.sample}},
+\code{\link{embb_sample}},
 \code{\link{bopt_circy}}.
 }
 
 \examples{
 # Means
-seasonalMean(nottem)  # The period is already in the time-series object nottem
+seasonal_mean(nottem)  # The period is already in the time-series object nottem
 # Variances
-seasonalVar(nottem)
+seasonal_var(nottem)
 # Autocovariances
-seasonalACF(nottem,c(0,1))
+seasonal_acf(nottem,c(0,1))
 }
 
-\keyword{Seasonal means, Seasonal variances, Seasonal autocovariances}
+\keyword{Seasonal means}
+\keyword{Seasonal variances}
+\keyword{Seasonal autocovariances}

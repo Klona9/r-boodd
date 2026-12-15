@@ -2,65 +2,76 @@
 ##
 # ------------------------------------------------------------------------
 #
-# "field.sub(arr,func,length.block,...)" --
+# "field_sub(arr,func,length.block,...)" --
 #
 # subsampling of discrete multidimensional random fields.
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases field.sub
-#' @title Subsampling of Random Fields
-#' @description Performs subsampling of a multidimensional array representing a
-#' random field on a lattice. 
-#' This function applies a specified function to each subsample.
-#' @param arr A multidimensional real-valued array; it represents a random field on a grid of dimension
-#' equals to dimension of the \code{arr}. 
-#' @param func A function applied to each subsample. 
-#' The function should accept the subsample as input and return a vector.
-#' @param length.block An integer or vector of integers; it specified the block lengths for subsampling.
-#'  If a scalar is provided, the same block length is used for all dimensions
-#' @param ... An optional additional arguments for the \code{func} function.
-#' @details 
-#' The \code{field.sub} function is designed for subsampling a multidimensional array. 
-#' The \code{length.block} argument defines the size of each subsample. If \code{length.block} 
-#' is a scalar, 
-#' it applies uniformly across all dimensions of the array. Otherwise, it must 
-#' be a vector with a length equal to the number of dimensions in \code{arr}. 
-#' The function \code{func} is applied to each subsample, 
-#' and the results are returned in a matrix or vector, depending on the output of \code{func}.
-#' @return Returns a matrix or vector, depending on the output of the \code{func} 
-#' function. Each row in the matrix 
-#' corresponds to the result of applying \code{func} to a subsample.
-#' Since it is not a \code{boodd} object, one cannot apply, for example, 
-#' the \code{confint} function to construct a confidence intervals (which depends on the rate of 
-#' convergence of the statistic of interest), see example below.
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Subsampling of Random Fields
 #' 
-#' Politis, D.N. Romano, J.P. Wolf, M.  (1999). \emph{Subsampling}, Springer, New York.
+#' Performs subsampling of a multidimensional array representing a random field
+#' on a lattice. This function applies a specified function to each subsample.
 #' 
-#' @seealso \code{\link{fieldboot}}, \code{\link{fieldbootP}}, \code{\link{blockboot}}, \code{\link{jackVarField}}. 
-#' @keywords Bootstrap, Random fields, Subsampling.
-#' @export
-#' @examples 
-#' \dontrun{
+#' The \code{field_sub} function is designed for subsampling a multidimensional
+#' array. The \code{length.block} argument defines the size of each subsample.
+#' If \code{length.block} is a scalar, it applies uniformly across all
+#' dimensions of the array. Otherwise, it must be a vector with a length equal
+#' to the number of dimensions in \code{arr}. The function \code{func} is
+#' applied to each subsample, and the results are returned in a matrix or
+#' vector, depending on the output of \code{func}.
+#' 
+#' @param arr A multidimensional real-valued array; it represents a random
+#' field on a grid of dimension equal to dimension of the \code{arr}.
+#' @param func A function applied to each subsample. The function should accept
+#' the subsample as input and return a vector.
+#' @param length.block An integer or vector of integers; it specifies the block
+#' lengths for subsampling. If a scalar is provided, the same block length is
+#' used for all dimensions
+#' @param ... Optional additional arguments for the \code{func} function.
+#' @return An object of class \code{boodd} (see \code{\link{class.boodd}}) with
+#' components \code{s}, the values of \code{func} on the subsamples (blocks) (a
+#' vector, or a matrix with one column per component of \code{func}), and
+#' \code{Tn}, the value of \code{func} on the whole data. The object has the
+#' attributes \code{kind}, \code{func}, \code{length.block} and
+#' \code{subsampling = TRUE}. The subsampling distribution must be rescaled
+#' with the rate of convergence of the statistic, so \code{confint} does not
+#' accept it (see the example).
+#' @seealso \code{\link{fieldboot}}, \code{\link{fieldboot_p}},
+#' \code{\link{blockboot}}, \code{\link{jack_var_field}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
+#' 
+#' Politis, D.N. Romano, J.P. Wolf, M.  (1999). \emph{Subsampling}, Springer,
+#' New York.
+#' @keywords "Random Bootstrap Subsampling fields"
+#' @examples
+#' 
+#' \donttest{
 #' set.seed(1)
 #' # 2-dims array
 #' dlens <- c(100,50)
 #' blens <- c(6,3)
 #' arr <- array(round(rnorm(prod(dlens)),2),dim=dlens)
-#' resu<-field.sub(arr,mean,blens)
-#' hist(resu,nclass=25)
-#' N=length(resu)
+#' resu<-field_sub(arr,mean,blens)
+#' hist(resu$s,nclass=25)
+#' N=length(resu$s)
 #' lB=length(blens)
-#' conf=mean(arr)-(quantile(resu,c(0.025,0.975))-mean(arr))*sqrt(lB)/sqrt(N)
+#' conf=mean(arr)-(quantile(resu$s,c(0.025,0.975))-mean(arr))*sqrt(lB)/sqrt(N)
 #' conf[2:1]
 #' }
+#' 
+#' @export
 ##
-field.sub <- function(arr,func,length.block,...) {
+field_sub <- function(arr,func,length.block,...) {
+  # Check the arguments
+  .boodd_check_data(arr,"arr",array.ok=TRUE)
+  .boodd_check_func(func)
+  .boodd_check_block(length.block,dim(arr),len=length(dim(arr)),strict=FALSE)
   # Test the value returned by func
   y <- func(arr,...)
-  if (!is.vector(y)) {
+  if (!is.vector(y) || is.list(y)) {
     stop("Function 'func' must return a vector")
   }
   len <- length(y)
@@ -121,5 +132,12 @@ field.sub <- function(arr,func,length.block,...) {
   } else if (!is.null(cnames)) {
     colnames(res) <- cnames
   }
-  return(res)
+  # Object of class boodd (the values of func on the blocks are in $s)
+  obj <- list(s=res,Tn=y)
+  class(obj) <- "boodd"
+  attr(obj,"kind") <- "random field subsampling"
+  attr(obj,"func") <- func
+  attr(obj,"length.block") <- length.block
+  attr(obj,"subsampling") <- TRUE
+  return(obj)
 }

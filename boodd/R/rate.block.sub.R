@@ -1,58 +1,71 @@
 ##
 # ------------------------------------------------------------------------
 #
-# "rate.block.sub(X, func, B=999, n_b=99, q=0.75, PLT=TRUE, ...)" --
+# "rate_block_sub(X, func, B=999, n_b=99, q=0.75, PLT=TRUE, ...)" --
 #
 # Block subsampling for time series with rate of convergence estimation
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases rate.block.sub
-#' @title Block Subsampling for Time Series with Convergence Rate Estimation
-#' @description Performs block subsampling for a time series with an estimation of the convergence rate
-#' of a given statistic. 
-#' The function constructs subsampling distributions of specified sizes, estimates the convergence rate 
-#' and asymptotic bias, and provides optional diagnostic plots.
-#' @param X A numeric vector or a time series.
+#' Block Subsampling for Time Series with Convergence Rate Estimation
+#' 
+#' Performs block subsampling for a time series with an estimation of the
+#' convergence rate of a given statistic. The function constructs subsampling
+#' distributions of specified sizes, estimates the convergence rate and
+#' asymptotic bias, and provides optional diagnostic plots.
+#' 
+#' The function \code{rate_block_sub} performs block subsampling, specifically
+#' suited for time series data, estimates the convergence rate
+#' \eqn{n^{-\alpha}} and the approximation rate \eqn{n^{-\beta}} between the
+#' true distribution and the asymptotic one.
+#' 
+#' @param x A numeric vector or a time series.
 #' @param func The function to be estimated using block subsampling.
-#' @param n_b A positive integer; the number of subsampling distributions to be constructed, 
-#' with block sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to \eqn{\rfloor n^{3/4}\rfloor}, where \eqn{n} 
-#' is the sample size.
-#' @param q A numeric value in the interval \eqn{(0.5, 1)}; it is used to calculate the interquantile 
-#' range which estimates the rate of convergence.
-#' @param PLT A logical value; By default it is \code{TRUE}, plots graphics and intermediate 
-#' regression results.
+#' @param n_b A positive integer; the number of subsampling distributions to be
+#' constructed, with block sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to
+#' \eqn{\lfloor n^{3/4}\rfloor}, where \eqn{n} is the sample size.
+#' @param q A numeric value in the interval \eqn{(0.5, 1)}; it is used to
+#' calculate the interquantile range which estimates the rate of convergence.
+#' @param plot A logical value; By default it is \code{TRUE}, plots graphics
+#' and intermediate regression results.
 #' @param ... Additional arguments for the \code{func} function.
-#' @details The function \code{rate.block.sub} performs block subsampling, specifically 
-#' suited for time series data, estimates the convergence rate \eqn{n^{-\alpha}} and the approximation
-#' rate \eqn{n^{-\beta}} between the true distribution and the asymptotic one.
+#' @param X,PLT Former names of the arguments \code{x}, \code{plot}
+#' (deprecated, still accepted with a warning).
+#' @return A list containing: \item{alpha}{The estimated rate of convergence.}
+#' \item{beta}{The estimated approximation rate.} \item{obj}{An object of class
+#' \code{boodd} with the optimized subsampling distribution.}
+#' @seealso \code{\link{rate_sub}}, \code{\link{best_block_sub_size}},
+#' \code{\link{best_sub_size_iid}}, \code{\link{block_sub}},
+#' \code{\link{boots}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
 #' 
-#'
-#' @return A list containing:
-#' \item{alpha}{The estimated rate of convergence.}
-#' \item{beta}{The estimated approximation rate.}
-#' \item{obj}{An object of class \code{boodd} with the optimized subsampling distribution.}
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
-#'             
-#' Bertail, P.,  Politis, D., Romano, J. (1999). 
-#' On Subsampling Estimators with Unknown Rate of Convergence.
-#' \emph{ Journal of the American Statistical Association}, \bold{94}, 569-579.
+#' Bertail, P., Politis, D., Romano, J. (1999). On Subsampling Estimators with
+#' Unknown Rate of Convergence. \emph{ Journal of the American Statistical
+#' Association}, \bold{94}, 569-579.
+#' @keywords "Convergence Subsampling estimation" rate
+#' @examples
 #' 
-#' @seealso \code{\link{rate.sub}}, \code{\link{best.block.sub.size}}, 
-#' \code{\link{best.sub.size.iid}}, \code{\link{block.sub}}, \code{\link{boots}}.
-#' @keywords Subsampling "Convergence rate estimation" 
-#' @export
-#' @examples 
 #' set.seed(12345)
 #' n = 500 # sample size
 #' ts = arima.sim(n=n,model=list(ar=c(0.4)))*sqrt(1-0.4^2) # Generating an AR(1) 
 #' # process with variance 1
 #' # Moon MBB without replacement with estimated rate
-#' reb=rate.block.sub(ts,mean,PLT=TRUE)
+#' reb=rate_block_sub(ts,mean,plot=TRUE)
+#' 
+#' @export
 
 
-rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
+rate_block_sub<-function(x, func, n_b=99, q=0.75, plot=TRUE, ..., X, PLT) {
+  # Former argument names (deprecated) are still accepted
+  if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
+  if (!missing(x)) X <- x
+  if (!missing(PLT)) { .boodd_deprecated_arg("PLT", "plot"); plot <- PLT }
+  PLT <- plot
+  # Check the arguments
+  .boodd_check_data(X,"x")
+  .boodd_check_func(func)
   
   N=length(X)
   TN=func(X,...)
@@ -70,17 +83,20 @@ rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
   qq=matrix(0,n_b,3) # computation of quantiles of subsampling distribution resp. median , q1 and q2 quantiles
   
   for (i in 1:n_b) {
-    T_matrix[i,]=block.sub(X,func,l_b[i],method="circular",...)
+    T_matrix[i,]=.block_sub_values(X,func,l_b[i],method="circular",...)
     qq[i,]=quantile(T_matrix[i,],c(0.5,q1,q2))
   }
   # Plot data and print results of estimation only of PLT=TRUE
   llb=-log(l_b)
   diff=log(qq[,3]-qq[,2])
   rate_est=lm(diff~llb)
-  if (PLT == TRUE) { 
-    par(mfrow=c(1,2))
-    plot(llb,diff)
-    abline(rate_est$coeff,col="red")
+  if (PLT == TRUE) {
+    oldpar <- par(no.readonly = TRUE)  
+    on.exit(par(oldpar))               
+    
+    par(mfrow = c(1, 2))               
+    plot(llb, diff)
+    abline(rate_est$coeff, col = "red")
     summary(rate_est)
   }
   
@@ -117,6 +133,9 @@ rate.block.sub<-function(X, func, n_b=99, q=0.75, PLT=TRUE, ...) {
   beta = coef(reg)[2]
   
   if (PLT == TRUE) { 
+    oldpar <- par(no.readonly = TRUE)  
+    on.exit(par(oldpar)) 
+    
     plot(d$xx,d$yy)
     T1 = seq(min(d$xx),max(d$xx),length=100)
     grille = data.frame(xx = T1)

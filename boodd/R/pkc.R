@@ -6,49 +6,58 @@
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases pkc
-#' @title Plot Kernel Density Estimates for Null and Alternative Distributions.
-#' @description  Plots kernel density estimates for null and alternative distributions, 
-#' showing the acceptance region for a hypothesis test and highlighting 
-#' the type II error against an alternative hypothesis.
-#' @param nul_dist Numeric vector representing the distribution under the null 
+#' Plot Kernel Density Estimates for Null and Alternative Distributions.
+#' 
+#' Plots kernel density estimates for null and alternative distributions,
+#' showing the acceptance region for a hypothesis test and highlighting the
+#' type II error against an alternative hypothesis.
+#' 
+#' This function visualizes the kernel density estimates of two distributions:
+#' one under the null hypothesis and the other one under an alternative
+#' hypothesis. It highlights the acceptance region of the test (using the
+#' significance level \code{alpha}) and the region corresponding to type II
+#' error. This visual representation can be useful for understanding the
+#' behaviour of bootstrapped test statistics and the trade-off between type I
+#' and type II errors.
+#' 
+#' @param null_dist Numeric vector representing the distribution under the null
 #' hypothesis.
-#' @param alt_dist Numeric vector representing the distribution under an 
+#' @param alt_dist Numeric vector representing the distribution under an
 #' alternative hypothesis.
-#' @param alpha Numeric value between \eqn{[0,0.5]}; the significance level of the test 
-#' (type I error rate).
-#' @details This function visualizes the kernel density estimates of two 
-#' distributions:
-#' one under the null hypothesis and the other one under an alternative hypothesis.
-#' It highlights the acceptance region of the test (using the significance
-#'  level \code{alpha}) 
-#' and the region corresponding to type II error. This visual representation can
-#'  be useful for understanding the behaviour of bootstrapped test statistics and the 
-#'  trade-off between type I and type II errors.
-#' @return Creates a plot showing the kernel density estimates of the null and 
-#' alternative distributions with the relevant regions highlighted. The function
-#'  does not return any values.
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
-#' 
-#' Beran R. (1986).  Simulated Power Functions. \emph{Ann. Statist.}, \bold{14}, 151 - 173. 
-#' 
+#' @param alpha Numeric value between \eqn{[0,0.5]}; the significance level of
+#' the test (type I error rate).
+#' @param nul_dist Former name of the argument \code{null_dist} (deprecated,
+#' still accepted with a warning).
+#' @return Creates a plot showing the kernel density estimates of the null and
+#' alternative distributions with the relevant regions highlighted. The
+#' function does not return any values.
 #' @seealso \code{\link{compute_power}}.
-#' @keywords "Bootstrap testing" Power
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
+#' 
+#' Beran R. (1986).  Simulated Power Functions. \emph{Ann. Statist.},
+#' \bold{14}, 151 - 173.
+#' @keywords "Bootstrap Power testing"
 #' @examples
+#' 
 #' # Example: Comparing null and alternative distributions
 #' # Generate two normally distributed samples
 #' set.seed(123)
 #' null_dist <- rnorm(1000, mean = 0, sd = 1) # Null distribution
 #' alt_dist <- rnorm(1000, mean = 0.5, sd = 1) # Alternative distribution
 #' alpha <- 0.05 # Significance level
-#'
+#' 
 #' # Plot kernel density estimates
 #' pkc(null_dist, alt_dist, alpha)
+#' 
 #' @export
 ##
 
-pkc<- function(nul_dist,alt_dist, alpha) {
+pkc<- function(null_dist,alt_dist, alpha, nul_dist) {
+  # Former argument names (deprecated) are still accepted
+  if (!missing(nul_dist)) { .boodd_deprecated_arg("nul_dist", "null_dist"); null_dist <- nul_dist }
+  if (!missing(null_dist)) nul_dist <- null_dist
   
   # compute Kernel estimators of distribution under the null and the alternative
   density_est <- density(nul_dist)

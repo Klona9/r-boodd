@@ -27,7 +27,7 @@
 #'           \code{hist} function.
 #'         In the case of multiple histograms, it returns a list of lists.
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #'             
 #'  Efron, B., Tibshirani, R. (1993). 
 #'   \emph{An Introduction to the Bootstrap}, Chapman and Hall.

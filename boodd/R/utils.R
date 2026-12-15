@@ -39,14 +39,14 @@ valueForPos <- function(x,pos) {
 ## 
  # ------------------------------------------------------------------------
  # 
- # "smallEnsemble(x,s=median(x),eps,delta)" --
+ # "small_ensemble(x,s=median(x),eps,delta)" --
  # 
  # Build manually an object of class 'smallEnsemble'. See also the function
- # findBestEpsilon which also computes the same kind of objects.
+ # find_best_epsilon which also computes the same kind of objects.
  # 
  # ------------------------------------------------------------------------
  ##
-smallEnsemble <- function(s,eps,delta,trans) {
+small_ensemble <- function(s,eps,delta,trans) {
 	res <- list(s=s,epsilon=eps,delta=delta,trans=trans)
 	class(res) <- "smallEnsemble"
     return(res)
@@ -120,9 +120,9 @@ smoothingCoefficients <- function(n,bandwidth,kernel="normal") {
 blockString <- function(origs,blens) {
 	ndims <- length(blens)
 
-	substr <- character(0)
+	substr <- character(ndims)
 	for (i in 1:ndims) {
-		substr <- c(substr,paste0(as.character(origs[i]),":",as.character(origs[i]+blens[i]-1)))
+		substr[i] <- paste0(as.character(origs[i]),":",as.character(origs[i]+blens[i]-1))
 	}
 	str <- paste0(substr,collapse=",")
 	return(str)
@@ -197,10 +197,11 @@ segmentStrings <- function(bl,dl,canExceed=TRUE) {
 	if (!canExceed & dl%%bl > 0) {
 		nb <- nb-1
 	}
-	str <- character(0)
-	for (i in 1:nb) {
-		str <- c(str,paste0(as.character(bl*(i-1)+1),":",as.character(bl*i)))
+	if (nb <= 0) {
+		return(character(0))
 	}
+	start <- bl*(seq_len(nb)-1)+1
+	str <- paste0(as.character(start),":",as.character(start+bl-1))
 	return(str)
 }
 
@@ -220,17 +221,9 @@ segmentStrings <- function(bl,dl,canExceed=TRUE) {
  # ------------------------------------------------------------------------
  ##
 completeArray <- function(arr,blens) {
-	ndim <- length(blens)
-	perm <- seq(along=blens)
-	perm <- c(perm[2:ndim],perm[1])
-	perm <- c(2:ndim,1)
-
-	for (i in 1:ndim) {
-		arr <- completeLastDim(arr,blens[ndim])
-		blens <- c(blens[2:ndim],blens[1])
-		arr <- aperm(arr,perm)
-	}
-	return(arr)
+	dims <- dim(arr)
+	idx <- Map(function(n,b) c(seq_len(n),seq_len(b-1)),dims,blens)
+	return(do.call("[",c(list(arr),idx,list(drop=FALSE))))
 }
 
 
@@ -437,7 +430,209 @@ dgh <- function(x,g,h,log=FALSE,ndep=1e-3,...) {
 is.bad <- function(x) any(is.na(x) | is.infinite(x))
 
 
+##
+# ------------------------------------------------------------------------
+#
+# ".boodd_use_parallel(parallel,ncpus,cl)" --
+# ".boodd_parallel_lapply(jobs,worker,parallel,ncpus,cl)" --
+#
+# Internal helpers for parallel computation. 'worker' is applied to each
+# element of 'jobs', either in forked processes ("multicore") or on a socket
+# cluster ("snow"). Forking is not available on Windows: "multicore" is
+# replaced by "snow" there.
+#
+# ------------------------------------------------------------------------
+##
+.boodd_use_parallel <- function(parallel,ncpus,cl) {
+  if (!is.numeric(ncpus) || length(ncpus) != 1 || is.na(ncpus) || ncpus < 1 ||
+      ncpus != floor(ncpus)) {
+    stop("Argument 'ncpus' must be a positive integer.")
+  }
+  if (!is.null(cl) && !inherits(cl,"cluster")) {
+    stop("Argument 'cl' must be NULL or a cluster created by parallel::makeCluster().")
+  }
+  parallel != "no" && (ncpus > 1 || (parallel == "snow" && !is.null(cl)))
+}
+
+.boodd_parallel_lapply <- function(jobs,worker,parallel,ncpus,cl=NULL) {
+  if (parallel == "multicore" && .Platform$OS.type == "windows") {
+    parallel <- "snow"
+  }
+  if (parallel == "multicore") {
+    res <- parallel::mclapply(jobs,worker,mc.cores=ncpus)
+    failed <- vapply(res,function(r) inherits(r,"try-error") || is.null(r),
+                     logical(1))
+    if (any(failed)) {
+      msg <- unlist(lapply(res[failed],function(r) {
+        if (inherits(r,"try-error")) conditionMessage(attr(r,"condition")) else NULL
+      }))
+      stop("parallel computation failed",
+           if (length(msg) > 0) paste0(": ",msg[1]) else ".",call.=FALSE)
+    }
+    return(res)
+  }
+  if (is.null(cl)) {
+    cl <- parallel::makePSOCKcluster(ncpus)
+    on.exit(parallel::stopCluster(cl))
+  }
+  parallel::parLapply(cl,jobs,worker)
+}
 
 
+##
+# ------------------------------------------------------------------------
+#
+# ".boodd_par_eval(func,args,B,len,parallel,ncpus,cl)" --
+#
+# Parallel evaluation of the statistic on bootstrap samples built
+# sequentially. Returns NULL when the computation is sequential, otherwise
+# a list of three functions:
+#   push(sample)  store a bootstrap sample; when enough samples are stored,
+#                 func is evaluated on them in parallel;
+#   finish()      evaluate the remaining samples and return the B x len
+#                 matrix of results;
+#   close()       stop the cluster if it was created here.
+# The samples are built (and the random numbers drawn) by the caller, in the
+# same order as in the sequential code: only the evaluations of func are
+# distributed, so the result does not depend on the number of workers.
+#
+# ------------------------------------------------------------------------
+##
+.boodd_par_eval <- function(func,args,B,len,parallel="no",ncpus=1L,cl=NULL) {
+  if (!.boodd_use_parallel(parallel,ncpus,cl)) {
+    return(NULL)
+  }
+  if (parallel == "multicore" && .Platform$OS.type == "windows") {
+    parallel <- "snow"
+  }
+  ownCluster <- FALSE
+  if (parallel == "snow" && is.null(cl)) {
+    cl <- parallel::makePSOCKcluster(ncpus)
+    ownCluster <- TRUE
+  }
+  nw <- if (parallel == "snow") length(cl) else ncpus
+  worker <- function(job) {
+    lapply(job,function(s) do.call(func,c(list(s),args)))
+  }
+  # Minimal environment: only what the workers need is sent to them
+  environment(worker) <- list2env(list(func=func,args=args),parent=globalenv())
+  res <- matrix(nrow=B,ncol=len)
+  buffer <- list()
+  done <- 0L
+  batch <- NULL
+  flush <- function() {
+    k <- length(buffer)
+    if (k == 0L) return(invisible(NULL))
+    jobs <- lapply(parallel::splitIndices(k,min(nw,k)),function(j) buffer[j])
+    out <- unlist(.boodd_parallel_lapply(jobs,worker,parallel,ncpus,cl),
+                  recursive=FALSE)
+    for (j in seq_len(k)) {
+      res[done+j,] <<- out[[j]]
+    }
+    done <<- done+k
+    buffer <<- list()
+    invisible(NULL)
+  }
+  push <- function(sample) {
+    if (is.null(batch)) {
+      # Number of samples kept in memory before they are evaluated
+      size <- max(as.numeric(utils::object.size(sample)),1)
+      batch <<- max(nw,min(B,floor(getOption("boodd.parallel.bytes",1e8)/size)))
+    }
+    buffer[[length(buffer)+1L]] <<- sample
+    if (length(buffer) >= batch) flush()
+    invisible(NULL)
+  }
+  finish <- function() {
+    flush()
+    res
+  }
+  close <- function() {
+    if (ownCluster) {
+      parallel::stopCluster(cl)
+      ownCluster <<- FALSE
+    }
+    invisible(NULL)
+  }
+  list(push=push,finish=finish,close=close)
+}
 
 
+##
+# ------------------------------------------------------------------------
+#
+# Input checking --
+#
+# Internal helpers used at the start of the exported functions, so that
+# invalid arguments give a clear message naming the argument, instead of
+# an obscure error raised later in the computation. They do not change the
+# result for valid input: no random numbers are drawn before the checks.
+#
+# ------------------------------------------------------------------------
+##
+# Data: a non-empty numeric (or logical) vector, time series or matrix.
+# 'numeric=FALSE' also accepts other atomic vectors or matrices (e.g. character
+# data for the i.i.d. bootstrap, when 'func' can handle them). 'array.ok'
+# accepts arrays with two or more dimensions (random fields).
+.boodd_check_data <- function(x,name="x",numeric=TRUE,array.ok=FALSE,min.length=2L) {
+  if (is.null(x) || length(x) == 0L) {
+    stop(sprintf("'%s' must not be empty",name),call.=FALSE)
+  }
+  if (is.data.frame(x) || is.list(x)) {
+    stop(sprintf("'%s' must be a vector%s, not a %s",name,
+                 if (array.ok) " or an array" else " or a matrix",
+                 if (is.data.frame(x)) "data frame" else "list"),call.=FALSE)
+  }
+  if (!is.atomic(x)) {
+    stop(sprintf("'%s' must be a vector%s",name,
+                 if (array.ok) " or an array" else " or a matrix"),call.=FALSE)
+  }
+  if (numeric && !(is.numeric(x) || is.logical(x))) {
+    stop(sprintf("'%s' must be numeric, not of type '%s'",name,typeof(x)),call.=FALSE)
+  }
+  if (array.ok && length(dim(x)) < 2L) {
+    stop(sprintf("'%s' must be an array with at least 2 dimensions",name),call.=FALSE)
+  }
+  n <- if (is.matrix(x) && !array.ok) nrow(x) else length(x)
+  if (n < min.length) {
+    stop(sprintf("'%s' must contain at least %d observations",name,min.length),call.=FALSE)
+  }
+  invisible(TRUE)
+}
+
+# A function argument (func, g, rdist, ...)
+.boodd_check_func <- function(f,name="func") {
+  if (!is.function(f)) {
+    stop(sprintf("'%s' must be a function (not a character string or a value)",name),
+         call.=FALSE)
+  }
+  invisible(TRUE)
+}
+
+# A single positive integer, e.g. the number of replications B
+.boodd_check_count <- function(v,name="B") {
+  if (!is.numeric(v) || length(v) != 1L || !is.finite(v) || v < 1 || v != round(v)) {
+    stop(sprintf("'%s' must be a positive integer",name),call.=FALSE)
+  }
+  invisible(TRUE)
+}
+
+# A block length: positive number(s) at least 1 and smaller than the
+# corresponding data length(s) 'n' (at most 'n' if strict = FALSE, which is
+# used for random fields, where a block may cover a whole dimension). Non-integer values, which were already
+# accepted, are still accepted. 'n' may be a vector (one length per
+# dimension of a random field); 'len' is then the required number of block
+# lengths (1 is also accepted, the value is then used for every dimension).
+.boodd_check_block <- function(v,n,name="length.block",len=1L,strict=TRUE) {
+  if (!is.numeric(v) || !(length(v) %in% unique(c(1L,len))) || any(!is.finite(v)) || any(v < 1)) {
+    stop(sprintf("'%s' must be %s greater than or equal to 1",name,
+                 if (len > 1L) sprintf("a number or a vector of %d numbers",len) else "a number"),
+         call.=FALSE)
+  }
+  if (if (strict) any(v >= n) else any(v > n)) {
+    stop(sprintf("'%s' must be %s the %s (%s)",name,if (strict) "smaller than" else "at most",
+                 if (length(n) > 1L) "dimensions of the data" else "length of the data",
+                 paste(n,collapse=", ")),call.=FALSE)
+  }
+  invisible(TRUE)
+}

@@ -4,54 +4,63 @@
 \alias{boot_res}
 \title{TFT Residual Bootstrap.}
 \usage{
-boot_res(X, n = length(X), h, kernel, t)
+boot_res(x, n = length(x), bandwidth, kernel, t, X, h)
 }
 \arguments{
-\item{X}{A numeric vector representing a time series.}
+\item{x}{A numeric vector representing a time series.}
 
-\item{n}{An integer; by default is the length of time series \code{X} but allow for a
-smaller sample size m to perform moon bootstrap.}
+\item{n}{An integer; by default is the length of time series \code{x} but
+allows for a smaller sample size m to perform moon bootstrap.}
 
-\item{h}{A positive numeric value specifying the bandwidth used to compute the kernel estimator
-in case of local bootstrap.
-By default it is equal to \eqn{n^{-2/3}}.}
+\item{bandwidth}{A positive numeric value specifying the bandwidth used to
+compute the kernel estimator in case of local bootstrap. By default it is
+equal to \eqn{n^{-2/3}}.}
 
-\item{kernel}{An integer value indicating the kernel type. Use \code{0}
-for the Daniell kernel or any other value for the Bartlett-Priestley (Epanechnikov) kernel
-(by default).}
+\item{kernel}{An integer value indicating the kernel type. Use \code{0} for
+the Daniell kernel or any other value for the Bartlett-Priestley
+(Epanechnikov) kernel (by default).}
 
 \item{t}{An integer indicating the number of bootstrap replications.}
+
+\item{X, h}{Former names of the arguments \code{x}, \code{bandwidth}
+(deprecated, still accepted with a warning).}
 }
 \value{
-A matrix where each column contains a bootstrap replicate of the time series \code{X}.
+A matrix where each column contains a bootstrap replicate of the
+time series \code{X}.
 }
 \description{
-The residual bootstrap is used to bootstrap the Fourier coefficients for
-the Time Frequency Toggle (TFT)-Bootstrap (see Kirch and Politis (2011)).
+The residual bootstrap is used to bootstrap the Fourier coefficients for the
+Time Frequency Toggle (TFT)-Bootstrap (see Kirch and Politis (2011)).
 }
 \details{
 The function first centers \code{X} and calculates its Fourier coefficients.
-It then estimates
-the spectral density using a kernel density estimator with parameters kernel \code{kernel} and
-bandwidth \code{h}, which standardizes the residuals accordingly. These
-standardized residuals are resampled with replacement to create bootstrap replicates.
+It then estimates the spectral density using a kernel density estimator with
+parameters kernel \code{kernel} and bandwidth \code{h}, which standardizes
+the residuals accordingly. These standardized residuals are resampled with
+replacement to create bootstrap replicates.
 }
 \examples{
+
 # see the mother function tft_boot
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
-Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series in the frequency
-domain to obtain replicates in the time domain, \emph{Annals of Statistics}, vol.
+Kirch, C. and Politis, D. N. (2011). TFT-Bootstrap: Resampling time series
+in the frequency domain to obtain replicates in the time domain,
+\emph{Annals of Statistics}, \bold{39}, 1427-1470.
 }
 \seealso{
 \code{\link{tft_boot}}, \code{\link{boot_local}},
 \code{\link{boot_wild}}.
 }
 \author{
-We are grateful to Claudia Kirch for providing the original code in \code{R}.
+We are grateful to Claudia Kirch for providing the original code in
+\code{R}.
 }
 \keyword{"Fast}
 \keyword{"Frequency}

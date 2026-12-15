@@ -10,74 +10,107 @@ fieldboot(
   B,
   length.block,
   ...,
-  method = c("movingblock", "nonoverlapping", "circular")
+  method = c("movingblock", "nonoverlapping", "circular"),
+  fast.random = FALSE,
+  parallel = c("no", "multicore", "snow"),
+  ncpus = getOption("boodd.ncpus", 1L),
+  cl = NULL
 )
 }
 \arguments{
-\item{arr}{A multidimensional real-valued array; it represents a random field on a grid of dimension
-equals to dimension of the \code{arr}.}
+\item{arr}{A multidimensional real-valued array; it represents a random
+field on a grid of dimension equal to dimension of the \code{arr}.}
 
 \item{func}{The function applied to each bootstrap sample.}
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
-\item{length.block}{A positive integer or vector of integers; it specified the block lengths for blocks.
-If a scalar is provided, the same block length is used for all dimensions.}
+\item{length.block}{A positive integer or vector of integers; it specifies
+the block lengths for blocks. If a scalar is provided, the same block length
+is used for all dimensions.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{method}{The method for array reconstruction:
-\itemize{
-\item \code{"movingblock"} - Moving Block Bootstrap,
-\item \code{"nonoverlapping"} - Nonoverlapping Block Bootstrap,
-\item \code{"circular"} - Circular Block Bootstrap (obtained by wrapping the field on the torus).
-Default is \code{"movingblock"}.
-}}
+\item{method}{The method for array reconstruction: \itemize{ \item
+\code{"movingblock"} - Moving Block Bootstrap, \item \code{"nonoverlapping"}
+- Nonoverlapping Block Bootstrap, \item \code{"circular"} - Circular Block
+Bootstrap (obtained by wrapping the field on the torus). Default is
+\code{"movingblock"}. }}
+
+\item{fast.random}{Logical. Default is \code{FALSE}. If \code{TRUE}, uses a
+native random tile-fill path for 3D numeric arrays.}
+
+\item{parallel}{A character string; the type of parallel computation used to
+evaluate \code{func} on the bootstrap samples: \code{"no"} (default,
+sequential), \code{"multicore"} (forked processes) or \code{"snow"} (a
+socket cluster). \code{"snow"} works on all platforms; on Windows
+\code{"multicore"} is replaced by \code{"snow"}. See Details.}
+
+\item{ncpus}{A positive integer; the number of processes used in parallel
+computation. Default is \code{getOption("boodd.ncpus", 1L)}.}
+
+\item{cl}{An optional cluster created by
+\code{\link[parallel]{makeCluster}}, used when \code{parallel = "snow"}. If
+\code{NULL}, a cluster of \code{ncpus} local processes is created for the
+duration of the call.}
 }
 \value{
 Returns an object of class \code{boodd}.
 }
 \description{
-Performs a bootstrap analysis of multidimensional array representing a random
-field on a lattice, using various block bootstrap methods such as moving block, circular block, or
-nonoverlapping block bootstrap.
+Performs a bootstrap analysis of multidimensional array representing a
+random field on a lattice, using various block bootstrap methods such as
+moving block, circular block, or nonoverlapping block bootstrap.
 }
 \details{
-The \code{fieldboot} function resamples hyper-rectangles constructed using either
-moving blocks, nonoverlapping blocks or circular blocks to construct a bootstrap field of the same
-dimension as the original one. Then it
-applies the specified \code{func} to bootstrap samples of the
-provided data array. The \code{length.block} parameter determines the size of the blocks
-used in the bootstrap method. The \code{method} parameter specifies the type of block
-bootstrap to use. This function is useful for assessing the variability and distribution
-properties of a statistic in the context of random fields.
+The \code{fieldboot} function resamples hyper-rectangles constructed using
+either moving blocks, nonoverlapping blocks or circular blocks to construct
+a bootstrap field of the same dimension as the original one. Then it applies
+the specified \code{func} to bootstrap samples of the provided data array.
+The \code{length.block} parameter determines the size of the blocks used in
+the bootstrap method. The \code{method} parameter specifies the type of
+block bootstrap to use. This function is useful for assessing the
+variability and distribution properties of a statistic in the context of
+random fields.
+
+With \code{parallel = "multicore"} or \code{"snow"}, the evaluations of
+\code{func} are distributed over \code{ncpus} processes. The bootstrap
+samples are still generated in the main R session, so for a given seed the
+result is the same as with \code{parallel = "no"}, whatever the number of
+processes (provided \code{func} does not itself use random numbers).
+Parallel computation is worthwhile only when \code{func} is expensive to
+evaluate. With \code{"snow"}, the packages and global objects needed by
+\code{func} must be available in the worker processes; see the Details of
+\code{\link{boots}}.
 }
 \examples{
-\dontrun{
+
+\donttest{
 set.seed(123)
 arr <- array(rnorm(1000), dim = c(10, 10, 10))
 res <- fieldboot(arr, mean, B = 100, length.block = c(2, 2, 2))
 plot(res)
 }
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
 Bertail, P.  Politis, D. N. Rhomari, N. (2000). Subsampling continuous
-parameter random fields and a Bernstein inequality,  \emph{Statistics},
+parameter random fields and a Bernstein inequality, \emph{Statistics},
 \bold{33}, 367-392.
 
 Nordman, D.J.  Lahiri, S.N.(2004). On optimal spatial subsample size for
 variance estimation, \emph{The Annals of Statistics}, \bold{32}, 1981-2027.
 
-Politis,  D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous
+Politis, D.N. Romano, J.P. (1993). Nonparametric Resampling for Homogeneous
 Strong Mixing Random Fields, \emph{J. Multivar. Anal.}, \bold{47}, 301-328.
 }
 \seealso{
-\code{\link{blockboot}},
-\code{\link{jackVarField}},
-\code{\link{field.sub}}, \code{\link{fieldbootP}}.
+\code{\link{blockboot}}, \code{\link{jack_var_field}},
+\code{\link{field_sub}}, \code{\link{fieldboot_p}}.
 }
 \keyword{"Bootstrap"}
 \keyword{"Random}

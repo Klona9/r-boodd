@@ -28,7 +28,7 @@
 #' the estimated transition densities on the grid.
 #' 
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #' 
 #' @seealso \code{\link{bandw1}}.
 #' @keywords "Transition density estimation" "Markov chains"
@@ -45,15 +45,24 @@
 
 
 naradamar <- function(Sx,Sy,x,bandwidth) {
+  if (typeof(Sx) == "double" && typeof(Sy) == "double" &&
+      typeof(x) == "double" && typeof(bandwidth) == "double" &&
+      is.loaded("boodd_naradamar_direct")) {
+    return(.Call("boodd_naradamar_direct", Sx, Sy, x, bandwidth,
+                 PACKAGE="boodd"))
+  }
   n <- length(x)-1
   Xi <- x[1:n]
   Xip1 <- x[2:(n+1)]
   lx <- length(Sx)
   ly <- length(Sy)
   f <- matrix(0,lx,ly)
+  kernel_y <- lapply(Sy, function(y) dnorm((y-Xip1)/bandwidth))
   for (k in 1:lx) {
+    kernel_x <- dnorm((Sx[k]-Xi)/bandwidth)
+    denom <- mean.default(kernel_x)
     for (l in 1:ly) {
-      f[k,l] <- mean(dnorm((Sx[k]-Xi)/bandwidth)*dnorm((Sy[l]-Xip1)/bandwidth))/mean(dnorm((Sx[k]-Xi)/bandwidth))/bandwidth
+      f[k,l] <- mean.default(kernel_x*kernel_y[[l]])/denom/bandwidth
     }
   }
   return(f)

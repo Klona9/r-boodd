@@ -9,32 +9,32 @@
 \arguments{
 \item{x}{An object of class \code{boodd}.}
 
-\item{with.density}{Logical value indicating whether to plot the estimated density
+\item{with.density}{Logical value indicating whether to plot the estimated density 
 of the bootstrap distribution (default is TRUE).}
 
 \item{which}{Specifies which columns of the data to plot.}
 
-\item{byrow}{Logical value indicating whether to display the matrix of
+\item{byrow}{Logical value indicating whether to display the matrix of 
 histograms by row. By default it is \code{FALSE}.}
 
 \item{...}{Optional additional arguments for the \code{plot} function.}
 }
 \value{
 The function returns an invisible list containing the output of the
-\code{hist} function.
-In the case of multiple histograms, it returns a list of lists.
+          \code{hist} function.
+        In the case of multiple histograms, it returns a list of lists.
 }
 \description{
-Plots histograms or density estimates for objects of class \code{boodd},
-which are returned by bootstrap functions such as boots,
-\code{\link{bootsemi}}, \code{\link{blockboot}}, \code{\link{regenboot}}, etc.
+Plots histograms or density estimates for objects of class \code{boodd}, 
+             which are returned by bootstrap functions such as boots, 
+             \code{\link{bootsemi}}, \code{\link{blockboot}}, \code{\link{regenboot}}, etc.
 }
 \details{
-The function \code{plot.boodd} plots histograms or density estimates of
-the output data contained in an object of class \code{boodd}. When the data have
-more than one column, the function can display a matrix of (at most 6) histograms.
-The argument \code{which} allows the selection of specific columns to plot,
-while \code{byrow} controls the layout of the matrix display.
+The function \code{plot.boodd} plots histograms or density estimates of 
+         the output data contained in an object of class \code{boodd}. When the data have 
+         more than one column, the function can display a matrix of (at most 6) histograms. 
+         The argument \code{which} allows the selection of specific columns to plot, 
+         while \code{byrow} controls the layout of the matrix display.
 }
 \examples{
 B <- 299
@@ -48,11 +48,11 @@ boo2 <- boots(x, mv, B)
 plot(boo2)
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
-
-Efron, B., Tibshirani, R. (1993).
-\emph{An Introduction to the Bootstrap}, Chapman and Hall.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
+            
+ Efron, B., Tibshirani, R. (1993). 
+  \emph{An Introduction to the Bootstrap}, Chapman and Hall.
 }
 \seealso{
 \code{\link{confint.boodd}}, \code{\link{summary.boodd}}, \code{\link{class.boodd}}.

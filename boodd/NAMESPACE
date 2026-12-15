@@ -1,108 +1,143 @@
+useDynLib(boodd, .registration = TRUE)
+
 export(
-	"boots",
-    "b.star",
+    "boots",
+    "b_star",
     "boot_dist",
     "tboot_dist",
-	"plot.boodd",
-	"confint.boodd",
-	"summary.boodd",
-	"bootsemi",
-	"blockboot",
-	"regenboot",
-	"freqboot",
-	"aidedboot",
-	"sieveboot",
-	"bootglm",
-	"fieldboot",
-	"findBestEpsilon",
-	"smallEnsemble",
-	"fastNadaraya",
-	"seasonalMean",
-	"seasonalVar",
-	"seasonalACF",
-	"meanCoeff",
-	"acfCoeff",
-	"embb.sample",
-	"qVar",
-	"jackVarBlock",
-	"jackVarRegen",
-	"jackVarField",
-	"jackFunc",
-	"jackFuncBlock",
+    "plot.boodd",
+    "confint.boodd",
+    "summary.boodd",
+    "print.boodd",
+    "bootsemi",
+    "blockboot",
+    "regenboot",
+    "freqboot",
+    "aidedboot",
+    "sieveboot",
+    "bootglm",
+    "fieldboot",
+    "find_best_epsilon",
+    "small_ensemble",
+    "fast_nadaraya",
+    "seasonal_mean",
+    "seasonal_var",
+    "seasonal_acf",
+    "mean_coeff",
+    "acf_coeff",
+    "embb_sample",
+    "q_var",
+    "jack_var_block",
+    "jack_var_regen",
+    "jack_var_field",
+    "jack_func",
+    "jack_func_block",
     "lam",
     "pkc",
     "compute_power",
+    "jack_var",
+    "jack_var_regen_atom",
+    "jack_var_regen_small_ensemble",
+    "jack_func_regen",
+    "bopt_circy",
+    "gen_mm1",
+    "gen_etarch",
+    "field_sub",
+    "block_sub",
+    "blockboot_seasonal",
+    "mark_boot",
+    "zi_inar_process",
+    "fieldboot_p",
+    "get_pseudo_blocks",
+    "bandw1",
+    "get_blocks",
+    "func_fdb",
+    "naradamar",
+    "ftrunc",
+    "theta_rb",
+    "boot_wild",
+    "boot_local",
+    "boot_res",
+    "per_boo",
+    "tft_boot",
+    "para_boot",
+    "rate_sub",
+    "rate_block_sub",
+    "best_sub_size_iid",
+    "best_block_sub_size",
+    "f_pseudo_blocks",
+    "theta_arbb"
+)
+
+# Deprecated names (boodd <= 0.1), kept for backward compatibility
+export(
+    "b.star",
+    "blockboot.seasonal",
+    "block.sub",
+    "field.sub",
+    "rate.sub",
+    "rate.block.sub",
+    "best.sub.size.iid",
+    "best.block.sub.size",
+    "para.boot",
+    "embb.sample",
+    "findBestEpsilon",
+    "smallEnsemble",
+    "fastNadaraya",
+    "seasonalMean",
+    "seasonalVar",
+    "seasonalACF",
+    "meanCoeff",
+    "acfCoeff",
+    "qVar",
     "jackVar",
     "jackVarBlock",
     "jackVarRegen",
     "jackVarRegen.atom",
     "jackVarRegen.smallEnsemble",
+    "jackVarField",
     "jackFunc",
+    "jackFuncBlock",
     "jackFuncRegen",
-    "jackVarField", 
-    "bopt_circy", 
     "genMM1",
     "genETARCH",
-    "field.sub",
-    "block.sub", 
-    "fastNadaraya", 
-    "blockboot.seasonal",
-    "qVar", 
-    "mark_boot", 
-    "zi_inar_process", 
     "fieldbootP",
-    "GetPseudoBlocks", 
-    "bandw1", 
-    "GetBlocks", 
-    "func_fdb", 
-    "naradamar", 
-    "ftrunc", 
-    "thetaRB", 
-    "boot_wild", 
-    "boot_local",
-    "boot_res", 
-    "per_boo", 
-    "tft_boot", 
-    "para.boot", 
-    "rate.sub", 
-    "rate.block.sub", 
-    "best.sub.size.iid", 
-    "best.block.sub.size", 
-    "f_PseudoBlocks", 
+    "GetPseudoBlocks",
+    "GetBlocks",
+    "f_PseudoBlocks",
+    "thetaRB",
     "thetaARBB"
 )
 
 S3method(plot,boodd)
 S3method(summary,boodd)
+S3method(print,boodd)
+S3method(print,summary.boodd)
 S3method(confint,boodd)
-S3method(seasonalMean,default)
-S3method(seasonalMean,ts)
-S3method(seasonalMean,embb)
-S3method(seasonalVar,default)
-S3method(seasonalVar,ts)
-S3method(seasonalVar,embb)
-S3method(seasonalACF,default)
-S3method(seasonalACF,ts)
-S3method(seasonalACF,embb)
-S3method(meanCoeff,default)
-S3method(meanCoeff,ts)
-S3method(meanCoeff,embb)
-S3method(acfCoeff,default)
-S3method(acfCoeff,ts)
-S3method(acfCoeff,embb)
+S3method(seasonal_mean,default)
+S3method(seasonal_mean,ts)
+S3method(seasonal_mean,embb)
+S3method(seasonal_var,default)
+S3method(seasonal_var,ts)
+S3method(seasonal_var,embb)
+S3method(seasonal_acf,default)
+S3method(seasonal_acf,ts)
+S3method(seasonal_acf,embb)
+S3method(mean_coeff,default)
+S3method(mean_coeff,ts)
+S3method(mean_coeff,embb)
+S3method(acf_coeff,default)
+S3method(acf_coeff,ts)
+S3method(acf_coeff,embb)
+S3method(mean,embb)
 
 importFrom("methods", "formalArgs")
-importFrom("tseries", "adf.test", "arma", "garch")
 importFrom("grDevices", "rgb")
-importFrom("graphics","abline","hist","layout","lines","plot",
+importFrom("graphics","abline","hist","layout","lines","mtext","plot",
              "text", "curve", "legend", "polygon", "points", "matlines", "par")
 importFrom("stats","IQR","arima","coef","density","dnorm",
              "frequency","is.ts","median","qnorm","quantile",
              "residuals","rgeom","runif","sd","ts","spec.pgram", "acf", "bw.ucv", "ccf", "rnorm", "simulate", "var", 
              "rbinom", "rpois", "as.formula", "fft", "weighted.mean", "lm", "predict", "uniroot")
 importFrom("fGarch", "garchFit")
-importFrom("timeSeries", "timeSeries", "as.timeSeries")
-importFrom("timeDate", "timeDate")
-importFrom("fBasics", "basicStats")
-
 

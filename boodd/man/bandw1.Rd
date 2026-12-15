@@ -4,42 +4,56 @@
 \alias{bandw1}
 \title{Computing the Bandwidth of the Kernel Density Estimators.}
 \usage{
-bandw1(y)
+bandw1(x, y)
 }
 \arguments{
-\item{y}{A numeric vector representing a Markov process of a vector of points.}
+\item{x}{A numeric vector representing a Markov process or a vector of
+points.}
+
+\item{y}{Former name of the argument \code{x} (deprecated, still accepted
+with a warning).}
 }
 \value{
-Value of the Silverman's rule of thumb bandwidth.
+A positive number; the Silverman's rule of thumb bandwidth.
 }
 \description{
-The function computes the bandwidth of a smoothed kernel density estimators
+The function computes the bandwidth of a smoothed kernel density estimator
 using Silverman's rule.
 }
 \details{
-The function compute the bandwidth
-using the following formula:
-\eqn{h=0.9An^{-1,5},}
-where \eqn{A=\min{\left\{\hat{\sigma}; IRQ/1.34\right\}}}, where \eqn{\hat{\sigma}} is the empirical
-standard deviation of the data and \eqn{IRQ} is the empirical interquartile range.
+The function computes the bandwidth with Silverman's rule of thumb
+(Silverman, 1986, eq. 3.31): \deqn{h = 0.9 \, A \, n^{-1/5},} where \eqn{n}
+is the length of \code{y} and \eqn{A = \min\{\hat{\sigma}, IQR/1.34\}},
+\eqn{\hat{\sigma}} being the empirical standard deviation of the data and
+\eqn{IQR} the empirical interquartile range (computed with \code{quantile}
+type 4, i.e. by linear interpolation of the empirical cdf). The factor
+\eqn{n^{-1/5}} applies to the whole of \eqn{A}. If \eqn{A} is zero (for
+instance when more than half of the observations are equal),
+\eqn{\hat{\sigma}} is used instead, then \eqn{|y_1|}, then 1, as in
+\code{\link[stats]{bw.nrd0}}.
 }
 \examples{
+
 n=200# the length of the process
 # Generating the AR(1) process
 coeff=0.75
 X = arima.sim(n=n, list(ar = c(coeff)))
 h = bandw1(X)
+
 }
 \references{
-Tsybakov, A. B. (2018). Introduction to Nonparametric Estimation. \emph{SpringerLink.}
+Silverman, B. W. (1986). \emph{Density Estimation for Statistics
+and Data Analysis}. Chapman and Hall, London.
+
+Tsybakov, A. B. (2009). \emph{Introduction to Nonparametric Estimation}.
+Springer, New York.
 }
 \seealso{
-\code{\link{findBestEpsilon}},
-\code{\link{fastNadaraya}}.
+\code{\link{find_best_epsilon}}, \code{\link{fast_nadaraya}}.
 }
-\keyword{Markov}
-\keyword{bootstrap,}
-\keyword{chains,}
-\keyword{ensembles}
-\keyword{regenerative,}
-\keyword{small}
+\keyword{"Markov}
+\keyword{"Regenerative}
+\keyword{"Small}
+\keyword{bootstrap"}
+\keyword{chains"}
+\keyword{ensembles"}

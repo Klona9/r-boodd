@@ -2,15 +2,20 @@
 % Please edit documentation in R/ppw.R
 \name{bopt_circy}
 \alias{bopt_circy}
-\title{Optimal Bootstrap Block Length for Periodically Correlated Time Series.}
+\title{Optimal Bootstrap Block Length for Periodically Correlated Time Series}
 \usage{
 bopt_circy(
   x,
   period,
-  PLT = FALSE,
+  plot = FALSE,
   parameter = c("mean", "seasonal mean"),
   method = c("EMBB", "CEMBB", "GSBB", "CGSBB"),
-  plot_range = NULL
+  plot_range = NULL,
+  truncation = c("flat-top", "average"),
+  levels = NULL,
+  equal_means = NULL,
+  details = FALSE,
+  PLT
 )
 }
 \arguments{
@@ -18,14 +23,14 @@ bopt_circy(
 
 \item{period}{An integer; period length of \code{x}.}
 
-\item{PLT}{Logical. If \code{TRUE} the function plots the Mean Square Error (MSE)
-of the bootstrap variance estimator for various block lengths. By default
+\item{plot}{Logical. If \code{TRUE} the function plots the estimated Mean Square Error (MSE)
+of the bootstrap variance estimator for the admissible block lengths. By default
 it is equal to \code{FALSE}.}
 
 \item{parameter}{The possible bopt_circy parameters are:
 \itemize{
-\item \code{"mean"},
-\item \code{"seasonal mean"}.
+\item \code{"mean"} - the overall mean,
+\item \code{"seasonal mean"} - all the seasonal means.
 }}
 
 \item{method}{A choice of the block bootstrap method:
@@ -36,11 +41,40 @@ it is equal to \code{FALSE}.}
 \item \code{"CEMBB"} - Circular version of EMBB.
 }}
 
-\item{plot_range}{If \code{PLT=TRUE}, a parameter changing the range of the x-axis in the
-plot of MSE. By default \code{plot_range = 10}.}
+\item{plot_range}{If \code{plot=TRUE}, the largest block length shown on the x-axis of the
+plot of MSE. By default \code{plot_range = 2*period}; the range is always extended
+so that the optimal block length is visible.}
+
+\item{truncation}{The way the infinite sums of autocovariances defining the constants
+are truncated:
+\itemize{
+\item \code{"flat-top"} (default) - flat-top lag window \code{\link{lam}} with the
+    data-driven bandwidth of Politis and White (2004), as in \code{\link{b_star}},
+\item \code{"average"} - plain truncation at several levels, the truncated sums being
+    averaged over the levels (see \code{levels}).
+}}
+
+\item{levels}{Used only if \code{truncation = "average"}. A vector of two integers,
+the smallest and the largest truncation level (lag). By default
+\code{c(floor(n^(1/4)), floor(n^(1/3)))} increased by \code{2*period}.}
+
+\item{equal_means}{Logical. Used only for \code{parameter = "mean"} and the methods
+\code{"EMBB"} and \code{"CEMBB"}. \code{TRUE} if the seasonal means are all equal, in which
+case any block length is admissible. By default (\code{NULL}) the equality of the
+seasonal means is tested by a one-way analysis of variance at the level 5\%.}
+
+\item{details}{Logical. If \code{TRUE} a list with the optimal block length and the
+estimated constants is returned. By default it is equal to \code{FALSE}.}
+
+\item{PLT}{Former name of the argument \code{plot} (deprecated, still accepted with a warning).}
 }
 \value{
 Returns the optimal block length (integer) for the chosen block bootstrap method.
+If \code{details = TRUE}, returns a list with the components \code{b} (optimal block
+length), \code{bhat} (its value before rounding to an admissible integer), \code{G},
+\code{D}, \code{sigma2} (estimated constants; vectors of length \code{period} for the
+seasonal means), \code{M} (bandwidths or truncation levels), \code{bmin} (lower
+bound applied to \code{bhat}) and \code{rule} (restriction on the block length).
 }
 \description{
 Calculates the optimal block length for Generalized Seasonal
@@ -54,35 +88,65 @@ For each bootstrap method implemented here,
 the function \code{bopt_circy} computes the optimal block length
 for periodically correlated (PC) time series.
 The optimal block length is obtained by minimization of the
-MSE of the bootstrap variance estimator (see Bertail and Dudek (2024)).
-For the \code{GSBB} and \code{CGSBB} the optimal block length has the form
-\eqn{k\cdot d \pm 1}, where \eqn{d} is a period length and \eqn{k} is a positive
-integer. For the \code{EMBB} and \code{CEMBB} the optimal block length can be of any length.
+MSE of the bootstrap variance estimator, which gives
+\eqn{\hat b=(2\hat G^2/\hat D)^{1/3}n^{1/3}} (see Bertail and Dudek (2024) and
+Chapter 8 of Bertail and Dudek (2025) for the corrected constants).
+Denote by \eqn{B(s,k)=Cov(X_s,X_{s+k})} the seasonal autocovariances (estimated by
+\code{\link{seasonal_acf}}) and by \eqn{d} the period length. For the overall mean,
+\eqn{G=\sum_k |k|\bar B(k)} and \eqn{D=(4/3)\sigma_{as}^4}, where
+\eqn{\bar B(k)=d^{-1}\sum_s B(s,k)} and \eqn{\sigma_{as}^2=\sum_k \bar B(k)}.
+For the seasonal means, \eqn{G_s=d\sum_k |k|B(s,kd)},
+\eqn{D_s=(4/3)\sigma_{s,as}^4} with \eqn{\sigma_{s,as}^2=\sum_k B(s,kd)}, and
+\eqn{\hat b=(2\sum_s \hat G_s^2/\sum_s \hat D_s)^{1/3}n^{1/3}}.
+
+With \code{truncation = "flat-top"} the sums are computed with the weights
+\code{lam(k/M)}, where \eqn{M=2\hat m} and \eqn{\hat m} is the smallest lag after
+which the (season-averaged, respectively seasonal) autocorrelations are negligible.
+In this case the block length is not allowed to be smaller than the bandwidth
+\eqn{M} (than \eqn{d} times the average of the bandwidths of the seasons, for the
+seasonal means).
+With \code{truncation = "average"} the sums are truncated at each level between
+\code{levels[1]} and \code{levels[2]} and averaged. The variance of a sum of
+\eqn{k\hat B(k)} truncated at the level \eqn{K} is of order \eqn{K^3/n}, so that
+large levels give very unstable results.
+
+The plug-in value \eqn{\hat b} is kept between the lower bound \code{bmin} and the upper
+bound \eqn{\lceil\min(3\sqrt{n},n/3)\rceil} (the same cap as in \code{\link{b_star}}).
+The block length returned is the admissible integer closest to \eqn{\hat b} among the
+admissible integers not smaller than \code{bmin}.
+For the overall mean, the \code{GSBB} and \code{CGSBB} require \eqn{\gcd(b,d)=1}, while the
+\code{EMBB} and \code{CEMBB} require \eqn{b} to be a multiple of \eqn{d} unless the seasonal
+means are all equal (see \code{equal_means}). For the seasonal means there is no
+restriction on \eqn{b} (except \eqn{b\ge d} for the \code{EMBB} and \code{CEMBB}).
+With \code{truncation = "average"} the returned \code{D} is the average of
+\eqn{(4/3)\sigma^4(K)} over the truncation levels, which is not
+\eqn{(4/3)\sigma^4} computed with the averaged \code{sigma2}.
 }
 \examples{
 # Generate a periodically correlated time series
 n=200
-b <- arima.sim(n = n, model = list(ar = c(0.5, 0.4), na = 0.5))
-period <- 12 
+b <- arima.sim(n = n, model = list(ar = c(0.5, 0.4), ma = 0.5))
+period <- 12
 x <- 5*cos(2 * pi /period * (1:n))+5*b * cos(2 * pi /period * (1:n))
 # Calculate the optimal block length for GSBB
 optimal_choice <- bopt_circy(x, period, parameter= "mean", method= "GSBB")
 print(optimal_choice)
+# Optimal block length for the seasonal means, with the estimated constants
+bopt_circy(x, period, parameter= "seasonal mean", method= "CEMBB", details=TRUE)
 }
 \references{
 Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 
 Bertail, P. and Dudek, A.E. (2024). Optimal choice of bootstrap block length
 for periodically correlated time series, \emph{ Bernoulli}, \bold{30}, 2521-2545.
+
+Politis, D.N. and White, H. (2004). Automatic block-length selection for the
+dependent bootstrap, \emph{Econometric Reviews}, \bold{23}, 53-70.
 }
 \seealso{
-\code{\link{blockboot.seasonal}}, \code{\link{embb.sample}}.
+\code{\link{blockboot_seasonal}}, \code{\link{embb_sample}}, \code{\link{b_star}}.
 }
-\keyword{"Bootstrap"}
-\keyword{"MSE"}
-\keyword{"Optimal}
-\keyword{"Periodically}
-\keyword{block}
-\keyword{correlated"}
-\keyword{length"}
+\concept{optimal block length}
+\concept{periodically correlated}
+\keyword{bootstrap}

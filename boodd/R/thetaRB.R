@@ -1,69 +1,77 @@
 # ------------------------------------------------------------------------
 # 
-# "thetaRB<-function(X,ato)" 
+# "theta_rb<-function(X,ato)" 
 # 
 # Compute the Extremal Index for Atomic Markov Chains Using Block Division
 #
 # ------------------------------------------------------------------------
 ##
 
-#' @aliases thetaRB
-#' @title Compute the Extremal Index for Atomic Markov Chains Using Regenerative
+#' Compute the Extremal Index for Atomic Markov Chains Using Regenerative
 #' Blocks
-#' @description This function divides the input dataset into blocks for an 
-#' atomic Markov chain and calculates the extremal index using quantile-based thresholds.
-#' @param X A numeric vector representing the Markov chain.
-#' @param ato A numeric value; the atom of the Markov chain. 
-#' @details The function uses \code{GetBlocks} to divide \code{X} into blocks 
-#' according to the atom \code{ato}. 
-#' High quantiles from \code{X} are generated and used as thresholds to compute 
-#' statistics on each block, including sub-maximums 
-#' and block indices. These statistics are then used to calculate the extremal index,
-#'  a measure of extreme value clustering, across the blocks.
-#' @return A numeric vector representing the extremal index at various quantile thresholds.
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
 #' 
-#' Bertail, P. and Clémençon, S. (2006).
-#' Regeneration-based statistics for Harris recurrent
-#'   Markov chains.  
-#' \emph{Lecture notes in Statistics}, vol. \bold{187}, pp. 1-54, Springer.
+#' This function divides the input dataset into blocks for an atomic Markov
+#' chain and calculates the extremal index using quantile-based thresholds.
 #' 
-#' Bertail, P., Clémençon, S. and Tressou, J. (2009). Extreme values statistics for Markov chains 
-#' via the (pseudo-) regenerative method. \emph{Extremes}, \bold{12}, 327–360.
+#' The function uses \code{get_blocks} to divide \code{X} into blocks according
+#' to the atom \code{atom}. High quantiles from \code{X} are generated and used
+#' as thresholds to compute statistics on each block, including sub-maximums
+#' and block indices. These statistics are then used to calculate the extremal
+#' index, a measure of extreme value clustering, across the blocks.
 #' 
+#' @param x A numeric vector representing the Markov chain.
+#' @param atom A numeric value; the atom of the Markov chain.
+#' @param X,ato Former names of the arguments \code{x}, \code{atom}
+#' (deprecated, still accepted with a warning).
+#' @return A numeric vector representing the extremal index at various quantile
+#' thresholds.
+#' @seealso \code{\link{get_blocks}}, \code{\link{regenboot}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
 #' 
-#' @seealso \code{\link{GetBlocks}},
-#' \code{\link{regenboot}}.
-#' @keywords "Regenerative Block" "Markov chains" "Atom" "Extremal index"
-#' @export
-#' @examples 
-#' X = genMM1(1000, 1, 2)
-#' thetaB <- thetaRB(X, ato=0)
+#' Bertail, P. and Clémençon, S. (2006). Regeneration-based statistics for
+#' Harris recurrent Markov chains. \emph{Lecture notes in Statistics}, vol.
+#' \bold{187}, pp. 1-54, Springer.
+#' 
+#' Bertail, P., Clémençon, S. and Tressou, J. (2009). Extreme values statistics
+#' for Markov chains via the (pseudo-) regenerative method. \emph{Extremes},
+#' \bold{12}, 327–360.
+#' @keywords "Atom" "Extremal "Markov "Regenerative Block" chains" index"
+#' @examples
+#' 
+#' X = gen_mm1(1000, 1, 2)
+#' thetaB <- theta_rb(X, atom=0)
 #' plot(thetaB)
+#' 
+#' @export
 
 
-thetaRB<-function(X,ato)
+theta_rb<-function(x,atom, X, ato)
 {
-  RES=GetBlocks(X, ato, func=max)
-  dataset=RES[[1]]
-  Block=RES[[2]]
-  l_n=RES[[3]]
-  
+  # Former argument names (deprecated) are still accepted
+  if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
+  if (!missing(x)) X <- x
+  if (!missing(ato)) { .boodd_deprecated_arg("ato", "atom"); atom <- ato }
+  if (!missing(atom)) ato <- atom
   # Take high level quantiles ( the extremal index is computed as a function of u
   perc=seq(from=0.9,by=0.001,length.out=100)
   u=quantile(X,perc)
-  # compute statistics on blocks
-  Bnumber=Block[,1]
-  lB=Block[,2]
-  Submax=Block[,3]
-  #First=Block[,4]
-  #Submax_1=Block[,5]
+  if (is.numeric(X) && is.numeric(ato) && length(ato) == 1L &&
+      !anyNA(X) && !anyNA(ato) && is.loaded("boodd_theta_rb_submax")) {
+    Submax <- .Call("boodd_theta_rb_submax", as.numeric(X),
+                    as.numeric(ato), PACKAGE="boodd")
+  } else {
+    RES=get_blocks(X, ato, func=max)
+    Block=RES[[2]]
+    Submax=Block[,3]
+  }
   n=length(X)
   n_u=length(u)
   n_b=length(Submax)
   # compute extremal index based on blocks
-  thetaB=(colSums((matrix(rep(Submax,n_u),n_b,n_u)>matrix(rep(u,n_b),n_b,n_u,byrow=TRUE)))
-          /apply (rbind(matrix(1,1,n_u), colSums((matrix(rep(X,n_u),n,n_u)>matrix(rep(u,n),n,n_u,byrow=TRUE)))),2,max))
+  num <- n_b-findInterval(u,sort(Submax))
+  den <- pmax(1,n-findInterval(u,sort(X)))
+  thetaB=num/den
   return(thetaB)
 }

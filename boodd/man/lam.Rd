@@ -32,17 +32,17 @@ plot(lag_window, type="l")
 }
 \references{
 Patton, A., Politis, D.N. and  White, H. (2009).
-Correction to ``Automatic Block-Length Selection for the Dependent Bootstrap''
-by D. Politis and H. White, \emph{Econometric Reviews}, \bold{ 28}, 372-375.
+ Correction to ``Automatic Block-Length Selection for the Dependent Bootstrap''
+  by D. Politis and H. White, \emph{Econometric Reviews}, \bold{ 28}, 372-375.
 }
 \seealso{
-\code{\link{blockboot}}, \code{\link{b.star}}
+\code{\link{blockboot}}, \code{\link{b_star}}
 }
 \author{
 Original code in Matlab by A. Patton, R translation and modifications
-by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris
-Politis for their assistance and feedback. Kindly report features,
-deficiencies, and improvements to \email{racinej@mcmaster.ca}.
+ by C. Parmeter and J. Racine. We are grateful to Andrew Patton and Dimitris
+  Politis for their assistance and feedback. Kindly report features,
+  deficiencies, and improvements to \email{racinej@mcmaster.ca}.
 }
 \keyword{"Optimal}
 \keyword{"Stationary}

@@ -2,32 +2,55 @@
 % Please edit documentation in R/summary.boodd.R
 \name{summary.boodd}
 \alias{summary.boodd}
+\alias{print.summary.boodd}
 \title{Summary for Objects of Class boodd}
 \usage{
-\method{summary}{boodd}(object, ...)
+\method{summary}{boodd}(object, probs = c(0.025, 0.5, 0.975), ...)
+
+\method{print}{summary.boodd}(x, digits = max(3L, getOption("digits") - 3L), ...)
 }
 \arguments{
 \item{object}{An object of class \code{boodd}.}
 
-\item{...}{Additional arguments affecting the summary produced.}
+\item{probs}{Probabilities of the quantiles of the bootstrap distribution to
+report (default 2.5\%, 50\% and 97.5\%).}
+
+\item{...}{Additional arguments affecting the summary produced (passed to
+\code{print} in \code{print.summary.boodd}).}
+
+\item{x}{An object of class \code{summary.boodd}.}
+
+\item{digits}{The number of significant digits to print.}
 }
 \value{
-The function \code{summary.boodd} returns the \code{kind} attribute
-of the function that produced the \code{boodd} object and a (possibly
-multicolumn) table with the quartiles, mean, min and max of the computed
-values of the statistic. The number of columns is the size of the return
-value of the function \code{func}.
+The function \code{summary.boodd} returns an object of class
+\code{summary.boodd}, a list with components: \item{kind}{the kind of
+bootstrap (attribute \code{kind} of \code{object});} \item{B}{the number of
+replications;} \item{subsampling}{logical, \code{TRUE} for subsampling
+objects;} \item{table}{a matrix with one row per component of the statistic
+and columns: \code{original} (the statistic computed on the original data),
+\code{mean} (the mean of the bootstrap replicates), \code{bias} (mean minus
+original; not given for subsampling), \code{variance}, \code{std. error}
+(\code{std. dev.} for subsampling) and the quantiles given by \code{probs};}
+\item{n.missing}{the number of replications with missing values.} If the
+replicates are not numeric, the result of \code{summary.default} is returned
+instead.
 }
 \description{
-The bootstrap functions return an object of class \code{boodd}
-containing the generated data. The generic function \code{summary} may be
-applied to these objects.
+The bootstrap functions return an object of class \code{boodd} containing
+the generated data. The generic function \code{summary} may be applied to
+these objects.
 }
 \details{
-The function \code{summary.boodd} displays basic information about
-the values of the samples computed by the bootsrap functions.
+The function \code{summary.boodd} computes, for each component of the
+statistic, the bootstrap estimates of the bias, variance and standard error,
+together with quantiles of the bootstrap distribution. The bias is the mean
+of the replicates minus the value of the statistic on the original data. For
+subsampling, where the replicates are computed on smaller samples, the bias
+is not reported. The method \code{print.summary.boodd} prints this table.
 }
 \examples{
+
 B <- 299
 x <- round(rnorm(15),3)
 boo1 <- blockboot(x,mean,B, method="circular")
@@ -39,15 +62,18 @@ mv <- function(data) {c(mean(data),var(data))} # compute both mean and variance
 boo2 <- boots(x,mv,B)
 summary(boo2)
 
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
-Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the
-Bootstrap}, Chapman and Hall.
+Efron, B., Tibshirani, R. (1993). \emph{An Introduction to the Bootstrap},
+Chapman and Hall.
 }
 \seealso{
-\code{\link{confint.boodd}}, \code{\link{boots}}, \code{\link{class.boodd}}.
+\code{\link{confint.boodd}}, \code{\link{boots}},
+\code{\link{class.boodd}}.
 }
 \keyword{Bootstrap}

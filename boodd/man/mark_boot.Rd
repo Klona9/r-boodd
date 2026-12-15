@@ -2,33 +2,73 @@
 % Please edit documentation in R/mark_boot.R
 \name{mark_boot}
 \alias{mark_boot}
-\title{Bootstraping Markov chain}
+\title{Bootstrapping Markov chain}
 \usage{
-mark_boot(X, func, B, ...)
+mark_boot(
+  x,
+  func,
+  B,
+  ...,
+  fast.random = FALSE,
+  parallel = c("no", "multicore", "snow"),
+  ncpus = getOption("boodd.ncpus", 1L),
+  cl = NULL,
+  X
+)
 }
 \arguments{
-\item{X}{A numeric vector representing a Markov chain.}
+\item{x}{A numeric vector representing a Markov chain.}
 
 \item{func}{The function to apply to each sample.}
 
 \item{B}{A positive integer; the number of bootstrap samples.}
 
 \item{...}{Optional additional arguments for the \code{func} function.}
+
+\item{fast.random}{Logical. Default is \code{FALSE}. If \code{TRUE}, uses a
+native path simulator for the bootstrap Markov chains.}
+
+\item{parallel}{A character string; the type of parallel computation used to
+evaluate \code{func} on the bootstrap samples: \code{"no"} (default,
+sequential), \code{"multicore"} (forked processes) or \code{"snow"} (a
+socket cluster). \code{"snow"} works on all platforms; on Windows
+\code{"multicore"} is replaced by \code{"snow"}. See Details.}
+
+\item{ncpus}{A positive integer; the number of processes used in parallel
+computation. Default is \code{getOption("boodd.ncpus", 1L)}.}
+
+\item{cl}{An optional cluster created by
+\code{\link[parallel]{makeCluster}}, used when \code{parallel = "snow"}. If
+\code{NULL}, a cluster of \code{ncpus} local processes is created for the
+duration of the call.}
+
+\item{X}{Former name of the argument \code{x} (deprecated, still accepted
+with a warning).}
 }
 \value{
 Returns an object of class \code{boodd}.
 }
 \description{
-The function fo bootstrap the Markov chain using estimator of the
-transition kernel
+The function to bootstrap the Markov chain using estimator of the transition
+kernel
 }
 \details{
-The method is based on estimating the transition
-kernel of the chain,
-which is used to generate the bootstrap time series.
-The transition density is estimated using some Gaussian kernel.
+The method is based on estimating the transition kernel of the chain, which
+is used to generate the bootstrap time series. The transition density is
+estimated using some Gaussian kernel.
+
+With \code{parallel = "multicore"} or \code{"snow"}, the evaluations of
+\code{func} are distributed over \code{ncpus} processes. The bootstrap
+samples are still generated in the main R session, so for a given seed the
+result is the same as with \code{parallel = "no"}, whatever the number of
+processes (provided \code{func} does not itself use random numbers).
+Parallel computation is worthwhile only when \code{func} is expensive to
+evaluate. With \code{"snow"}, the packages and global objects needed by
+\code{func} must be available in the worker processes; see the Details of
+\code{\link{boots}}.
 }
 \examples{
+
 set.seed(12345)
 phi=0.6
 n=200
@@ -37,22 +77,23 @@ X <- arima.sim(list(order=c(1,0,0),ar=phi),n=n)
  boot_dist(boo1)
  # Compute confidence intervals
  confint(boo1,method="all")
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
-Prakasa Rao, B. L. S. and Kulperger, R. J. (1989). Bootstrapping a
-finite state Markov chain. \emph{Sankhya - Series A}, \bold{51}, 178-191.
+Prakasa Rao, B. L. S. and Kulperger, R. J. (1989). Bootstrapping a finite
+state Markov chain. \emph{Sankhya - Series A}, \bold{51}, 178-191.
 
 Rajarshi, M.B. (1990). Bootstrap in Markov-Sequences Based on Estimates of
-Transition Density. \emph{Annals of the Institute of Statistical Mathematics},
-\bold{42}, 253-268.
+Transition Density. \emph{Annals of the Institute of Statistical
+Mathematics}, \bold{42}, 253-268.
 }
 \seealso{
-\code{\link{blockboot}},
-\code{\link{regenboot}},
-\code{\link{findBestEpsilon}}.
+\code{\link{blockboot}}, \code{\link{regenboot}},
+\code{\link{find_best_epsilon}}.
 }
 \keyword{"Markov}
 \keyword{"Transition}

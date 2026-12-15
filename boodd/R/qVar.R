@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------
 # 
-# "qVar(x,alpha,bandwidth,kernel)" --
+# "q_var(x,alpha,bandwidth,kernel)" --
 # 
 # Quantile variance. If qa is the quantile for alpha, the quantile
 # variance is given by:
@@ -14,50 +14,47 @@
 # 
 # ------------------------------------------------------------------------
 ##
-#' @aliases qVar
-#' @title  Estimating Variance of a Quantile
-#' @description 
-#' This function calculates the quantile variance using kernel density estimation.
-#'
-#'
-#' @param x A numeric vector.
-#' @param alpha A numeric value from the interval \eqn{[0,1]} or a vector of probabilities.
-#' @param bandwidth A positive numeric value representing the kernel bandwidth smoothing parameter.
-#'  If \code{NULL}, bandwidth is estimated using unbiased cross-validation method.
-#' @param kernel A character string specifying the smoothing kernel to use:
-#'  \code{"gaussian"}, \code{"epanechnikov"}, or \code{"rectangular"}.
-#'
-#' @return A numeric vector containing the quantile variances.
-#'
-#' @details 
-#' If \code{qa} is the quantile of order \code{alpha}, the quantile
-#' variance \eqn{v} is given by:
-#' \deqn{v = \frac{\alpha(1 - \alpha)}{\hat{f}_{h}(qa)^2}}
-#' where
-#' \itemize{
-#'   \item \eqn{ \hat{f}_{h}(x) = \frac{1}{n \cdot h} \sum_{i=1}^{n} K\left(\frac{x - X_i}{h}\right)}, 
-#'   \item \eqn{h} is the bandwidth, 
-#'   \item \eqn{n} is the sample size.
-#' }
-#' @references 
-#'  Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
+#' Estimating Variance of a Quantile
 #' 
-#' Maritz, J. S. and Jarrett, R. G. (1978). A note on estimating the variance of 
-#' the sample median. \emph{Journal of the American Statistical Association}, \bold{73}, 194-196. 
+#' This function calculates the quantile variance using kernel density
+#' estimation.
+#' 
+#' If \code{qa} is the quantile of order \code{alpha}, the quantile variance
+#' \eqn{v} is given by: \deqn{v = \frac{\alpha(1 - \alpha)}{\hat{f}_{h}(qa)^2}}
+#' where \itemize{ \item \eqn{ \hat{f}_{h}(x) = \frac{1}{n \cdot h}
+#' \sum_{i=1}^{n} K\left(\frac{x - X_i}{h}\right)}, \item \eqn{h} is the
+#' bandwidth, \item \eqn{n} is the sample size. }
+#' 
+#' @param x A numeric vector.
+#' @param alpha A numeric value from the interval \eqn{[0,1]} or a vector of
+#' probabilities.
+#' @param bandwidth A positive numeric value representing the kernel bandwidth
+#' smoothing parameter. If \code{NULL}, bandwidth is estimated using unbiased
+#' cross-validation method.
+#' @param kernel A character string specifying the smoothing kernel to use:
+#' \code{"gaussian"}, \code{"epanechnikov"}, or \code{"rectangular"}.
+#' @return A numeric vector containing the quantile variances.
+#' @seealso \code{\link{boots}}, \code{\link{confint}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
+#' 
+#' Maritz, J. S. and Jarrett, R. G. (1978). A note on estimating the variance
+#' of the sample median. \emph{Journal of the American Statistical
+#' Association}, \bold{73}, 194-196.
+#' @keywords Quantile Variance
 #' @examples
-#' # Example usage of qVar function
+#' 
+#' # Example usage of q_var function
 #' data <- rnorm(100)
-#' qVar(data, 0.5)
-#'
-#' @seealso
-#' \code{\link{boots}}, \code{\link{confint}}.
-#' @keywords Variance Quantile
+#' q_var(data, 0.5)
+#' 
+#' 
 #' @export
 
 
 
-qVar <- function(x,alpha,bandwidth=NULL,kernel=c("gaussian","epanecbandwidthikov","rectangular")) {
+q_var <- function(x,alpha,bandwidth=NULL,kernel=c("gaussian","epanechnikov","rectangular")) {
   if (!is.vector(x)) {
     stop("x must be a vector")
   }

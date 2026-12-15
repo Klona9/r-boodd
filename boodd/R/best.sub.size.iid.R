@@ -1,11 +1,11 @@
 ##
 # ------------------------------------------------------------------------
 #
-# best.sub.size.iid(X, func, B=999, PLT=TRUE, qq=0.75,rep=FALSE, ...) 
+# best_sub_size_iid(X, func, B=999, PLT=TRUE, qq=0.75,rep=FALSE, ...) 
 #
 # ------------------------------------------------------------------------
 ##
-#' @aliases best.sub.size.iid
+#' @aliases best_sub_size_iid
 #' @title Optimal Block Subsampling or MOON Bootstrap Sizes for I.I.D. Data
 #' @description This function determines the optimal block size for subsampling 
 #' or moon bootstrap sizes 
@@ -13,11 +13,11 @@
 #' for independent and identically distributed (i.i.d.) data. It computes 
 #' Kolmogorov distances between consecutive subsampling (or moon bootstrap) distributions to 
 #' select the most suitable block size.
-#' @param X A numeric vector or data representing i.i.d. observations.
-#' @param func A function pplied to the blocks.
+#' @param x A numeric vector or data representing i.i.d. observations.
+#' @param func A function applied to the blocks.
 #' @param B An integer; the number of resampling replications.
 #'  Default is \eqn{999}.
-#' @param PLT Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
+#' @param plot Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
 #' versus subsampling sizes and intermediate regression results.
 #' @param qq A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 #' factor for subsampling sizes. Higher values result in more subsampling 
@@ -25,6 +25,7 @@
 #' @param rep Logical. If \code{TRUE}, performs moon bootstrap (subsampling with replacement). 
 #' If \code{FALSE} (default), performs subsampling without replacement.
 #' @param ... Optional additional arguments passed to the \code{func} function.
+#' @param X,PLT Former names of the arguments \code{x}, \code{plot} (deprecated, still accepted with a warning).
 #' @details This function implements a procedure based on the method proposed by Götze and Račkauskas (2001) and
 #' Bickel and Sakov (2008) for determining optimal subsampling sizes in i.i.d. case. It computes 
 #' a range of subsampling distributions or moon bootstrap distribution for sizes
@@ -38,7 +39,7 @@
 #' 
 #' @return Returns the optimal block size for subsampling or moon bootstrap.
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #' 
 #' Bickel, P., and Sakov, A. (2008). On the choice of m in the m out of n bootstrap and 
 #' confidence bounds for extrema. \emph{Statistica Sinica}, \bold{18} 967–985.
@@ -48,21 +49,30 @@
 #'  Institute of Mathematical Statistics, 
 #' pp. 286-310.
 #' 
-#' @seealso {\code{\link{block.sub}},
-#' \code{\link{rate.sub}},
-#' \code{\link{rate.block.sub}},
-#' \code{\link{best.block.sub.size}}}.
+#' @seealso {\code{\link{block_sub}},
+#' \code{\link{rate_sub}},
+#' \code{\link{rate_block_sub}},
+#' \code{\link{best_block_sub_size}}}.
 #' @keywords bootstrap
 #' @export
 #' @examples 
 #'  set.seed(12345)
 #'  n = 1000 # sample size
 #'  ts = rnorm(n)
-#'  bopt=best.sub.size.iid(ts,max)
+#'  bopt=best_sub_size_iid(ts,max)
 ##
 
 
-best.sub.size.iid<-function(X, func, B=999, PLT=TRUE, qq=0.75,rep=FALSE, ...)  {
+best_sub_size_iid<-function(x, func, B=999, plot=TRUE, qq=0.75,rep=FALSE, ..., X, PLT)  {
+  # Former argument names (deprecated) are still accepted
+  if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
+  if (!missing(x)) X <- x
+  if (!missing(PLT)) { .boodd_deprecated_arg("PLT", "plot"); plot <- PLT }
+  PLT <- plot
+  # Check the arguments
+  .boodd_check_data(X,"x")
+  .boodd_check_func(func)
+  .boodd_check_count(B)
   N=length(X)
   if (floor(-log(N)/log(qq))<3)  stop("choose an higher value for qq<1 (default=0.75)")                 
   TN=func(X,...)
@@ -74,7 +84,12 @@ best.sub.size.iid<-function(X, func, B=999, PLT=TRUE, qq=0.75,rep=FALSE, ...)  {
   
   T_table=matrix(0,n_b,B) # matrix with subsampling distribution for subsampling sizes l_b
   
-  for (i in 1:n_b)  T_table[i,]=sapply(rep(l_b[i],B), FUN=function(x){func(sample(X,size=x, replace=rep,...))})
+  for (i in 1:n_b) {
+    lb <- l_b[i]
+    for (j in 1:B) {
+      T_table[i,j] <- func(sample(X,size=lb, replace=rep,...))
+    }
+  }
   
   dist2= matrix(0,nrow=n_b-1, ncol=2)
   

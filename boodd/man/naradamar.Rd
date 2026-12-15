@@ -18,17 +18,17 @@ Nadaraya-Watson kernel estimator will be computed.}
 \item{bandwidth}{A positive numeric value representing the kernel bandwidth smoothing parameter.}
 }
 \value{
-Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy}, containing
+Returns a matrix of size \code{Sx}\eqn{\cdot}\code{Sy}, containing 
 the estimated transition densities on the grid.
 }
 \description{
-Calculates the Nadaraya-Watson estimator for estimating the transition densities
+Calculates the Nadaraya-Watson estimator for estimating the transition densities 
 of a Markov chain.
 }
 \details{
-The \code{naradamar} function computes the estimated transition densities
+The \code{naradamar} function computes the estimated transition densities 
 \eqn{f(x, y)} of a process \code{x} on a grid given by the \code{Sx} and \code{Sy}
-values. It utilizes a Nadaraya kernel-type
+values. It utilizes a Nadaraya kernel-type 
 estimator for the transition density, with a \code{bandwidth} provided by the user.
 }
 \examples{
@@ -42,8 +42,8 @@ res=naradamar(s,s,X,h)
 persp(s,s,res)
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted..
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
+Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 }
 \seealso{
 \code{\link{bandw1}}.

@@ -1,70 +1,71 @@
 # ------------------------------------------------------------------------
 # 
-# "jackVarField(arr,func,length.block,...)" --
+# "jack_var_field(arr,func,length.block,...)" --
 # 
 # Jackknife estimator of the variance of function 'func' for random fields.
 # 
 # ------------------------------------------------------------------------
-#' @aliases jackVarField
-#' @title Jackknife Variance for Random Fields Based on Blocks
-#' @description Estimates the variance of a statistic applied to random fields
-#'  using non-overlapping multidimensional blocks.
-#' @param arr 
-#' A multidimensional real-valued array; it represents a random field on a grid of
-#' dimension equal to dimension of the \code{arr}.
+#' Jackknife Variance for Random Fields Based on Blocks
+#' 
+#' Estimates the variance of a statistic applied to random fields using
+#' non-overlapping multidimensional blocks.
+#' 
+#' The \code{\link{jack_var_field}} function computes the jackknife variance
+#' estimator for random fields. It involves dividing the array into
+#' non-overlapping blocks of size specified by \code{length.block} and applying
+#' the function \code{func}, having output size equal to \emph{p}, to the data
+#' with each block removed in turn. Finally, an empirical variance of the
+#' obtained values is computed. This method is particularly useful for data
+#' with spatial or multidimensional structure.
+#' 
+#' @param arr A multidimensional real-valued array; it represents a random
+#' field on a grid of dimension equal to dimension of the \code{arr}.
 #' @param func The function applied to each bootstrap sample.
-#' @param length.block An integer or vector of integers; it specified the block lengths for blocks. If a
-#' scalar is provided, the same block length is used for all dimensions.
+#' @param length.block An integer or vector of integers; it specifies the block
+#' lengths for blocks. If a scalar is provided, the same block length is used
+#' for all dimensions.
 #' @param ... Optional additional arguments for the \code{func} function.
-#' @details The \code{\link{jackVarField}} function computes the jackknife variance 
-#' estimator for random fields. It involves dividing the array into non-overlapping blocks 
-#' of size specified by \code{length.block} and applying the function \code{func},
-#'  having output size equal to \emph{p}, to 
-#' the data with each block removed in turn. Finally, an empirical
-#' variance of the obtained values is computed.
-#'  This method is particularly useful for data with spatial or multidimensional
-#'   structure.
-#' @return Returns a scalar or a covariance matrix, depending on whether the function \code{func}
-#'         is univariate or multivariate. For a function returning a vector of length \emph{p},
-#'          the output will be a covariance matrix of size \emph{p x p}.
-#' @references 
-#' Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' @return Returns a scalar or a covariance matrix, depending on whether the
+#' function \code{func} is univariate or multivariate. For a function returning
+#' a vector of length \emph{p}, the output will be a covariance matrix of size
+#' \emph{p x p}.
+#' @seealso \code{\link{jack_var}}, \code{\link{jack_func}},
+#' \code{\link{blockboot}}, \code{\link{jack_var_block}},
+#' \code{\link{jack_func_regen}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
 #' 
-#' Carlstein, E. (1986). The use of subseries methods for estimating the variance 
-#' of a general statistic from a stationary time series. \emph{Annals of Statist.},
-#' \bold{14}, 1171-1179.
+#' Carlstein, E. (1986). The use of subseries methods for estimating the
+#' variance of a general statistic from a stationary time series. \emph{Annals
+#' of Statist.}, \bold{14}, 1171-1179.
 #' 
-#' Gray, H., Schucany, W. and Watkins, T. (1972). 
-#' \emph{The Generalized Jackknife Statistics}. 
-#' Marcel Dekker, New York.
+#' Gray, H., Schucany, W. and Watkins, T. (1972). \emph{The Generalized
+#' Jackknife Statistics}. Marcel Dekker, New York.
 #' 
-#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series. 
+#' Quenouille, M.H. (1949). Approximate tests of correlation in time-series.
 #' \emph{J. Roy. Statist. Soc., Ser. B}, \bold{11}, 68-84.
-#' 
-#' @seealso 
-#' \code{\link{jackVar}}, 
-#' \code{\link{jackFunc}},
-#' \code{\link{blockboot}},
-#' \code{\link{jackVarBlock}}, 
-#' \code{\link{jackFuncRegen}}.
-#' 
-#' @keywords 
-#' Jackknife Resampling "Statistical analysis" "Multidimensional Blocks"
-#' @export
+#' @keywords "Multidimensional "Statistical Blocks" Jackknife Resampling analysis"
 #' @examples
+#' 
 #' arr <- array(rnorm(1000), dim = c(10, 10, 10))
 #' func <- function(x) { mean(x) }
 #' length.block <- c(2, 2, 2)
-#' result <- jackVarField(arr, func, length.block) 
+#' result <- jack_var_field(arr, func, length.block) 
+#' 
+#' @export
 ##
-jackVarField <- function(arr,func,length.block,...) {
+jack_var_field <- function(arr,func,length.block,...) {
+  # Check the arguments
+  .boodd_check_data(arr,"arr",array.ok=TRUE)
+  .boodd_check_func(func)
+  .boodd_check_block(length.block,dim(arr),len=length(dim(arr)),strict=FALSE)
   if (any(is.nan(arr))) {
     stop("array contains NaNs")
   }
   # Test the value returned by func
   Tn <- func(arr,...)
-  if (!is.vector(Tn)) {
+  if (!is.vector(Tn) || is.list(Tn)) {
     stop("Function 'func' must return a vector")
   }
   p <- length(Tn)
@@ -90,23 +91,24 @@ jackVarField <- function(arr,func,length.block,...) {
   blens <- length.block
   bsize <- prod(blens)
   
-  # Build the tile indices as strings defining the covering
-  # of the array (exceeding values are trimmed)
-  tiles <- blockTiles(blens,dlens,canExceed=FALSE)
-  tnum <- length(tiles)
-  V <- as.vector(arr)
+  # Build linear indices for the non-overlapping blocks. This avoids
+  # reconstructing a full temporary array for each jackknife deletion.
+  idxarr <- array(seq_len(n),dim=dlens)
+  tileStarts <- expand.grid(lapply(seq_len(ndims), function(k) {
+    blens[k]*(seq_len(dlens[k]%/%blens[k])-1)+1
+  }), KEEP.OUT.ATTRS=FALSE)
+  tnum <- nrow(tileStarts)
+  blockIndices <- lapply(seq_len(tnum), function(i) {
+    ranges <- Map(function(start,len) start:(start+len-1),
+                  as.integer(tileStarts[i,]),blens)
+    as.vector(do.call("[", c(list(idxarr),ranges)))
+  })
+  data <- as.vector(arr)
   
   J <- matrix(nrow=tnum,ncol=p)
   for (i in 1:tnum) {
-    narr <- arr
-    # Indices of the current tile as string
-    tile <- tiles[i]
-    # Replace values to remove by NaN
-    cmd <- paste0("narr[",tile,"] <- NaN")
-    eval(parse(text=cmd))
-    # Indices of the items to remove		
-    bidx <- which(is.nan(narr))
-    Tni <- func(V[-bidx],...)
+    bidx <- blockIndices[[i]]
+    Tni <- func(data[-bidx],...)
     J[i,] <- (n*Tn - (n-bsize)*Tni)/bsize
   }
   muJ <- colMeans(J)

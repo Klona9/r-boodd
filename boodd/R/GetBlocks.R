@@ -1,6 +1,6 @@
 ## ------------------------------------------------------------------------
 # 
-# "GetBlocks(X, atom, m=min(X), M=max(X),func=sum,...)" 
+# "get_blocks(X, atom, m=min(X), M=max(X),func=sum,...)" 
 # 
 # Compute the division into the blocks for the atomic Markov chains.
 # and calculate the function func on each blocks
@@ -9,61 +9,60 @@
 # ------------------------------------------------------------------------
 ##
 
-#' @aliases GetBlocks
-#' @title Compute Block Splitting for Atomic Markov Chains
-#' @description Computes regenerative blocks for atomic 
-#' Markov chains.
-#' @param X A numeric vector representing a Markov chain.
+#' Compute Block Splitting for Atomic Markov Chains
+#' 
+#' Computes regenerative blocks for atomic Markov chains.
+#' 
+#' Identifies values in \code{X} equal to \code{atom} to determine regeneration
+#' times and creates regeneration blocks (or cycles). The function then assigns
+#' block numbers, counts observations in each block, and calculates various
+#' statistics for each block.
+#' 
+#' @param x A numeric vector representing a Markov chain.
 #' @param atom A numeric value; an atom of the Markov chain.
-#' @param m A numeric value; the lower truncation threshold 
-#' Default is the 5th percentile of \code{X}.
-#' @param M A numeric value; the upper truncation threshold 
-#' Default is the 95th percentile of \code{X}.
+#' @param m A numeric value; the lower truncation threshold. Default is the
+#' minimum of \code{x}.
+#' @param M A numeric value; the upper truncation threshold. Default is the
+#' maximum of \code{x}.
 #' @param func A function to apply to each block. Default is \code{sum}.
 #' @param ... Additional arguments passed to the function \code{func}.
-#' @details Identifies values in \code{X} equal to \code{atom} to 
-#' determines regeneration times and creates regeneration blocks (or cycles).
-#' The function then assigns block numbers, counts observations in each block, and calculates 
-#' various statistics for each block.
-#' @return Returns a list containing:
-#' \enumerate{
-#'   \item A data frame with the following columns:
-#'   \itemize{
-#'     \item \code{Time} - the index of each observation,
-#'     \item \code{X} - values of the process,
-#'     \item \code{Bnumber} - block number assigned to each observation,
-#'     \item \code{regen} - indicator (1 or 0) of regeneration times. 1 corresponds to
-#'     the regeneration time.
-#'   }
-#'   \item A matrix summarizing block characteristics with the following columns:
-#'   \itemize{
-#'     \item \code{Block number} - the block index,
-#'     \item \code{Block length} - number of observations in the block,
-#'     \item \code{Truncated sum} - the value of \code{func} applied to truncated 
-#'     observations in the block,
-#'     \item \code{Valid points} - number of observations within the truncation thresholds,
-#'     \item \code{Winsorized value} - the Winsorized value of \code{func} applied to the block,
-#'     \item \code{Start index} - the starting index of the block,
-#'     \item \code{End index} -  the ending index of the block.
-#'   }
-#'   \item \code{Total blocks} - the total number of regeneration blocks.
-#' }
-#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted. 
+#' @param X Former name of the argument \code{x} (deprecated, still accepted
+#' with a warning).
+#' @return Returns a list containing: \enumerate{ \item A data frame with the
+#' following columns: \itemize{ \item \code{Time} - the index of each
+#' observation, \item \code{X} - values of the process, \item \code{Bnumber} -
+#' block number assigned to each observation, \item \code{regen} - indicator (1
+#' or 0) of regeneration times. 1 corresponds to the regeneration time. } \item
+#' A matrix summarizing block characteristics with the following columns:
+#' \itemize{ \item \code{Block number} - the block index, \item \code{Block
+#' length} - number of observations in the block, \item \code{Truncated sum} -
+#' the value of \code{func} applied to truncated observations in the block,
+#' \item \code{Valid points} - number of observations within the truncation
+#' thresholds, \item \code{Winsorized value} - the Winsorized value of
+#' \code{func} applied to the block, \item \code{Start index} - the starting
+#' index of the block, \item \code{End index} - the ending index of the block.
+#' } \item \code{Total blocks} - the total number of regeneration blocks. }
+#' @seealso \code{\link{find_best_epsilon}}, \code{\link{ftrunc}},
+#' \code{\link{regenboot}}, \code{\link{small_ensemble}}.
+#' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+#' Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+#' submitted.
+#' @keywords "Markov "Regenerative Atom Block Bootstrap" chains"
+#' @examples
 #' 
-#' @seealso \code{\link{findBestEpsilon}}, \code{\link{ftrunc}},
-#' \code{\link{regenboot}}, \code{\link{smallEnsemble}}.
-#' @keywords "Regenerative Block Bootstrap" "Markov chains" Atom
-#' @export
-#' @examples 
-#' X = genMM1(1000, 1, 2)
-#' blocks = GetBlocks(X, 0, func=sum) # compute sum over all blocks (without truncation)
+#' X = gen_mm1(1000, 1, 2)
+#' blocks = get_blocks(X, 0, func=sum) # compute sum over all blocks (without truncation)
 #' # compute sum over all blocks (with truncation over quantiles of order 5% and 95%)
-#' blocks = GetBlocks(X, 0, func=sum,m=quantile(X,0.05),M=quantile(X,0.95)) 
+#' blocks = get_blocks(X, 0, func=sum,m=quantile(X,0.05),M=quantile(X,0.95)) 
 #' 
+#' 
+#' @export
 
 
-GetBlocks<-function(X, atom,m=min(X),M=max(X),func=sum,...) {
+get_blocks<-function(x, atom,m=min(x),M=max(x),func=sum,..., X) {
+  # Former argument names (deprecated) are still accepted
+  if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
+  if (!missing(x)) X <- x
   # Fix a level of truncation m and M for robustified estimators, by default min  and max , there is no truncation
   
   # Check if 'atom' is numeric and not empty
@@ -95,18 +94,21 @@ GetBlocks<-function(X, atom,m=min(X),M=max(X),func=sum,...) {
   First=matrix(0,nb,1)
   debX=matrix(0,nb,1)
   finX=matrix(0,nb,1)
+  block_indices <- split(seq_along(Bnumber),Bnumber)
   
   for (i in 1:nb)
   {
-    aux=matrix(dataset[dataset[,3]==i,1:2], ncol=2)
-    First[i]=sum((aux[,2]<=M)&(m<=aux[,2])) #number of non-truncated points outside [m,M]
-    Submax[i]=func(aux[(aux[,2]<=M)&(aux[,2]>=m),2])   # truncated sum on blocks
-    Submax_1[i]=func(aux[(aux[,2]<=M)&(aux[,2]>=m),2])+func((aux[,2]>M)*M) +func((aux[,2]<m)*m)
+    idx <- block_indices[[as.character(i)]]
+    vals <- X[idx]
+    valid <- (vals<=M)&(m<=vals)
+    First[i]=sum(valid) #number of non-truncated points outside [m,M]
+    Submax[i]=func(vals[valid])   # truncated sum on blocks
+    Submax_1[i]=func(vals[valid])+func((vals>M)*M) +func((vals<m)*m)
     # winzorized value of the function func on blocks (large value replaced by M, small value replace by m)   
     
-    lB[i]=nrow(aux)
-    debX[i]=aux[1,1]
-    finX[i]=aux[nrow(aux),1]
+    lB[i]=length(idx)
+    debX[i]=idx[1]
+    finX[i]=idx[length(idx)]
   }
   Block=cbind(1:nb,lB,Submax,First,Submax_1,debX,finX)
   return(list(dataset, Block, l_n))

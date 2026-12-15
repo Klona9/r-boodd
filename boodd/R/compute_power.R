@@ -19,16 +19,16 @@
 #' alternative hypothesis.
 #' @param alpha A numeric value in \eqn{(0,1)}; type I error rate of the test.
 #' @details The function calculates the proportion of values of the alternative 
-#' distribution that falls into the critical region determined by the distribution 
+#' distribution that fall into the critical region determined by the distribution 
 #' under the null for an error rate \code{alpha}. 
 #' @return A numeric value estimating the power of the test.
 #' @references Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for 
-#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+#' Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) - submitted.
 #' 
 #' Beran, R. (1986). Simulated Power Functions. \emph{The Annals of Statistics}, \bold{14}, 
 #' 151-173.
 #' @seealso \code{\link{pkc}}, \code{\link{bootglm}}, \code{\link{bootsemi}}.
-#' @keywords Bootstrap, Test, Power.
+#' @keywords Bootstrap Test Power.
 #' @examples 
 #' # Generate two normally distributed samples as null and alternative distributions
 #' set.seed(123)
@@ -41,9 +41,10 @@
 #' @export
 ##
 compute_power <- function(null_dist, alt_dist, alpha) {
-  power1 <- sum(alt_dist < quantile(null_dist, alpha/2)) /length(null_dist)
+  q <- quantile(null_dist, c(alpha/2, 1-alpha/2))
+  power1 <- sum(alt_dist < q[1]) /length(null_dist)
   
-  power2 <- sum(alt_dist > quantile(null_dist, 1-alpha/2))/length(null_dist)
+  power2 <- sum(alt_dist > q[2])/length(null_dist)
   
   power=power1+power2
   return(power)

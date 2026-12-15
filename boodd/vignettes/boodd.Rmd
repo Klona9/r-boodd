@@ -1,0 +1,193 @@
+---
+title: "Bootstrap for dependent data with boodd"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bootstrap for dependent data with boodd}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+```
+
+The **boodd** package accompanies the book *Bootstrap for Dependent Data, with
+an R Package* (Bertail and Dudek). It implements bootstrap, subsampling and
+jackknife methods for i.i.d. data, stationary and periodically correlated time
+series, Markov chains, random fields and the frequency domain. This vignette
+shows a typical workflow for each type of data. The number of bootstrap
+replications `B` is kept small so that the vignette builds quickly; in practice
+use `B = 999` or more.
+
+```{r}
+library(boodd)
+```
+
+## The boodd class and its methods
+
+All functions that produce a bootstrap or subsampling distribution of a
+statistic return an object of class `boodd`, with the replicates in the
+component `s` and the value of the statistic on the original data in `Tn`. The
+same generic functions can therefore be used whatever the method.
+
+```{r}
+set.seed(1)
+x <- rnorm(100)
+mv <- function(z) c(mean = mean(z), var = var(z))  # several statistics at once
+b <- boots(x, mv, B = 299)
+b                    # print(): kind, replications, bias and standard error
+summary(b)           # bias, variance, standard error and quantiles
+confint(b, method = "bperc")
+```
+
+`plot(b)` draws the bootstrap distribution of each component of the statistic.
+The m out of n bootstrap and subsampling are obtained with the arguments `moon`
+and `replace`:
+
+```{r}
+bm <- boots(x, max, B = 299, moon = 30)                   # m out of n bootstrap
+bs <- boots(x, max, B = 299, moon = 30, replace = FALSE)  # subsampling
+```
+
+## Block bootstrap for stationary time series
+
+For dependent data the observations are resampled in blocks. The block length
+can be chosen with `b_star()` (Politis and White, 2004), which returns the
+optimal (expected) block length for the stationary bootstrap and for the
+circular (or moving) block bootstrap.
+
+```{r}
+set.seed(2)
+y <- arima.sim(list(ar = 0.6), n = 300)
+(bl <- b_star(y))
+mbb <- blockboot(y, mean, B = 299, length.block = bl[2], method = "movingblock")
+cbb <- blockboot(y, mean, B = 299, length.block = bl[2], method = "circular")
+sb  <- blockboot(y, mean, B = 299, length.block = bl[1], method = "stationary")
+iid <- boots(y, mean, B = 299)
+# the i.i.d. bootstrap underestimates the variance of the mean of a dependent series
+sapply(list(iid = iid, MBB = mbb, CBB = cbb, SB = sb), function(o) sd(o$s))
+```
+
+## Jackknife and bootstrap-t intervals
+
+`jack_var()` and `jack_var_block()` compute jackknife estimators of the variance.
+The functions `jack_func()` and `jack_func_block()` build a statistic that returns
+both the value and its jackknife variance; bootstrapping it gives the
+bootstrap-t confidence intervals.
+
+```{r}
+jack_var_block(y, mean, length.block = bl[2])
+bt <- blockboot(y, jack_func_block(mean, bl[2]), B = 199, length.block = bl[2],
+                method = "circular")
+confint(bt, method = "tboot")
+```
+
+## Periodically correlated time series
+
+For series with a seasonal (periodic) structure, the Generalized Seasonal Block
+Bootstrap (`blockboot_seasonal()`) and the Extension of the Moving Block
+Bootstrap (`embb_sample()`) keep the periodic structure. `bopt_circy()` selects
+the block length for the overall mean or the seasonal means.
+
+```{r}
+set.seed(3)
+n <- 480; d <- 12
+z <- arima.sim(list(ar = 0.5), n = n)
+xs <- ts(cos(2 * pi * (1:n) / d) + z * (1 + 0.5 * cos(2 * pi * (1:n) / d)), frequency = d)
+(b_mean <- bopt_circy(xs, d, parameter = "mean", method = "GSBB"))
+g <- blockboot_seasonal(xs, mean, B = 199, length.block = b_mean, d = d, method = "GSBB")
+summary(g)
+seasonal_mean(xs, d)[1:4]
+e <- embb_sample(xs, length.block = 2 * d)   # one EMBB sample with its time indices
+seasonal_mean(e, d)[1:4]
+```
+
+## Markov chains: regenerative bootstrap
+
+For an atomic Markov chain, such as the MM1 queue with atom 0, the trajectory is
+split into independent regenerative blocks, which are resampled by `regenboot()`.
+
+```{r}
+set.seed(4)
+q <- gen_mm1(300, 1, 2)
+r <- regenboot(q, mean, B = 199, atom = 0)
+confint(r, method = "bperc")
+```
+
+For a general (non-atomic) chain, an artificial atom is built from a small set
+chosen by `find_best_epsilon()` (approximate regenerative block bootstrap).
+
+```{r}
+sm <- find_best_epsilon(as.numeric(y), s = 0)
+ar <- regenboot(as.numeric(y), mean, B = 199, small = sm)
+summary(ar)
+```
+
+## Frequency domain bootstrap
+
+`freqboot()` resamples the periodogram to approximate the distribution of
+ratio statistics of the spectral density, e.g. the lag-one autocorrelation
+$\int \cos(\lambda) f(\lambda) d\lambda / \int f(\lambda) d\lambda$.
+`aidedboot()` and `tft_boot()` are two alternatives.
+
+```{r}
+XI <- list(cos, function(u) 1)
+ratio <- function(a, b) a / b
+fdb <- freqboot(y, XI, ratio, B = 199)
+afb <- aidedboot(y, XI, ratio, B = 199)
+c(FDB = sd(fdb$s), AFB = sd(afb$s))
+tft <- tft_boot(y, func = function(u) acf(u, plot = FALSE)$acf[2], B = 99, option = "local")
+summary(tft)
+```
+
+## Random fields
+
+Random fields are arrays; blocks are rectangles (one length per dimension).
+
+```{r}
+set.seed(5)
+field <- array(rnorm(30 * 30), c(30, 30))
+fb <- fieldboot(field, mean, B = 99, length.block = c(5, 5))
+summary(fb)
+jack_var_field(field, mean, length.block = 5)
+```
+
+## Subsampling
+
+Subsampling only requires that the statistic has a limiting distribution, but
+the subsampling distribution must be rescaled with the rate of convergence. The
+objects returned by `block_sub()` and `field_sub()` therefore have the attribute
+`subsampling = TRUE` and are not accepted by `confint()`; `rate_sub()` and
+`rate_block_sub()` estimate the rate and return the rescaled distribution.
+
+```{r}
+bsub <- block_sub(as.numeric(y), mean, length.block = 20)
+summary(bsub)
+rs <- rate_block_sub(as.numeric(y), mean, plot = FALSE)
+rs[[1]]   # estimated rate of convergence (the true rate for the mean is 1/2)
+confint(rs[[3]], method = "bperc")
+```
+
+## Parallel computation
+
+The main bootstrap functions accept the arguments `parallel` (`"no"`,
+`"multicore"` or `"snow"`), `ncpus` and `cl`. The bootstrap samples are always
+drawn in the main R process, so the results are identical to the sequential
+ones for a given seed; only the evaluations of the statistic are distributed,
+which pays off when the statistic is expensive.
+
+```{r, eval = FALSE}
+set.seed(6)
+b1 <- blockboot(y, mean, B = 999, length.block = 10)
+set.seed(6)
+b2 <- blockboot(y, mean, B = 999, length.block = 10, parallel = "snow", ncpus = 2)
+identical(b1$s, b2$s)
+```
+
+## References
+
+Bertail, P. and Dudek, A. E. (2025). *Bootstrap for Dependent Data, with an R Package*
+(by Bernard Desgraupes and Karolina Łukasiewicz). Submitted manuscript.
+
+Politis, D. N. and White, H. (2004). Automatic block-length selection for the
+dependent bootstrap. *Econometric Reviews*, 23, 53-70.

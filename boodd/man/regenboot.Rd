@@ -12,8 +12,13 @@ regenboot(
   atom,
   small = NULL,
   s = median(x),
-  plotIt = FALSE,
-  moon = length(x)
+  plot = FALSE,
+  moon = length(x),
+  fast.random = FALSE,
+  parallel = c("no", "multicore", "snow"),
+  ncpus = getOption("boodd.ncpus", 1L),
+  cl = NULL,
+  plotIt
 )
 }
 \arguments{
@@ -25,56 +30,93 @@ regenboot(
 
 \item{...}{Optional additional arguments for the \code{func} function.}
 
-\item{atom}{A numeric value or a string; an atom of the Markov chain in the atomic case.}
+\item{atom}{A numeric value or a string; an atom of the Markov chain in the
+atomic case.}
 
-\item{small}{An object of class \code{\link{smallEnsemble}}.
-It can be created optimally using the function \code{\link{findBestEpsilon}}.}
+\item{small}{An object of class \code{\link{small_ensemble}}. It can be
+created optimally using the function \code{\link{find_best_epsilon}}.}
 
-\item{s}{A real number specifying the center of the small set. Default is the median of \code{x}.}
+\item{s}{A real number specifying the center of the small set. Default is
+the median of \code{x}.}
 
-\item{plotIt}{Logical. If \code{TRUE} then the function returns a plot of the time
-series with the approximative regenerative blocks. Does not plot anything in
-the atomic case.
-Default is \code{FALSE}.}
+\item{plot}{Logical. If \code{TRUE} then the function returns a plot of the
+time series with the approximative regenerative blocks. Does not plot
+anything in the atomic case. Default is \code{FALSE}.}
 
-\item{moon}{A positive integer. Default is length of \code{x}.
-\code{moon} should be smaller than the length of \code{x}, then it creates bootstrap
-samples of size \code{moon}.}
+\item{moon}{A positive integer. Default is length of \code{x}. \code{moon}
+should be smaller than the length of \code{x}, then it creates bootstrap
+samples of size \code{moon}: the statistic is computed on the first
+\code{moon} observations of each regenerative pseudo-trajectory (m out of n
+regenerative bootstrap), both in the atomic and in the small set case.}
+
+\item{fast.random}{Logical. Default is \code{FALSE}. In the atomic case,
+\code{TRUE} uses a faster native block-drawing path. This changes the random
+number stream for a fixed seed compared with the default path, but targets
+the same bootstrap distribution.}
+
+\item{parallel}{A character string; the type of parallel computation used to
+evaluate \code{func} on the bootstrap samples: \code{"no"} (default,
+sequential), \code{"multicore"} (forked processes) or \code{"snow"} (a
+socket cluster). \code{"snow"} works on all platforms; on Windows
+\code{"multicore"} is replaced by \code{"snow"}. See Details.}
+
+\item{ncpus}{A positive integer; the number of processes used in parallel
+computation. Default is \code{getOption("boodd.ncpus", 1L)}.}
+
+\item{cl}{An optional cluster created by
+\code{\link[parallel]{makeCluster}}, used when \code{parallel = "snow"}. If
+\code{NULL}, a cluster of \code{ncpus} local processes is created for the
+duration of the call.}
+
+\item{plotIt}{Former name of the argument \code{plot} (deprecated, still
+accepted with a warning).}
 }
 \value{
-returns an object of class \code{boodd}.
+Returns an object of class \code{boodd}.
 }
 \description{
-Performs regenerative block bootstrap and approximately regenerative
-block bootstrap on a Markov chain, either in the atomic case
-or in the general Harris case.
+Performs regenerative block bootstrap and approximately regenerative block
+bootstrap on a Markov chain, either in the atomic case or in the general
+Harris case.
 }
 \details{
 This function \code{regenboot} implements two different kinds of
-regenerative bootstrap:
-\itemize{
-\item \emph{A regenerative block bootstrap} used for atomic Markov
-chains.
-\item \emph{An approximate regenerative block bootstrap} used to bootstrap
-Harris recurrent Markov chains
-based on a given small set of the form \eqn{[s-eps,s+eps]} where \emph{s}
-is the center and \emph{eps} the radius.
-}
+regenerative bootstrap: \itemize{ \item \emph{A regenerative block
+bootstrap} used for atomic Markov chains. \item \emph{An approximate
+regenerative block bootstrap} used to bootstrap Harris recurrent Markov
+chains based on a given small set of the form \eqn{[s-eps,s+eps]} where
+\emph{s} is the center and \emph{eps} the radius. }
 
 One must specify either the \code{atom} argument or the \code{small}
 argument. In the first case, \code{atom} is the state used to split the
 Markov chain into blocks ending with the atom. In the second case,
 \code{small} is an object of class \code{smallEnsemble} representing the
-small ensemble. Such objects are typically
-obtained using the \code{findBestEpsilon} function but may also be constructed
-manually using the \code{smallEnsemble} function.
+small ensemble. Such objects are typically obtained using the
+\code{find_best_epsilon} function but may also be constructed manually using
+the \code{small_ensemble} function.
+
+The optional \code{fast.random = TRUE} mode is available only for the atomic
+case. It is intended for simulations where distributional equivalence is
+more important than reproducing the same bootstrap sample obtained with the
+default implementation and the same seed.
+
+With \code{parallel = "multicore"} or \code{"snow"}, the evaluations of
+\code{func} are distributed over \code{ncpus} processes. The bootstrap
+samples are still generated in the main R session, so for a given seed the
+result is the same as with \code{parallel = "no"}, whatever the number of
+processes (provided \code{func} does not itself use random numbers).
+Parallel computation is worthwhile only when \code{func} is expensive to
+evaluate. With \code{"snow"}, the packages and global objects needed by
+\code{func} must be available in the worker processes; see the Details of
+\code{\link{boots}}.
 }
 \examples{
-\dontrun{
+
+\donttest{
 B <- 299
 n <- 200
 
-# Atomic Boostrap
+# Atomic Bootstrap
 acgt <- c("A","C","G","T")
 probs <- c(.3,.1,.3,.3)
 atom <- "C"
@@ -91,35 +133,35 @@ plot(boo)
 # Approximate regenerative bootstrap with estimated small set
 ar <- arima.sim(list(c(1,0,0),ar=0.6),n=500)
 # Find the small ensemble with the largest number of regenerations
-sm <- findBestEpsilon(ar,s=0,plotIt=TRUE)
+sm <- find_best_epsilon(ar,s=0,plot=TRUE)
 # Approximate regenerative bootstrap of the mean
-rboo <- regenboot(ar,mean,small=sm,B=999, plotIt=TRUE)
+rboo <- regenboot(ar,mean,small=sm,B=999, plot=TRUE)
 # Plot the corresponding bootstrap distribution
 plot(rboo)
 # Compute the bootstrap percentile confidence interval
 confint(rboo)
 }
+
 }
 \references{
-Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for
-Dependent Data, with an R package} (by Bernard Desgraupes and Karolina Marek) - submitted.
+Bertail, P. and Dudek, A. (2025). \emph{Bootstrap for Dependent
+Data, with an R package} (by Bernard Desgraupes and Karolina Łukasiewicz) -
+submitted.
 
-Bertail, P., Clémençon, S. (2006a). Regenerative Block
-Bootstrap for Markov Chains. \emph{Bernoulli},  \bold{12}, 689-712.
+Bertail, P., Clémençon, S. (2006a). Regenerative Block Bootstrap for Markov
+Chains. \emph{Bernoulli}, \bold{12}, 689-712.
 
-Bertail, P. and Clémençon, S. (2006b).
-Regeneration-based statistics for Harris recurrent
-Markov chains.
-\emph{Lecture notes in Statistics}, vol. \bold{187}, pp. 1-54, Springer.
+Bertail, P. and Clémençon, S. (2006b). Regeneration-based statistics for
+Harris recurrent Markov chains. \emph{Lecture notes in Statistics}, vol.
+\bold{187}, pp. 1-54, Springer.
 
 Radulović, D. (2004). Renewal type bootstrap for Markov chains. \emph{Test},
 \bold{13}, 147-192.
 }
 \seealso{
-\code{\link{boots}},
-\code{\link{blockboot}},
-\code{\link{plot.boodd}},
-\code{\link{confint.boodd}}, \code{\link{findBestEpsilon}},\code{\link{smallEnsemble}}.
+\code{\link{boots}}, \code{\link{blockboot}},
+\code{\link{plot.boodd}}, \code{\link{confint.boodd}},
+\code{\link{find_best_epsilon}},\code{\link{small_ensemble}}.
 }
 \keyword{"Approximative}
 \keyword{"Atom"}
