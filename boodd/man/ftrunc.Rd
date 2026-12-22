@@ -4,12 +4,14 @@
 \alias{ftrunc}
 \title{Robust Estimators of the Mean Based on Regeneration Blocks.}
 \usage{
-ftrunc(x, atom, m = quantile(x, 0.05), M = quantile(x, 0.95), trunc, atom_f)
+ftrunc(x, atom_f, m = quantile(x, 0.05), M = quantile(x, 0.95), trunc, atom)
 }
 \arguments{
 \item{x}{A vector or time series.}
 
-\item{atom}{A numeric value specifying an atom of the Markov chain.}
+\item{atom_f}{A numeric value specifying an atom of the Markov chain. The
+name differs from the argument \code{atom} of \code{\link{regenboot}}, so
+that \code{ftrunc} can be bootstrapped by \code{regenboot}.}
 
 \item{m}{A numeric value; the lower truncation threshold. Default is the 5th
 percentile of \code{x}.}
@@ -20,7 +22,7 @@ percentile of \code{x}.}
 \item{trunc}{A numeric value specifying the truncation threshold for
 computing the truncated and Winsorized means of the block length.}
 
-\item{atom_f}{Former name of the argument \code{atom} (deprecated, still
+\item{atom}{Former name of the argument \code{atom_f} (deprecated, still
 accepted with a warning).}
 }
 \value{
@@ -61,7 +63,7 @@ mu=0.8 # departure rate
 X = gen_mm1(n,lambda,mu) # generate MM1 queue
 atom = 0 # specify the atom
 trunc = 30 # set truncation threshold
-result = ftrunc(x=X, atom=atom, m=0, trunc = trunc) # apply function
+result = ftrunc(x=X, atom_f=atom, m=0, trunc = trunc) # apply function
 print(result)
 
 

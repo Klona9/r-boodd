@@ -2,8 +2,8 @@ Package: boodd
 Type: Package
 Title: Functions for the Book "Bootstrap for Dependent Data, with an R
         Package"
-Version: 0.2.0
-Date: 2026-12-15
+Version: 0.2.1
+Date: 2026-12-22
 Authors@R: c(person("Patrice", "Bertail", role = c("aut","ctb"),
         email = "patrice.bertail@gmail.com"), 
         person("Bernard", "Desgraupes", role = c("aut")),
@@ -90,7 +90,7 @@ Config/testthat/edition: 3
 NeedsCompilation: yes
 RoxygenNote: 7.3.2
 Encoding: UTF-8
-Packaged: 2026-12-15 17:19:22 UTC; claude
+Packaged: 2026-12-22 10:08:12 UTC; claude
 Author: Patrice Bertail [aut, ctb],
   Bernard Desgraupes [aut],
   Anna Dudek [aut, ctb],

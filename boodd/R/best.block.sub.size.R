@@ -15,7 +15,7 @@
 #' @param x A numeric vector or time series data.
 #' @param func A function applied to the blocks.
 #' @param plot Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
-#' versus subsampling sizes.
+#' versus subsampling sizes. It must be given with its full name, since it follows the \code{...} argument.
 #' @param qq A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 #' factor for subsampling sizes. Higher values result in more subsampling 
 #' distributions being computed. Default is \eqn{0.75}.
@@ -50,7 +50,7 @@
 #'  bopt1=best_block_sub_size(ts,mean)
 ##
 
-best_block_sub_size<-function(x, func, plot=TRUE, qq=0.75, ..., X, PLT)  {
+best_block_sub_size<-function(x, func, qq=0.75, ..., plot=TRUE, X, PLT)  {
   # Former argument names (deprecated) are still accepted
   if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
   if (!missing(x)) X <- x
@@ -70,7 +70,7 @@ best_block_sub_size<-function(x, func, plot=TRUE, qq=0.75, ..., X, PLT)  {
   T_table=matrix(0,n_b,N) # matrix with subsampling distribution for subsampling sizes l_b
   
   for (i in 1:n_b) { # use circular block bootstrap (the number of replication is the same whatever the subsampling size)
-    T_table[i,]=.block_sub_values(as.vector(X),func,l_b[i],method="circular")
+    T_table[i,]=.block_sub_values(as.vector(X),func,l_b[i],method="circular",...)
   }
   dist2= matrix(0,nrow=n_b-1, ncol=2)
   

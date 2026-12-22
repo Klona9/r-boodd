@@ -24,8 +24,11 @@ bopt_circy(
 \item{period}{An integer; period length of \code{x}.}
 
 \item{plot}{Logical. If \code{TRUE} the function plots the estimated Mean Square Error (MSE)
-of the bootstrap variance estimator for the admissible block lengths. By default
-it is equal to \code{FALSE}.}
+of the bootstrap variance estimator for the admissible block lengths. The
+block lengths smaller than the lower bound of the selection (the bandwidth of
+the flat-top lag window, or the period for the EMBB and CEMBB), which cannot
+be selected, are shown in grey and the lower bound is marked by a dashed
+vertical line. By default it is equal to \code{FALSE}.}
 
 \item{parameter}{The possible bopt_circy parameters are:
 \itemize{

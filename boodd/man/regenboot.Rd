@@ -28,7 +28,7 @@ regenboot(
 
 \item{B}{A positive integer; the number of bootstrap replications.}
 
-\item{...}{Optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function. Their names must differ from the names of the other arguments of \code{regenboot} and must not be abbreviations of them (for instance, \code{plot = FALSE} would be matched to the argument \code{plot}).}
 
 \item{atom}{A numeric value or a string; an atom of the Markov chain in the
 atomic case.}

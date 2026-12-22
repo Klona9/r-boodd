@@ -21,8 +21,12 @@
 #' outlier.
 #' @details The M/M/1 waiting time is defined as follows
 #' \deqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
-#' where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with 
-#' parameters \code{lambda} and \code{mu}, respectively. 
+#' where \eqn{U_t}, the service time of customer \eqn{t}, and \eqn{V_t}, the time
+#' between the arrivals of customers \eqn{t} and \eqn{t+1}, are independent
+#' exponentially distributed random variables with rates \code{mu} and
+#' \code{lambda}, respectively. The process starts at \eqn{X_1=0}. When
+#' \code{lambda < mu}, the chain is positive recurrent, \eqn{0} is an atom, and
+#' the stationary mean waiting time equals \eqn{\lambda/(\mu(\mu-\lambda))}.
 #' 
 #' @return A numeric vector of length \code{n+1}, representing the waiting time of 
 #' customer \eqn{i} arriving at time \eqn{T_i}.
@@ -129,8 +133,10 @@ gen_etarch<-function(n,alpha1,alpha2,beta)
 #' @param n A positive integer; the length of the simulated process.
 #' @param p A positive integer; the order of the simulated process.
 #' @param alpha A numeric vector whose components belong to the interval \eqn{(0,1)};
-#'  parameters of the thinning operator (see details below).
-#' @param Y A non-negative integer; the initial value of the process.
+#'  parameters of the thinning operator (see details below). Only its first
+#'  \code{p} components are used.
+#' @param Y A non-negative integer; the initial value of the process, used for
+#' \eqn{Y_0,\dots,Y_{1-p}}.
 #' @param p2 A numeric value between \eqn{0} and \eqn{1}; parameter
 #' of the Bernoulli distribution (see details below).
 #' @param lamb A positive numeric value; parameter of the Poisson distribution (see details below).
@@ -169,9 +175,14 @@ gen_etarch<-function(n,alpha1,alpha2,beta)
 #' X = zi_inar_process(70, 2, c(0.1,0.1), Y = 1, p2 = 0.2, lamb = 0.7)
 #' plot(X, type="l")
 ##
+# Y_t = alpha_1 o Y_{t-1} + ... + alpha_p o Y_{t-p} + V_t, where alpha o Y is a
+# Binomial(Y, alpha) variable and V_t = B_t U_t (zero-inflated Poisson);
+# Y is the common initial value Y_0 = ... = Y_{1-p}.
 zi_inar_process <- function(n, p, alpha, Y = 1, p2, lamb){
-  if ( (p%%1!=0) || (p<0)) {
+  if ( (p%%1!=0) || (p<1)) {
     stop("Parameter 'p' must be a natural, possitive number.")}
+  if ( length(alpha) < p) {
+    stop("Parameter 'alpha' must have at least 'p' elements.")}
   if ( sum(alpha <0)+ sum(alpha>1)>0) {
     stop("Parameter 'alpha' must be a number between 0 and 1.")}
   if ( (Y%%1!=0) || (Y<0)) {
@@ -180,11 +191,16 @@ zi_inar_process <- function(n, p, alpha, Y = 1, p2, lamb){
     stop("Parameter 'p2' must be a number between 0 and 1.")}
   if ( (lamb<0) ) {
     stop("Parameter 'lamb' must be possitive.")}
+  # zero-inflated Poisson innovations V_t = B_t U_t
   U = rpois(n = n, lambda = lamb)
   B = rbinom(n, 1, 1-p2)
   V = U*B
-  probs <- rep(alpha[seq_len(p)], times = seq_len(p))
-  Z <- rowSums(matrix(rbinom(n * length(probs), 1, rep(probs, n)),
-                      nrow = n, byrow = TRUE))
-  res <- V + Z
+  alpha <- alpha[seq_len(p)]
+  res <- numeric(n)
+  past <- rep(Y, p) # (Y_{t-1}, ..., Y_{t-p}), initial values equal to Y
+  for (t in seq_len(n)) {
+    # thinning: alpha_i o Y_{t-i} is Binomial(Y_{t-i}, alpha_i)
+    res[t] <- sum(rbinom(p, past, alpha)) + V[t]
+    past <- c(res[t], past)[seq_len(p)]
+  }
   return(res)}

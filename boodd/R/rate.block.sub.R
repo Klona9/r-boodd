@@ -23,11 +23,12 @@
 #' @param func The function to be estimated using block subsampling.
 #' @param n_b A positive integer; the number of subsampling distributions to be
 #' constructed, with block sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to
-#' \eqn{\lfloor n^{3/4}\rfloor}, where \eqn{n} is the sample size.
+#' \eqn{\lfloor n^{3/4}\rfloor}, where \eqn{n} is the sample size. A warning is issued if \code{n_b} is smaller than 6, since the
+#' estimation of the rate may then fail or be unreliable.
 #' @param q A numeric value in the interval \eqn{(0.5, 1)}; it is used to
 #' calculate the interquantile range which estimates the rate of convergence.
 #' @param plot A logical value; By default it is \code{TRUE}, plots graphics
-#' and intermediate regression results.
+#' and intermediate regression results. It must be given with its full name, since it follows the \code{...} argument.
 #' @param ... Additional arguments for the \code{func} function.
 #' @param X,PLT Former names of the arguments \code{x}, \code{plot}
 #' (deprecated, still accepted with a warning).
@@ -57,7 +58,7 @@
 #' @export
 
 
-rate_block_sub<-function(x, func, n_b=99, q=0.75, plot=TRUE, ..., X, PLT) {
+rate_block_sub<-function(x, func, n_b=99, q=0.75, ..., plot=TRUE, X, PLT) {
   # Former argument names (deprecated) are still accepted
   if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
   if (!missing(x)) X <- x
@@ -66,7 +67,13 @@ rate_block_sub<-function(x, func, n_b=99, q=0.75, plot=TRUE, ..., X, PLT) {
   # Check the arguments
   .boodd_check_data(X,"x")
   .boodd_check_func(func)
-  
+  # With very few subsampling sizes the regressions used to estimate the
+  # rate cannot be computed or are unreliable
+  if (n_b < 6) {
+    warning("Argument 'n_b' is too small (n_b < 6): the estimation of the rate ",
+            "may fail or be unreliable. Use a larger value of 'n_b' (default 99).")
+  }
+
   N=length(X)
   TN=func(X,...)
   s = N^(1/(n_b-1)*4/7)

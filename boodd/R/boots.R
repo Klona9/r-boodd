@@ -55,7 +55,7 @@
 #' @param replace Logical. If \code{TRUE}, bootstrap is done with replacement.
 #' If \code{FALSE} the function performs subsampling. In that case, \code{moon}
 #' should be specified, else the function stops.
-#' @param ... Optional additional arguments for the \code{func} function.
+#' @param ... Optional additional arguments for the \code{func} function. Their names must differ from the names of the other arguments of \code{boots} and must not be abbreviations of them (for instance, \code{r} would be matched to the argument \code{replace}).
 #' @param parallel A character string; the type of parallel computation used to
 #' evaluate \code{func} on the bootstrap samples: \code{"no"} (default,
 #' sequential), \code{"multicore"} (forked processes, see

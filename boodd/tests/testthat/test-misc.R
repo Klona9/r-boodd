@@ -9,6 +9,12 @@ test_that("process generators", {
   z <- zi_inar_process(70, 2, c(0.1, 0.1), Y = 1, p2 = 0.2, lamb = 0.7)
   expect_length(z, 70)
   expect_true(all(z >= 0 & z == round(z)))
+  # INAR(1): stationary mean lambda (1 - p2) / (1 - alpha)
+  set.seed(7)
+  z1 <- zi_inar_process(20000, 1, 0.6, Y = 1, p2 = 0.2, lamb = 2)
+  expect_equal(mean(z1), 2 * 0.8 / 0.4, tolerance = 0.05)
+  expect_gt(acf(z1, plot = FALSE)$acf[2], 0.5)
+  expect_error(zi_inar_process(10, 2, 0.1, p2 = 0.2, lamb = 1), "at least")
 })
 
 test_that("kernel estimators of the transition density", {
@@ -52,4 +58,26 @@ test_that("block bootstrap of random fields (one resampled field)", {
 test_that("pkc plots the null and alternative distributions", {
   pdf(NULL); on.exit(dev.off())
   expect_no_error(pkc(rnorm(500), rnorm(500, 1), 0.05))
+})
+
+test_that("gen_mm1: arrival rate lambda, service rate mu", {
+  set.seed(8)
+  x <- gen_mm1(100000, 1, 2)
+  expect_equal(mean(x[-(1:1000)]), 1 / (2 * (2 - 1)), tolerance = 0.05)
+})
+
+test_that("summary() quantiles agree with the percentile interval of confint()", {
+  set.seed(9)
+  b <- boots(rnorm(50), mean, 999)
+  q <- summary(b)$table[1, c("2.5%", "97.5%")]
+  expect_equal(unname(q), as.numeric(confint(b, method = "perc")))
+})
+
+test_that("rate_sub() and rate_block_sub() warn when n_b < 6", {
+  set.seed(1)
+  x <- rnorm(200)
+  expect_warning(try(rate_sub(x, mean, B = 50, n_b = 5, plot = FALSE), silent = TRUE),
+                 "n_b' is too small")
+  expect_warning(try(rate_block_sub(x, mean, n_b = 5, plot = FALSE), silent = TRUE),
+                 "n_b' is too small")
 })

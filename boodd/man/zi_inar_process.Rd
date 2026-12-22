@@ -12,9 +12,11 @@ zi_inar_process(n, p, alpha, Y = 1, p2, lamb)
 \item{p}{A positive integer; the order of the simulated process.}
 
 \item{alpha}{A numeric vector whose components belong to the interval \eqn{(0,1)};
-parameters of the thinning operator (see details below).}
+parameters of the thinning operator (see details below). Only its first
+\code{p} components are used.}
 
-\item{Y}{A non-negative integer; the initial value of the process.}
+\item{Y}{A non-negative integer; the initial value of the process, used for
+\eqn{Y_0,\dots,Y_{1-p}}.}
 
 \item{p2}{A numeric value between \eqn{0} and \eqn{1}; parameter
 of the Bernoulli distribution (see details below).}

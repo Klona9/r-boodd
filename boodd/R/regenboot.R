@@ -46,7 +46,7 @@
 #' @param x A numeric vector representing a Markov process.
 #' @param func The function to apply to each sample.
 #' @param B A positive integer; the number of bootstrap replications.
-#' @param ... Optional additional arguments for the \code{func} function.
+#' @param ... Optional additional arguments for the \code{func} function. Their names must differ from the names of the other arguments of \code{regenboot} and must not be abbreviations of them (for instance, \code{plot = FALSE} would be matched to the argument \code{plot}).
 #' @param atom A numeric value or a string; an atom of the Markov chain in the
 #' atomic case.
 #' @param small An object of class \code{\link{small_ensemble}}. It can be
@@ -151,14 +151,14 @@ regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plot=FALSE,moon=l
   
   if (!missing(atom)) {
     # This is the atomic case
-    res <- regenboot.atom(x,func,B,atom=atom,m=moon,...,
+    res <- regenboot.atom(x,func,B,...,atom=atom,moon_len=moon,
                           fast.random=fast.random,
                           parallel=parallel,ncpus=ncpus,cl=cl)
   } else {
     if (is.null(small)) {
       small <- find_best_epsilon(x,s)
     }
-    res <- regenboot.smallEnsemble(x,func,B,small,m=moon,...,plotIt=plotIt,
+    res <- regenboot.smallEnsemble(x,func,B,...,small=small,moon_len=moon,plotIt=plotIt,
                                    parallel=parallel,ncpus=ncpus,cl=cl)
   }
   
@@ -178,17 +178,19 @@ regenboot <- function(x,func,B,...,atom,small=NULL,s=median(x),plot=FALSE,moon=l
 ##
 # ------------------------------------------------------------------------
 #
-# "regenboot.atom <- function(x,func,B,atom,m,...)" --
+# "regenboot.atom <- function(x,func,B,...,atom,moon_len)" --
 #
 # Atomic regenerative bootstrap for finite states Markov chains.
 #
 # ------------------------------------------------------------------------
 ##
-regenboot.atom <- function(x,func,B,atom,m=length(x),...,fast.random=FALSE,
+# The internal arguments follow ..., so that the arguments of 'func' given
+# through the ... of regenboot() (e.g. 'm' of ftrunc) are not captured by them
+regenboot.atom <- function(x,func,B,...,atom,moon_len=length(x),fast.random=FALSE,
                            parallel="no",ncpus=1L,cl=NULL) {
   n <- length(x)
   
-  if (m>n)  {
+  if (moon_len>n)  {
     stop(" moon size must be much smaller than n")
   }
   if (length(atom) != 1) {
@@ -224,7 +226,7 @@ regenboot.atom <- function(x,func,B,atom,m=length(x),...,fast.random=FALSE,
   maxDraws <- n
   draws <- integer(maxDraws)
   nx <- vector(typeof(x), n+max(lens)-1)
-  keep <- seq_len(m)
+  keep <- seq_len(moon_len)
   useNativeDrawFill <- isTRUE(fast.random) && useNativeFill &&
     is.loaded("boodd_regen_atom_draw_fill")
   
@@ -263,17 +265,17 @@ regenboot.atom <- function(x,func,B,atom,m=length(x),...,fast.random=FALSE,
 ##
 # ------------------------------------------------------------------------
 #
-# "regenboot.smallEnsemble <- function(x,func,B,small,m=length(x),...)" --
+# "regenboot.smallEnsemble <- function(x,func,B,...,small,moon_len)" --
 #
 # Small ensemble regenerative bootstrap for homogeneous Markov chains.
 #
 # ------------------------------------------------------------------------
 ##
-regenboot.smallEnsemble <- function(x,func,B,small,m=length(x),...,plotIt=FALSE,
+regenboot.smallEnsemble <- function(x,func,B,...,small,moon_len=length(x),plotIt=FALSE,
                                     parallel="no",ncpus=1L,cl=NULL) {
   
   n=length(x)
-  if (m>n)  {
+  if (moon_len>n)  {
     stop("moon size must be much smaller than n")
   }
   
@@ -333,7 +335,7 @@ regenboot.smallEnsemble <- function(x,func,B,small,m=length(x),...,plotIt=FALSE,
   # The statistic is computed on the first m (moon) observations of each
   # pseudo-trajectory, as in the atomic case (it used n-1 observations before
   # and moon truncated the number of replicates instead).
-  keep <- seq_len(m)
+  keep <- seq_len(moon_len)
   for (i in 1:B) {
     tot <- 0
     pos <- 1

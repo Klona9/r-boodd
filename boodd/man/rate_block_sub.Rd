@@ -4,7 +4,7 @@
 \alias{rate_block_sub}
 \title{Block Subsampling for Time Series with Convergence Rate Estimation}
 \usage{
-rate_block_sub(x, func, n_b = 99, q = 0.75, plot = TRUE, ..., X, PLT)
+rate_block_sub(x, func, n_b = 99, q = 0.75, ..., plot = TRUE, X, PLT)
 }
 \arguments{
 \item{x}{A numeric vector or a time series.}
@@ -13,15 +13,16 @@ rate_block_sub(x, func, n_b = 99, q = 0.75, plot = TRUE, ..., X, PLT)
 
 \item{n_b}{A positive integer; the number of subsampling distributions to be
 constructed, with block sizes ranging from \eqn{\lfloor n^{1/3}\rfloor} to
-\eqn{\lfloor n^{3/4}\rfloor}, where \eqn{n} is the sample size.}
+\eqn{\lfloor n^{3/4}\rfloor}, where \eqn{n} is the sample size. A warning is issued if \code{n_b} is smaller than 6, since the
+estimation of the rate may then fail or be unreliable.}
 
 \item{q}{A numeric value in the interval \eqn{(0.5, 1)}; it is used to
 calculate the interquantile range which estimates the rate of convergence.}
 
-\item{plot}{A logical value; By default it is \code{TRUE}, plots graphics
-and intermediate regression results.}
-
 \item{...}{Additional arguments for the \code{func} function.}
+
+\item{plot}{A logical value; By default it is \code{TRUE}, plots graphics
+and intermediate regression results. It must be given with its full name, since it follows the \code{...} argument.}
 
 \item{X, PLT}{Former names of the arguments \code{x}, \code{plot}
 (deprecated, still accepted with a warning).}

@@ -5,14 +5,16 @@
 \title{Compute the Extremal Index for Atomic Markov Chains Using Regenerative
 Blocks}
 \usage{
-theta_rb(x, atom, X, ato)
+theta_rb(x, ato, X, atom)
 }
 \arguments{
 \item{x}{A numeric vector representing the Markov chain.}
 
-\item{atom}{A numeric value; the atom of the Markov chain.}
+\item{ato}{A numeric value; the atom of the Markov chain. The name differs
+from the argument \code{atom} of \code{\link{regenboot}}, so that
+\code{theta_rb} can be bootstrapped by \code{regenboot} (see the example).}
 
-\item{X, ato}{Former names of the arguments \code{x}, \code{atom}
+\item{X, atom}{Former names of the arguments \code{x}, \code{ato}
 (deprecated, still accepted with a warning).}
 }
 \value{
@@ -33,8 +35,13 @@ index, a measure of extreme value clustering, across the blocks.
 \examples{
 
 X = gen_mm1(1000, 1, 2)
-thetaB <- theta_rb(X, atom=0)
+thetaB <- theta_rb(X, ato=0)
 plot(thetaB)
+# Regenerative bootstrap of the extremal index: 'atom' is the argument of
+# regenboot, 'ato' is passed to theta_rb
+\donttest{
+boo <- regenboot(X, theta_rb, B=99, atom=0, ato=0)
+}
 
 }
 \references{

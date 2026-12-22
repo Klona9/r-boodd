@@ -4,21 +4,21 @@
 \alias{best_block_sub_size}
 \title{Optimal Block Subsampling Size}
 \usage{
-best_block_sub_size(x, func, plot = TRUE, qq = 0.75, ..., X, PLT)
+best_block_sub_size(x, func, qq = 0.75, ..., plot = TRUE, X, PLT)
 }
 \arguments{
 \item{x}{A numeric vector or time series data.}
 
 \item{func}{A function applied to the blocks.}
 
-\item{plot}{Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
-versus subsampling sizes.}
-
 \item{qq}{A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 factor for subsampling sizes. Higher values result in more subsampling 
 distributions being computed. Default is \eqn{0.75}.}
 
 \item{...}{Optional additional arguments passed to the \code{func} function.}
+
+\item{plot}{Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
+versus subsampling sizes. It must be given with its full name, since it follows the \code{...} argument.}
 
 \item{X, PLT}{Former names of the arguments \code{x}, \code{plot} (deprecated, still accepted with a warning).}
 }

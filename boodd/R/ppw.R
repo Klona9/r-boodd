@@ -306,8 +306,11 @@ b_star <- function(x,
 #' @param x A numeric vector representing a periodically correlated time series.
 #' @param period An integer; period length of \code{x}.
 #' @param plot Logical. If \code{TRUE} the function plots the estimated Mean Square Error (MSE)
-#'       of the bootstrap variance estimator for the admissible block lengths. By default
-#'       it is equal to \code{FALSE}.
+#'       of the bootstrap variance estimator for the admissible block lengths. The
+#'       block lengths smaller than the lower bound of the selection (the bandwidth of
+#'       the flat-top lag window, or the period for the EMBB and CEMBB), which cannot
+#'       be selected, are shown in grey and the lower bound is marked by a dashed
+#'       vertical line. By default it is equal to \code{FALSE}.
 #' @param parameter The possible bopt_circy parameters are:
 #' \itemize{
 #' \item \code{"mean"} - the overall mean,
@@ -652,21 +655,30 @@ bopt_circy <- function(x,period,plot=FALSE, parameter = c("mean",
 }
 
 # Plot of the estimated MSE(b) = b/n D + G2/b^2 for the admissible block lengths;
-# the optimal block length is the red point
-.bopt_plot <- function(MSE, nopt, period, plot_range, rule, bmin = 2) {
+# the optimal block length is the red point. The block lengths smaller than the
+# lower bound 'lower' (the bandwidth M of the flat-top lag window, or the period
+# for the EMBB/CEMBB and the seasonal means), which cannot be selected, are
+# shown in grey, and the lower bound is marked by a dashed vertical line.
+.bopt_plot <- function(MSE, nopt, period, plot_range, rule, lower = 1) {
   top <- max(plot_range, nopt + period)
   if (rule == "multiple") {
     domain <- seq(period, top, by = period)
   } else {
-    domain <- max(bmin, 2):top
+    domain <- 2:top
     if (rule == "coprime") {
       domain <- domain[vapply(domain, .bopt_gcd, numeric(1), b = period) == 1]
     }
   }
   y_min <- MSE(nopt)
-  plot(domain, MSE(domain), xlab = "b", ylab = "MSE")
+  ok <- domain >= lower - 1e-8
+  plot(domain, MSE(domain), xlab = "b", ylab = "MSE",
+       col = ifelse(ok, "black", "grey60"))
+  if (any(!ok)) abline(v = lower, lty = 2, col = "grey40")
   points(nopt, y_min, pch = 16, col = "red")
-  mtext(paste0("b = ", nopt, ",  estimated MSE = ", signif(y_min, 4)), side = 3, line = 0.5, col= "blue")
+  mtext(paste0("b = ", nopt, ", estimated MSE = ", signif(y_min, 4)),
+        side = 3, line = if (any(!ok)) 1.2 else 0.5, col = "blue", cex = 0.9)
+  if (any(!ok)) mtext(paste0("(admissible b >= ", signif(lower, 3), ")"),
+                      side = 3, line = 0.2, col = "grey40", cex = 0.8)
 }
 
 bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range,
@@ -711,7 +723,7 @@ bopt_circy_mean <- function(x,period,PLT=FALSE, method,plot_range,
   }
 
   if (PLT) {
-    .bopt_plot(MSE, nopt, period, plot_range, rule)
+    .bopt_plot(MSE, nopt, period, plot_range, rule, lower = cst$bmin)
   }
   list(b = nopt, bhat = bhat, G = G, D = D, sigma2 = cst$sigma2, M = cst$M,
        bmin = cst$bmin, rule = rule)
@@ -751,7 +763,8 @@ bopt_circy_seasonal_mean <- function(x,period,PLT=FALSE, method,
   }
 
   if (PLT) {
-    .bopt_plot(MSE, nopt, period, plot_range, "any", bmin)
+    .bopt_plot(MSE, nopt, period, plot_range, "any",
+               lower = max(cst$bmin, bmin))
   }
   list(b = nopt, bhat = bhat, G = cst$G, D = cst$D, sigma2 = cst$sigma2,
        M = cst$M, bmin = max(cst$bmin, bmin),

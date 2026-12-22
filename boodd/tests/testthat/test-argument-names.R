@@ -21,8 +21,8 @@ test_that("former argument names give a warning and the same result", {
        function() boots(x, mean, 20, moonsize = 30))
   same(function() b_star(x), function() b_star(data = x))
   same(function() bandw1(x), function() bandw1(y = x))
-  same(function() theta_rb(gen_mm1(200, 1, 2), atom = 0),
-       function() theta_rb(gen_mm1(200, 1, 2), ato = 0))
+  same(function() theta_rb(gen_mm1(200, 1, 2), ato = 0),
+       function() theta_rb(gen_mm1(200, 1, 2), atom = 0))
   same(function() para_boot(x, mean, function(n, par) rnorm(n, par[1], par[2]), c(0, 1), B = 20),
        function() para_boot(X = x, func = mean, rdist = function(n, par) rnorm(n, par[1], par[2]),
                             param = c(0, 1), B = 20))

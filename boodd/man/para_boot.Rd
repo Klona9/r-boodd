@@ -38,7 +38,7 @@ typically obtained by the maximum likelihood method.}
 \item{B}{A positive integer; the number of bootstrap replications. By
 default it is 999.}
 
-\item{...}{Optional additional arguments for the \code{func} function.}
+\item{...}{Optional additional arguments for the \code{func} function. Their names must differ from the names of the other arguments of \code{para_boot} and must not be abbreviations of them (for instance, \code{p} would be matched to the argument \code{params}).}
 
 \item{parallel}{A character string; the type of parallel computation used to
 evaluate \code{func} on the bootstrap samples: \code{"no"} (default,

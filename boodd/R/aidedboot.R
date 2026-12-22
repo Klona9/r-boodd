@@ -95,6 +95,9 @@ aidedboot <- function(x,XI,g,B,order=NULL,kernel="normal",bandwidth) {
   .boodd_check_data(x)
   .boodd_check_func(g,"g")
   .boodd_check_count(B)
+  # Centre the series: the periodogram at frequency 0, which enters the
+  # smoothed spectral density, depends on the level of the series
+  x <- x - mean(x)
   n <- length(x)
   p <- length(XI)
   # Check the arguments

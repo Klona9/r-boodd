@@ -8,10 +8,10 @@ best_sub_size_iid(
   x,
   func,
   B = 999,
-  plot = TRUE,
   qq = 0.75,
   rep = FALSE,
   ...,
+  plot = TRUE,
   X,
   PLT
 )
@@ -24,9 +24,6 @@ best_sub_size_iid(
 \item{B}{An integer; the number of resampling replications.
 Default is \eqn{999}.}
 
-\item{plot}{Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
-versus subsampling sizes and intermediate regression results.}
-
 \item{qq}{A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 factor for subsampling sizes. Higher values result in more subsampling 
 distributions being computed. Default is \eqn{0.75}.}
@@ -35,6 +32,9 @@ distributions being computed. Default is \eqn{0.75}.}
 If \code{FALSE} (default), performs subsampling without replacement.}
 
 \item{...}{Optional additional arguments passed to the \code{func} function.}
+
+\item{plot}{Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
+versus subsampling sizes and intermediate regression results. It must be given with its full name, since it follows the \code{...} argument.}
 
 \item{X, PLT}{Former names of the arguments \code{x}, \code{plot} (deprecated, still accepted with a warning).}
 }

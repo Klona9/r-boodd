@@ -13,7 +13,10 @@
 \item{object}{An object of class \code{boodd}.}
 
 \item{probs}{Probabilities of the quantiles of the bootstrap distribution to
-report (default 2.5\%, 50\% and 97.5\%).}
+report (default 2.5\%, 50\% and 97.5\%). They are computed with
+\code{quantile(type = 6)}, i.e. at the position \eqn{(B+1)p} of the sorted
+replicates, as in \code{\link{confint.boodd}}: the 2.5\% and 97.5\% quantiles
+are the bounds of the 95\% percentile interval.}
 
 \item{...}{Additional arguments affecting the summary produced (passed to
 \code{print} in \code{print.summary.boodd}).}

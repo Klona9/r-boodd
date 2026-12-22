@@ -30,14 +30,16 @@
 #' greater than \code{trunc}.
 #' 
 #' @param x A vector or time series.
-#' @param atom A numeric value specifying an atom of the Markov chain.
+#' @param atom_f A numeric value specifying an atom of the Markov chain. The
+#' name differs from the argument \code{atom} of \code{\link{regenboot}}, so
+#' that \code{ftrunc} can be bootstrapped by \code{regenboot}.
 #' @param m A numeric value; the lower truncation threshold. Default is the 5th
 #' percentile of \code{x}.
 #' @param M A numeric value; the upper truncation threshold. Default is the
 #' 95th percentile of \code{x}.
 #' @param trunc A numeric value specifying the truncation threshold for
 #' computing the truncated and Winsorized means of the block length.
-#' @param atom_f Former name of the argument \code{atom} (deprecated, still
+#' @param atom Former name of the argument \code{atom_f} (deprecated, still
 #' accepted with a warning).
 #' @return A numeric vector containing the following elements: \itemize{ \item
 #' \code{"taumean"} - the mean block size, \item \code{"fmean"} - the mean of
@@ -64,17 +66,18 @@
 #' X = gen_mm1(n,lambda,mu) # generate MM1 queue
 #' atom = 0 # specify the atom
 #' trunc = 30 # set truncation threshold
-#' result = ftrunc(x=X, atom=atom, m=0, trunc = trunc) # apply function
+#' result = ftrunc(x=X, atom_f=atom, m=0, trunc = trunc) # apply function
 #' print(result)
 #' 
 #' 
 #' @export
 
 
-ftrunc<-function(x,atom,m=quantile(x,0.05),M=quantile(x,0.95),trunc, atom_f){
-  # Former argument names (deprecated) are still accepted
-  if (!missing(atom_f)) { .boodd_deprecated_arg("atom_f", "atom"); atom <- atom_f }
-  if (!missing(atom)) atom_f <- atom
+ftrunc<-function(x,atom_f,m=quantile(x,0.05),M=quantile(x,0.95),trunc, atom){
+  # The atom is called 'atom_f' (not 'atom'), so that it can be passed to
+  # ftrunc through the ... argument of regenboot(), whose own argument
+  # is 'atom'. 'atom' (used in boodd 0.2.0) is still accepted with a warning.
+  if (!missing(atom)) { .boodd_deprecated_arg("atom", "atom_f"); atom_f <- atom }
   if (!is.numeric(x)) {
     stop("Error: 'x' must be a numeric vector.")
   }

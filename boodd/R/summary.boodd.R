@@ -24,7 +24,10 @@
 #' @aliases summary.boodd print.summary.boodd
 #' @param object An object of class \code{boodd}.
 #' @param probs Probabilities of the quantiles of the bootstrap distribution to
-#' report (default 2.5\%, 50\% and 97.5\%).
+#' report (default 2.5\%, 50\% and 97.5\%). They are computed with
+#' \code{quantile(type = 6)}, i.e. at the position \eqn{(B+1)p} of the sorted
+#' replicates, as in \code{\link{confint.boodd}}: the 2.5\% and 97.5\% quantiles
+#' are the bounds of the 95\% percentile interval.
 #' @param x An object of class \code{summary.boodd}.
 #' @param digits The number of significant digits to print.
 #' @param ... Additional arguments affecting the summary produced (passed to
@@ -81,7 +84,10 @@ summary.boodd <- function(object,probs=c(0.025,0.5,0.975),...) {
   hasTn <- is.numeric(Tn) && length(Tn) == len
   m <- colMeans(s,na.rm=TRUE)
   v <- if (nrow(s) > 1) apply(s,2,stats::var,na.rm=TRUE) else rep(NA_real_,len)
-  q <- t(apply(s,2,stats::quantile,probs=probs,na.rm=TRUE,names=FALSE))
+  # type = 6: the quantile of order p is taken at position (B+1)p of the
+  # sorted replicates, as in confint.boodd, so that the 2.5% and 97.5%
+  # quantiles are the bounds of the 95% percentile interval
+  q <- t(apply(s,2,stats::quantile,probs=probs,na.rm=TRUE,names=FALSE,type=6))
   if (length(probs) == 1) q <- t(q)
   colnames(q) <- paste0(formatC(100*probs,format="fg",width=1),"%")
   tab <- cbind(original=if (hasTn) as.vector(Tn) else NA_real_,mean=m)

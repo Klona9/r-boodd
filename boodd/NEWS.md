@@ -1,3 +1,62 @@
+# boodd 0.2.1
+
+## Minor improvements
+
+* `rate_sub()` and `rate_block_sub()` issue a warning when `n_b` is smaller
+  than 6, since the estimation of the rate may then fail (e.g. with the error
+  "0 (non-NA) cases") or be unreliable.
+
+* The plot of `bopt_circy(plot = TRUE)` shows in grey the block lengths that
+  are smaller than the lower bound of the selection (the bandwidth of the
+  flat-top lag window, or the period for the EMBB and CEMBB) and marks this
+  bound by a dashed vertical line.
+
+## Bug fixes
+
+* `summary()` computed the quantiles of the bootstrap distribution with the
+  default definition of `quantile()` (type 7), while `confint()` uses the
+  position (B+1)p of the sorted replicates. Both now use the same definition
+  (`type = 6`), so that the 2.5% and 97.5% quantiles printed by `summary()` are
+  the bounds of the percentile interval given by `confint()`.
+* Help page of `gen_mm1()`: the rates of the two exponential variables were
+  swapped in the details. The service times have rate `mu` and the interarrival
+  times rate `lambda`, as in the code, which is unchanged. The stationary mean
+  waiting time is now given.
+* `zi_inar_process()` did not simulate an INAR(p) process: the thinned terms
+  did not depend on the past values of the process. It now uses the recursion
+  \(Y_t = \alpha_1 \circ Y_{t-1} + \dots + \alpha_p \circ Y_{t-p} + V_t\), with
+  \(\alpha \circ Y\) a Binomial(Y, \(\alpha\)) variable and \(Y\) the common
+  initial value. `alpha` must now have at least `p` elements.
+* `freqboot()`, `aidedboot()` and `func_fdb()` now centre the series. The
+  periodogram at frequency 0, which enters the smoothed spectral density used to
+  resample the periodogram, depends on the level of the series, so that the
+  bootstrap distribution was wrong for a series with a nonzero mean.
+* `theta_rb()` and `ftrunc()`: the atom is again called `ato` and `atom_f`, as in
+  boodd 0.1. These functions are meant to be bootstrapped by `regenboot()`, whose
+  own argument is `atom`; with the name `atom` introduced in 0.2.0, the atom
+  could not be passed to them through the `...` of `regenboot()`, e.g.
+  `regenboot(x, theta_rb, B, atom = 0, ato = 0)`. The name `atom` is still
+  accepted in direct calls, with a deprecation warning. The examples of both
+  help pages were updated.
+* `regenboot()`: an argument `m` given for `func` (e.g. the lower threshold of
+  `ftrunc()`) was captured by the internal argument `m` (length of the
+  pseudo-trajectories) and gave the error "formal argument "m" matched by
+  multiple actual arguments". The internal arguments now follow `...`; the
+  user interface is unchanged (this error was already present in boodd 0.1).
+* `rate_sub()`, `rate_block_sub()`, `best_sub_size_iid()` and
+  `best_block_sub_size()`: the argument `plot`, introduced in 0.2.0 in place of
+  `PLT`, was placed before `...`, so that an argument of `func` such as `p = 0.9`
+  was partially matched to `plot` instead of being passed to `func`. The
+  argument `plot` now follows `...` and must be given with its full name.
+* `best_sub_size_iid()` passed the arguments in `...` to `sample()` instead of
+  `func`, and `best_block_sub_size()` did not pass them to `func` when computing
+  the statistic on the blocks. Both now pass them to `func` (these errors were
+  already present in boodd 0.1).
+* The help pages of `boots()`, `regenboot()` and `para_boot()` state that the
+  arguments passed to `func` through `...` must not have the names of the other
+  arguments of the function, or abbreviations of them (for instance `r` is
+  matched to `replace` in `boots()`).
+
 # boodd 0.2.0
 
 ## Breaking changes (with backward compatibility)

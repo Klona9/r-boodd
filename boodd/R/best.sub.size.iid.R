@@ -18,7 +18,7 @@
 #' @param B An integer; the number of resampling replications.
 #'  Default is \eqn{999}.
 #' @param plot Logical. If \code{TRUE} (default), plots the Kolmogorov distances 
-#' versus subsampling sizes and intermediate regression results.
+#' versus subsampling sizes and intermediate regression results. It must be given with its full name, since it follows the \code{...} argument.
 #' @param qq A numeric value in the interval \eqn{(0, 1)}. Determines the scaling 
 #' factor for subsampling sizes. Higher values result in more subsampling 
 #' distributions being computed. Default is \eqn{0.75}.
@@ -63,7 +63,7 @@
 ##
 
 
-best_sub_size_iid<-function(x, func, B=999, plot=TRUE, qq=0.75,rep=FALSE, ..., X, PLT)  {
+best_sub_size_iid<-function(x, func, B=999, qq=0.75, rep=FALSE, ..., plot=TRUE, X, PLT)  {
   # Former argument names (deprecated) are still accepted
   if (!missing(X)) { .boodd_deprecated_arg("X", "x"); x <- X }
   if (!missing(x)) X <- x
@@ -87,7 +87,7 @@ best_sub_size_iid<-function(x, func, B=999, plot=TRUE, qq=0.75,rep=FALSE, ..., X
   for (i in 1:n_b) {
     lb <- l_b[i]
     for (j in 1:B) {
-      T_table[i,j] <- func(sample(X,size=lb, replace=rep,...))
+      T_table[i,j] <- func(sample(X,size=lb, replace=rep),...)
     }
   }
   

@@ -31,8 +31,12 @@ Simulates an M/M/1 queue process.
 \details{
 The M/M/1 waiting time is defined as follows
 \deqn{X_{t+1} = \max(0, (X_t + U_t - V_t))},
-where \eqn{U_t} and \eqn{V_t} are exponentially distributed random variables with 
-parameters \code{lambda} and \code{mu}, respectively.
+where \eqn{U_t}, the service time of customer \eqn{t}, and \eqn{V_t}, the time
+between the arrivals of customers \eqn{t} and \eqn{t+1}, are independent
+exponentially distributed random variables with rates \code{mu} and
+\code{lambda}, respectively. The process starts at \eqn{X_1=0}. When
+\code{lambda < mu}, the chain is positive recurrent, \eqn{0} is an atom, and
+the stationary mean waiting time equals \eqn{\lambda/(\mu(\mu-\lambda))}.
 }
 \examples{
 queue = gen_mm1(100,1,2) 
